@@ -1288,6 +1288,8 @@ class URTCFlasher:
         if os.path.isfile(manifest_path):
             try:
                 manifest = json.loads(_read_text(manifest_path))
+                if not isinstance(manifest, dict):
+                    raise ValueError("not a JSON object")   # a list or a number has no version: 0.0, as for a missing file
                 version_str = str(manifest.get("version", "0.0"))
                 parts = version_str.split(".")
                 slave_major = int(parts[0]) if len(parts) > 0 and parts[0].isdigit() else 0

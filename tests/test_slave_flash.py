@@ -295,3 +295,12 @@ def test_the_record_may_sit_next_to_the_image_without_its_extension(tmp_path):
     flasher, _logs = _flasher(peer)
     assert flasher.flash_slave(path) is True
     assert len(peer.frames(cfg.CAN_ID_SLAVE_RECORD_CHUNK)) == 11
+
+
+def test_a_manifest_that_is_not_an_object_leaves_the_version_unknown_and_does_not_stop_the_update(tmp_path):
+    path, image = _image(tmp_path, 64)
+    Path(path + ".manifest.json").write_text("[1, 2, 3]", encoding="utf-8")
+    peer = SlavePeer()
+    flasher, _logs = _flasher(peer)
+    assert flasher.flash_slave(path) is True
+    assert peer.frames(cfg.CAN_ID_SLAVE_END_UPDATE) == [struct.pack(">IHH", zlib.crc32(image) & 0xFFFFFFFF, 0, 0)]

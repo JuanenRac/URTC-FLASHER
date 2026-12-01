@@ -278,6 +278,26 @@ class QtFlashOptionsTests(unittest.TestCase):
         self.assertEqual(Bus.sent, [])
         self.assertTrue(counted and counted[0][0] > 0 and counted[0][1] == 0)
 
+    def test_the_bus_activity_check_counts_the_errors_of_the_adapter_under_the_head_picker(self):
+        from urtc_can.node_picker import GatedTransport
+
+        stats = iter([{"rx_errors": 1, "tx_errors": 0, "rx_dropped": 0, "tx_dropped": 0}, {"rx_errors": 4, "tx_errors": 2, "rx_dropped": 0, "tx_dropped": 0}])
+        clock = iter(x * 0.5 for x in range(1000))
+
+        class Adapter(qt_flasher.SocketCAN):
+            def __init__(self):
+                self.interface = "can0"
+
+            def read_frame(self, timeout=0.1):
+                return None
+
+        fake_time = types.SimpleNamespace(time=lambda: next(clock), monotonic=lambda: 0.0)
+        counted = []
+        self.bridge._busActivityResult.connect(lambda count, errors: counted.append((count, errors)))
+        with mock.patch.object(qt_flasher, "time", fake_time), mock.patch.object(qt_flasher.SocketCAN, "read_interface_stats", lambda interface: next(stats)):
+            self.bridge._bus_activity_worker(GatedTransport(Adapter(), None))
+        self.assertEqual(counted, [(0, 5)])
+
     def test_the_debug_bundle_holds_the_log_the_diagnostics_and_the_image(self):
         import tempfile
         with tempfile.TemporaryDirectory() as folder:

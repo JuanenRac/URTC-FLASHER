@@ -994,16 +994,18 @@ class FlasherQtBridge(QObject):
     def _bus_activity_worker(self, transport) -> None:
         count = 0
         before = after = None
-        is_socketcan = isinstance(transport, SocketCAN)
+        # the window holds the transport wrapped by the head picker: the counters are those of the adapter underneath
+        transport_below = transport._transport if isinstance(transport, GatedTransport) else transport
+        is_socketcan = isinstance(transport_below, SocketCAN)
         try:
             if is_socketcan:
-                before = SocketCAN.read_interface_stats(transport.interface)
+                before = SocketCAN.read_interface_stats(transport_below.interface)
             deadline = time.time() + 2.0
             while time.time() < deadline:
                 if transport.read_frame(timeout=0.1) is not None:
                     count += 1
             if is_socketcan:
-                after = SocketCAN.read_interface_stats(transport.interface)
+                after = SocketCAN.read_interface_stats(transport_below.interface)
         except Exception as exc:
             self._log(f"BUS_ACTIVITY_FAILED {exc}")
         errors = 0
