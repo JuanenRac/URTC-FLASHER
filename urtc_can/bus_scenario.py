@@ -49,7 +49,7 @@ DIRECTIONS = ("tx", "rx", "both")
 FREE_TOOL_ANSWERS = ("valid", "unset", "foreign", "out_of_range", "short", "silent")
 
 # The reason codes of the rack (rack_sim.REPLY_CODES, a test compares the two) and the frame of a refusal: command answered, tool byte, reason code.
-REPLY_CODES = ("applied", "repeat", "wrong_length", "tool_absent", "temp_out_of_range", "tool_invalid", "not_heatable", "held_rate", "unknown_command")
+REPLY_CODES = ("applied", "repeat", "wrong_length", "tool_absent", "temp_out_of_range", "tool_invalid", "not_heatable", "held_rate", "unknown_command", "preheat_limit")
 REFUSAL_REASONS = REPLY_CODES[2:]
 CMD_SET_PREHEAT = 0x01
 CAN_ID_SET_PREHEAT = 0x260
