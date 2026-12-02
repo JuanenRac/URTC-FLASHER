@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.6.2] - Current copies of the shared code, the bus error count for a SocketCAN adapter and a documented workshop CLI
+
 - **The copy of the shared CAN code is current:** the follow-the-stop-frame module is the one of the shared repository again.
 
 - **Copies of the shared code are current:** The copy of the compatibility table in `docs/` is current again (shared code 0.3.2 for the web studio).

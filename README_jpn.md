@@ -37,7 +37,7 @@
 
 | | |
 |---|---|
-| バージョン | `0.6.1` |
+| バージョン | `0.6.2` |
 | 成熟度 | 機能する |
 | テスト | 1017 (`python -m pytest tests -q`) |
 | 技術 | Python / PySide6 / Qt Quick / CAN-OTA / SWD/JTAG |
