@@ -1,10 +1,10 @@
 {
   "format": 1,
-  "urtc_common_version": "0.3.0",
+  "urtc_common_version": "0.3.2",
   "files": {
     "can_conformance_vectors.json": {
       "from": "conformance/can_vectors.json",
-      "sha256": "b199ffa90709db7a0b2173799b0de2a820b3172f56ff9d015664b2dad28c1332"
+      "sha256": "769521ef73db94cb105eb4bb8f2a06b5b1f6f91f56b472128b651e43b0128d43"
     },
     "node_picker_vectors.json": {
       "from": "conformance/node_picker_vectors.json",

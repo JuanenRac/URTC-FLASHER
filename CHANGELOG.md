@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The copy of the shared CAN code and vectors is current again:** it takes the reply reason that tells a target refused by the longest pre-heat (nothing in this program sends or reads it).
+
 - **The count of errors on the bus is shown again for a SocketCAN adapter:** the bus activity check looked at the adapter through the wrapper of the head picker and never recognised it, so the error counters of the interface were never added to the frame count. A slave update whose manifest was a list or a number stopped with an unhandled error at the end of the transfer; it now takes the version as unknown, as with no manifest.
 
 - **README facts checked against the code:** which images carry the development key, where the published signature is and what the default virtual board checks.
