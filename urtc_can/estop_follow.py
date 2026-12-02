@@ -22,6 +22,10 @@ KIND_TRIP = 0x01
 KIND_RELEASE = 0x02
 KIND_ALIVE = 0x03
 
+# The announcement of the silence of the master travels on an identifier of its own, never on 0x001 (the stop) or 0x002 (the safety-zones frame of HYDRA-UMC).
+ANNOUNCE_CAN_ID = 0x003
+KIND_ANNOUNCE = 0x04
+
 ALIVE_OK = 0x00
 ALIVE_TRIPPED = 0x01
 
