@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The copy of the compatibility table is current again:** the copy in `docs/` follows the table of versions of the shared code, with the current version of the updater, the smart rack and the vision tool.
+
 ## [0.6.2] - Current copies of the shared code, the bus error count for a SocketCAN adapter and a documented workshop CLI
 
 - **The copy of the shared CAN code is current:** the follow-the-stop-frame module is the one of the shared repository again.
