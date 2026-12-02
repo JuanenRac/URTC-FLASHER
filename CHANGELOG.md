@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The copy of the shared CAN code is current:** the follow-the-stop-frame module is the one of the shared repository again.
+
 - **Copies of the shared code are current:** The copy of the compatibility table in `docs/` is current again (shared code 0.3.2 for the web studio).
 
 - **The copy of the compatibility table is current again:** it lists the current versions of the gateway and the tester.
