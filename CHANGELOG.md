@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Copies of the shared code are current:** The copy of the compatibility table in `docs/` is current again (shared code 0.3.2 for the web studio).
+
 - **The copy of the compatibility table is current again:** it lists the current versions of the gateway and the tester.
 
 - **The copy of the shared CAN code and vectors is current again:** it takes the reply reason that tells a target refused by the longest pre-heat (nothing in this program sends or reads it).
