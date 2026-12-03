@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Odd values no longer end in a traceback:** a version written with a character that looks like a digit (a superscript) is not read as a number, and a `frame_gap_ms` too large to use falls back to the default with its reason.
+
 - **The copy of the compatibility table is current again:** the copy in `docs/` follows the table of versions of the shared code, with the current version of the updater, the smart rack and the vision tool.
 
 ## [0.6.2] - Current copies of the shared code, the bus error count for a SocketCAN adapter and a documented workshop CLI

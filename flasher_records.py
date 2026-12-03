@@ -189,7 +189,7 @@ def write_evidence_record(report: dict, report_path: str, sign: bool | None = No
 def _version_key(text: str):
     parts = []
     for piece in str(text).replace("v", "").replace("V", "").split("."):
-        if not piece.isdigit():
+        if not piece.isdecimal():
             break
         parts.append(int(piece))
     return tuple(parts)
