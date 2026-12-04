@@ -114,7 +114,7 @@ def _read_cache(path: Path | None) -> dict[str, Any]:
         return {}
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+    except (OSError, ValueError, RecursionError):
         return {}
     return data if isinstance(data, dict) else {}
 
@@ -135,7 +135,7 @@ def _from_cache(data: dict[str, Any], repo: str, now: float, ttl: float) -> Late
             return None
         images = {(str(b), str(k)): str(v) for b, k, v in data["images"]}
         return LatestRelease(str(data["tag"]), images, float(data["checked_at"]), True) if images else None
-    except (KeyError, TypeError, ValueError):
+    except (KeyError, TypeError, ValueError, OverflowError):    # OverflowError: a time too large to be a number of seconds
         return None
 
 
@@ -158,7 +158,7 @@ def latest_release(
         if cached is not None:
             return cached
         failed_at = cache.get("failed_at")
-        if isinstance(failed_at, (int, float)) and 0 <= stamp - failed_at < retry_after:
+        if isinstance(failed_at, (int, float)) and stamp - retry_after < failed_at <= stamp:    # no arithmetic with the value read: it can be any size
             raise FirmwareCheckError("too_soon", "the last request failed a moment ago")
     url = f"https://api.github.com/repos/{repo}/releases/latest"
     try:
@@ -186,7 +186,7 @@ def latest_release(
     try:
         release = json.loads(raw.decode("utf-8"))
         images = images_of_release(release)
-    except (ValueError, FirmwareCheckError) as error:
+    except (ValueError, RecursionError, FirmwareCheckError) as error:
         _note_failure(path, cache, stamp)
         raise FirmwareCheckError("bad_release", "not a release listing") from error
     if release.get("draft") or release.get("prerelease") or not images:

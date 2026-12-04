@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The copy of the shared code takes damaged files and odd values without a traceback:** a deeply nested or oversized value in the firmware check cache, a release listing, the update history or an application description, an evidence record with a value of the wrong type or half of a Unicode pair, and a simulator configuration that is not an object are refused or skipped.
+
 - **Odd values no longer end in a traceback:** a version written with a character that looks like a digit (a superscript) is not read as a number, and a `frame_gap_ms` too large to use falls back to the default with its reason.
 
 - **The copy of the compatibility table is current again:** the copy in `docs/` follows the table of versions of the shared code, with the current version of the updater, the smart rack and the vision tool.

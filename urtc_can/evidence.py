@@ -144,8 +144,12 @@ def verify(record: Any) -> list[str]:
     declared = record.get("evidence_sha256")
     if not (isinstance(declared, str) and _SHA256.match(declared)):
         problems.append("evidence_sha256 must be 64 lowercase hexadecimal digits")
-    elif not problems and declared != digest(record):
-        problems.append("evidence_sha256 does not match the record (edited after it was written?)")
+    elif not problems:
+        try:
+            if declared != digest(record):
+                problems.append("evidence_sha256 does not match the record (edited after it was written?)")
+        except UnicodeEncodeError:
+            problems.append("a text of the record is not valid Unicode")
     return problems
 
 

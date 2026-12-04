@@ -50,7 +50,7 @@ def resolve_entry(root: str | Path) -> Path:
     folder = (base / "releases" / version).resolve()
     try:
         info = json.loads((folder / "app_info.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, RecursionError) as error:
         raise su.UpdateError("app_info_missing", f"releases/{version} has no readable app_info.json") from error
     entry = info.get("entry") if isinstance(info, dict) else None
     if not isinstance(entry, str) or not entry:
