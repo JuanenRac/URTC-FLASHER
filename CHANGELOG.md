@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The shared stop-following rule names 0x002 for the silence announcement of the master**, the identifier the heads listen on, instead of 0x003. Refreshed copy only; nothing is sent by this tool.
+
 - **A history file that cannot be written no longer turns a finished update step into an error:** the shared update code is current again.
 
 - **The copy of the shared code takes damaged files and odd values without a traceback:** a deeply nested or oversized value in the firmware check cache, a release listing, the update history or an application description, an evidence record with a value of the wrong type or half of a Unicode pair, and a simulator configuration that is not an object are refused or skipped.
