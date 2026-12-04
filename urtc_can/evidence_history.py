@@ -142,6 +142,12 @@ def _entry(name: str, line: int, text: str) -> Entry:
         return Entry(name, line, problems=["not JSON: nested too deeply"])
     if not isinstance(record, dict):
         return Entry(name, line, problems=["a record is a JSON object"])
+    try:    # half of a surrogate pair can be written in JSON, but no list or report could write it out again
+        json.dumps(record, ensure_ascii=False).encode("utf-8")
+    except UnicodeEncodeError:
+        return Entry(name, line, problems=["a text of the record is not valid Unicode"])
+    except RecursionError:
+        return Entry(name, line, problems=["not JSON: nested too deeply"])
     kind = other_kind(record)
     if kind:
         return Entry(name, line, record, [], kind)
@@ -210,16 +216,22 @@ def other_row(entry: Entry) -> dict[str, Any]:
     return {"file": entry.file + (f":{entry.line}" if entry.line else ""), "type": entry.other}
 
 
+def _cell(value: Any) -> str:
+    if isinstance(value, str):
+        return value
+    return "" if value is None else json.dumps(value, ensure_ascii=False, sort_keys=True)
+
+
 def row(entry: Entry) -> dict[str, Any]:
-    """The columns of a list for one entry (``COLUMNS``)."""
+    """The columns of a list for one entry (``COLUMNS``). A value of the wrong type (a record that is not valid) is shown as its JSON text."""
     record = entry.record
     raw_subject, raw_artifacts = record.get("subject"), record.get("artifacts")
     subject: dict[str, Any] = raw_subject if isinstance(raw_subject, dict) else {}
     artifacts: list[Any] = raw_artifacts if isinstance(raw_artifacts, list) else []
     return {
-        "timestamp_utc": entry.time, "kind": record.get("kind", ""), "outcome": record.get("outcome", ""), "tool": record.get("tool", ""),
-        "tool_version": record.get("tool_version", ""), "subject": subject.get("name", ""), "version_before": subject.get("version_before", ""),
-        "version_after": subject.get("version_after", ""), "artifacts": len(artifacts), "valid": entry.valid,
+        "timestamp_utc": entry.time, "kind": _cell(record.get("kind")), "outcome": _cell(record.get("outcome")), "tool": _cell(record.get("tool")),
+        "tool_version": _cell(record.get("tool_version")), "subject": _cell(subject.get("name")), "version_before": _cell(subject.get("version_before")),
+        "version_after": _cell(subject.get("version_after")), "artifacts": len(artifacts), "valid": entry.valid,
         "file": entry.file + (f":{entry.line}" if entry.line else ""),
     }
 
@@ -236,9 +248,9 @@ def summary(entries: Sequence[Entry]) -> dict[str, Any]:
             other_kinds[entry.other] = other_kinds.get(entry.other, 0) + 1
     for entry in shown:
         outcome, kind = entry.record.get("outcome"), entry.record.get("kind")
-        if outcome in outcomes:
+        if isinstance(outcome, str) and outcome in outcomes:
             outcomes[outcome] += 1
-        if kind in kinds:
+        if isinstance(kind, str) and kind in kinds:
             kinds[kind] += 1
     times = sorted(e.time for e in shown if e.time)
     states = [signature_state(e) for e in shown]

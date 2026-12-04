@@ -201,7 +201,10 @@ def package_name(app: str, version: str, platform: str) -> str:
 
 
 def _asset(release: dict, name: str) -> Asset | None:
-    for item in release.get("assets", []):
+    assets = release.get("assets", [])
+    if not isinstance(assets, list):
+        raise UpdateError("bad_release_listing", "the assets of the release are not a list")
+    for item in assets:
         if isinstance(item, dict) and item.get("name") == name:
             url = str(item.get("browser_download_url", ""))
             size = item.get("size", 0)
@@ -420,7 +423,7 @@ def read_history(root: str | Path) -> list[dict]:
     for line in path.read_text(encoding="utf-8", errors="replace").splitlines():   # a damaged byte loses its line, not the history
         try:
             entry = json.loads(line)
-        except ValueError:
+        except (ValueError, RecursionError):
             continue
         if isinstance(entry, dict):
             out.append(entry)
@@ -471,7 +474,7 @@ def install_package(archive: str | Path, root: str | Path, offer: Offer, busy_re
         info_path = staging / "app_info.json"
         try:
             info = json.loads(info_path.read_text(encoding="utf-8"))
-        except (OSError, ValueError) as error:
+        except (OSError, ValueError, RecursionError) as error:
             raise UpdateError("app_info_missing", "the package has no readable app_info.json") from error
         if not isinstance(info, dict) or info.get("name") != offer.app or str(info.get("version")) != offer.version:
             raise UpdateError("app_info_mismatch", f"app_info.json says {info.get('name') if isinstance(info, dict) else '?'} {info.get('version') if isinstance(info, dict) else '?'}, {offer.app} {offer.version} was announced")
@@ -507,7 +510,7 @@ def _check_release_usable(base: Path, version: str) -> None:
     folder = (base / "releases" / version).resolve()
     try:
         info = json.loads((folder / "app_info.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, RecursionError) as error:
         raise UpdateError("rollback_target_damaged", f"releases/{version} has no readable app_info.json") from error
     entry = info.get("entry") if isinstance(info, dict) else None
     if not isinstance(entry, str) or not entry:

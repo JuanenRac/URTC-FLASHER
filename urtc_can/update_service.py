@@ -195,7 +195,7 @@ class UpdateService:
             raise su.UpdateError("too_big", "release listing")
         try:
             release = json.loads(raw.decode("utf-8"))
-        except ValueError as error:
+        except (ValueError, RecursionError) as error:
             raise su.UpdateError("bad_release_listing", "the release listing is not JSON") from error
         offer = su.find_update(release, self.app, self.installed, self.platform)
         self._note(event="check", result="offer" if offer else "none", offered=offer.version if offer else None)
