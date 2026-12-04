@@ -123,6 +123,7 @@ def test_the_image_patch_comes_from_the_manifest_the_given_version_or_the_name(t
     assert flasher.new_image_patch(str(nameless), version="v0.3.8") == 8
     assert flasher.new_image_patch(str(tmp_path / "URTC_MAIN_FIRMWARE_v0.3.7.bin")) == 7
     assert flasher.new_image_patch(_image(tmp_path, version="0.3.200")) is None  # more than the 7 bits the frame has
+    assert flasher.new_image_patch(_image(tmp_path, version="0.3.\u00b2")) is None  # a superscript digit is not a number
 
 
 def test_the_patch_decides_only_when_both_sides_have_one(tmp_path):

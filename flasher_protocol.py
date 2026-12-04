@@ -314,7 +314,7 @@ class URTCFlasher:
         try:
             manifest = json.loads(_read_text(firmware_path + ".manifest.json"))
             parts = str(manifest.get("version", "")).split(".") if isinstance(manifest, dict) else []
-            if len(parts) >= 2 and parts[0].isdigit() and parts[1].isdigit():
+            if len(parts) >= 2 and parts[0].isdecimal() and parts[1].isdecimal():
                 return (int(parts[0]), int(parts[1]))
         except (OSError, ValueError):
             pass
@@ -342,9 +342,9 @@ class URTCFlasher:
             candidates.append(match.group(1))
         for text in candidates:
             parts = text.split(".")
-            if len(parts) >= 3 and parts[0].isdigit() and parts[1].isdigit() and parts[2].isdigit():
+            if len(parts) >= 3 and parts[0].isdecimal() and parts[1].isdecimal() and parts[2].isdecimal():
                 return int(parts[2]) if int(parts[2]) <= 0x7F else None
-            if len(parts) >= 2 and parts[0].isdigit() and parts[1].isdigit():
+            if len(parts) >= 2 and parts[0].isdecimal() and parts[1].isdecimal():
                 return None  # a well-formed version without a patch: do not look further
         return None
 
@@ -603,7 +603,7 @@ class URTCFlasher:
         self.log(_("LOG_MANIFEST_INFO", version=version, build_date=build_date))
 
         parts = str(version).split(".")
-        if len(parts) >= 2 and parts[0].isdigit() and parts[1].isdigit():
+        if len(parts) >= 2 and parts[0].isdecimal() and parts[1].isdecimal():
             info["version"] = (int(parts[0]), int(parts[1]))
 
         if not expected_sha256:
@@ -1292,8 +1292,8 @@ class URTCFlasher:
                     raise ValueError("not a JSON object")   # a list or a number has no version: 0.0, as for a missing file
                 version_str = str(manifest.get("version", "0.0"))
                 parts = version_str.split(".")
-                slave_major = int(parts[0]) if len(parts) > 0 and parts[0].isdigit() else 0
-                slave_minor = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else 0
+                slave_major = int(parts[0]) if len(parts) > 0 and parts[0].isdecimal() else 0
+                slave_minor = int(parts[1]) if len(parts) > 1 and parts[1].isdecimal() else 0
             except (OSError, ValueError, json.JSONDecodeError):
                 pass
         slave_minor_field = slave_minor

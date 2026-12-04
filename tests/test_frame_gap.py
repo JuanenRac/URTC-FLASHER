@@ -28,6 +28,8 @@ def test_a_value_outside_the_limits_or_not_a_number_falls_back_to_the_default_wi
 
 def test_the_default_is_one_millisecond_and_the_limits_are_ordered():
     assert config.FRAME_GAP_MS == 1.0 and config.FRAME_GAP_S == 0.001 and config.FRAME_GAP_PROBLEM is None
+    gap, problem = config.parse_frame_gap_ms(10 ** 400)   # a whole number no float can hold
+    assert gap == config.FRAME_GAP_MS_DEFAULT and "frame_gap_ms" in problem
     assert config.FRAME_GAP_MS_MIN == 0.0 < config.FRAME_GAP_MS_DEFAULT < config.FRAME_GAP_MS_MAX == 50.0
 
 

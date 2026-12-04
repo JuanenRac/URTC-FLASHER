@@ -606,7 +606,10 @@ def parse_frame_gap_ms(value):
         return FRAME_GAP_MS_DEFAULT, None
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return FRAME_GAP_MS_DEFAULT, f"frame_gap_ms must be a number of milliseconds, not {value!r}"
-    gap = float(value)
+    try:
+        gap = float(value)
+    except OverflowError:   # JSON allows a whole number of any size
+        return FRAME_GAP_MS_DEFAULT, f"frame_gap_ms is outside {FRAME_GAP_MS_MIN:g}-{FRAME_GAP_MS_MAX:g} ms"
     if gap != gap or not (FRAME_GAP_MS_MIN <= gap <= FRAME_GAP_MS_MAX):
         return FRAME_GAP_MS_DEFAULT, f"frame_gap_ms {value!r} is outside {FRAME_GAP_MS_MIN:g}-{FRAME_GAP_MS_MAX:g} ms"
     return gap, None
