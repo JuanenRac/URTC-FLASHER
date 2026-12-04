@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A history file that cannot be written no longer turns a finished update step into an error:** the shared update code is current again.
+
 - **The copy of the shared code takes damaged files and odd values without a traceback:** a deeply nested or oversized value in the firmware check cache, a release listing, the update history or an application description, an evidence record with a value of the wrong type or half of a Unicode pair, and a simulator configuration that is not an object are refused or skipped.
 
 - **Odd values no longer end in a traceback:** a version written with a character that looks like a digit (a superscript) is not read as a number, and a `frame_gap_ms` too large to use falls back to the default with its reason.

@@ -409,10 +409,15 @@ def safe_extract(archive: str | Path, destination: str | Path) -> int:
 
 # --- installation, rollback, history -----------------------------------------------------------------------------
 def _history(root: Path, **entry) -> None:
+    """Appends one line to ``history.jsonl``. A history that cannot be written loses the line and nothing more: it is written after the step it records,
+    so an error here would report as failed something that is already done."""
     entry["time"] = time.strftime("%Y-%m-%dT%H:%M:%S")
-    root.mkdir(parents=True, exist_ok=True)
-    with open(root / "history.jsonl", "a", encoding="utf-8") as handle:
-        handle.write(json.dumps(entry, sort_keys=True) + "\n")
+    try:
+        root.mkdir(parents=True, exist_ok=True)
+        with open(root / "history.jsonl", "a", encoding="utf-8") as handle:
+            handle.write(json.dumps(entry, sort_keys=True) + "\n")
+    except OSError:
+        pass
 
 
 def read_history(root: str | Path) -> list[dict]:
