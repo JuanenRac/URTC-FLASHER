@@ -470,7 +470,7 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": None,
         "expansion_board": "required",
         "features": [
-            "TMC5160 10A High Current Mode",
+            "TMC5160 High Current Mode (10 A design aim)",
             "StallGuard Force Peak",
             "Strip Length Control"
         ]
