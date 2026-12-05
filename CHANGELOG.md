@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The tool profile of the crimping actuator labels the 10 A of the TMC5160A as a design aim**, not as a measured rating (copy of the shared tool table).
+
 ## [0.6.3] - Damaged files and odd values handled, and current copies of the shared code
 
 - **Current copies of the compatibility table and of the release notes tool:** the notes of a release are now refused when the table names another version of this project than the one released.
