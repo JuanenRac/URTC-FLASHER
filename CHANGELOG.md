@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Current copy of the compatibility table:** it names the shared code the firmware and the gateway now carry.
+
 - **A downgrade needs a signed order:** with the downgrade allowed, the flasher sends the order `<image>.downgrade` that sits next to the image to a bootloader that asks for it, and stops before any data when there is none. A board with an earlier bootloader is authorised with the fixed message on `0x7FD`, as before; a board that does not say which it is gets both, and each ignores the other.
 
 - **The compatibility table names the shared code each program really runs:** the Shared
