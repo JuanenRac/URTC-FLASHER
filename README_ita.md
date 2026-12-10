@@ -37,7 +37,7 @@
 
 | | |
 |---|---|
-| Versione | `0.6.3` |
+| Versione | `0.6.4` |
 | Maturità | Funzionale |
 | Test | 1041 (`python -m pytest tests -q`) |
 | Tecnologia | Python / PySide6 / Qt Quick / CAN-OTA / SWD/JTAG |
