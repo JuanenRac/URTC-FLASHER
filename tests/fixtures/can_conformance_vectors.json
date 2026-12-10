@@ -3154,6 +3154,19 @@
       }
     },
     {
+      "name": "THERMAL_CAL_CHUNK_REQ request check: check of chunk 5",
+      "message": "THERMAL_CAL_CHUNK_REQ",
+      "layout": "thermal_cal_chunk_req_request_check",
+      "fields": {
+        "chunk": 5,
+        "check": 1
+      },
+      "frame": {
+        "id": "0x254",
+        "data": "0501"
+      }
+    },
+    {
       "name": "THERMAL_CAL_CHUNK response: 2550 and 2600 centi-degrees",
       "message": "THERMAL_CAL_CHUNK",
       "layout": "thermal_cal_chunk",
@@ -3163,6 +3176,20 @@
       "frame": {
         "id": "0x255",
         "data": "09F60A2809F60A28"
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK response check: check of chunk 5",
+      "message": "THERMAL_CAL_CHUNK",
+      "layout": "thermal_cal_chunk_response_check",
+      "fields": {
+        "chunk": 5,
+        "format": 1,
+        "crc": 4660
+      },
+      "frame": {
+        "id": "0x255",
+        "data": "05011234"
       }
     },
     {
@@ -3564,6 +3591,19 @@
       "frame": {
         "id": "0x7FD",
         "data": "D09E12AD"
+      }
+    },
+    {
+      "name": "AUTHORIZE_DOWNGRADE request order_chunk: first frame, any board",
+      "message": "AUTHORIZE_DOWNGRADE",
+      "layout": "authorize_downgrade_request_order_chunk",
+      "fields": {
+        "index": 0,
+        "part": "00000000112233"
+      },
+      "frame": {
+        "id": "0x7FD",
+        "data": "0000000000112233"
       }
     },
     {
@@ -6709,6 +6749,40 @@
       "strict": true
     },
     {
+      "name": "THERMAL_CAL_CHUNK_REQ request check: check of chunk 5",
+      "message": "THERMAL_CAL_CHUNK_REQ",
+      "layout": "thermal_cal_chunk_req_request_check",
+      "frame": {
+        "id": "0x254",
+        "data": "0501"
+      },
+      "fields": {
+        "chunk": 5,
+        "check": 1
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK_REQ request: 1 bytes is too short",
+      "message": "THERMAL_CAL_CHUNK_REQ",
+      "layout": "thermal_cal_chunk_req_request_check",
+      "frame": {
+        "id": "0x254",
+        "data": "05"
+      },
+      "fields": null
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK_REQ request: one byte too many is refused when strict",
+      "message": "THERMAL_CAL_CHUNK_REQ",
+      "layout": "thermal_cal_chunk_req_request_check",
+      "frame": {
+        "id": "0x254",
+        "data": "050100"
+      },
+      "fields": null,
+      "strict": true
+    },
+    {
       "name": "THERMAL_CAL_CHUNK response: 2550 and 2600 centi-degrees",
       "message": "THERMAL_CAL_CHUNK",
       "layout": "thermal_cal_chunk",
@@ -6729,6 +6803,41 @@
         "data": "09F60A2809F60A"
       },
       "fields": null
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK response check: check of chunk 5",
+      "message": "THERMAL_CAL_CHUNK",
+      "layout": "thermal_cal_chunk_response_check",
+      "frame": {
+        "id": "0x255",
+        "data": "05011234"
+      },
+      "fields": {
+        "chunk": 5,
+        "format": 1,
+        "crc": 4660
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK response: 3 bytes is too short",
+      "message": "THERMAL_CAL_CHUNK",
+      "layout": "thermal_cal_chunk_response_check",
+      "frame": {
+        "id": "0x255",
+        "data": "050112"
+      },
+      "fields": null
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK response: one byte too many is refused when strict",
+      "message": "THERMAL_CAL_CHUNK",
+      "layout": "thermal_cal_chunk_response_check",
+      "frame": {
+        "id": "0x255",
+        "data": "0501123400"
+      },
+      "fields": null,
+      "strict": true
     },
     {
       "name": "VERSION_PATCH_RESPONSE response: application patch 5",
@@ -7567,6 +7676,29 @@
       },
       "fields": null,
       "strict": true
+    },
+    {
+      "name": "AUTHORIZE_DOWNGRADE request order_chunk: first frame, any board",
+      "message": "AUTHORIZE_DOWNGRADE",
+      "layout": "authorize_downgrade_request_order_chunk",
+      "frame": {
+        "id": "0x7FD",
+        "data": "0000000000112233"
+      },
+      "fields": {
+        "index": 0,
+        "part": "00000000112233"
+      }
+    },
+    {
+      "name": "AUTHORIZE_DOWNGRADE request: 7 bytes is too short",
+      "message": "AUTHORIZE_DOWNGRADE",
+      "layout": "authorize_downgrade_request_order_chunk",
+      "frame": {
+        "id": "0x7FD",
+        "data": "00000000001122"
+      },
+      "fields": null
     },
     {
       "name": "READBACK request: empty query",
@@ -8480,6 +8612,63 @@
       }
     },
     {
+      "name": "THERMAL_CAL_CHUNK_REQ: chunk above its maximum",
+      "message": "THERMAL_CAL_CHUNK_REQ",
+      "layout": "thermal_cal_chunk_req_request_check",
+      "fields": {
+        "chunk": 48,
+        "check": 1
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK_REQ: check above its maximum",
+      "message": "THERMAL_CAL_CHUNK_REQ",
+      "layout": "thermal_cal_chunk_req_request_check",
+      "fields": {
+        "chunk": 5,
+        "check": 2
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK_REQ: check below its minimum",
+      "message": "THERMAL_CAL_CHUNK_REQ",
+      "layout": "thermal_cal_chunk_req_request_check",
+      "fields": {
+        "chunk": 5,
+        "check": 0
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK: chunk above its maximum",
+      "message": "THERMAL_CAL_CHUNK",
+      "layout": "thermal_cal_chunk_response_check",
+      "fields": {
+        "chunk": 48,
+        "format": 1,
+        "crc": 4660
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK: format above its maximum",
+      "message": "THERMAL_CAL_CHUNK",
+      "layout": "thermal_cal_chunk_response_check",
+      "fields": {
+        "chunk": 5,
+        "format": 2,
+        "crc": 4660
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK: format below its minimum",
+      "message": "THERMAL_CAL_CHUNK",
+      "layout": "thermal_cal_chunk_response_check",
+      "fields": {
+        "chunk": 5,
+        "format": 0,
+        "crc": 4660
+      }
+    },
+    {
       "name": "BOOTLOADER_SELECT: a payload that is not the magic one",
       "message": "BOOTLOADER_SELECT",
       "layout": "bootloader_select_request_probe",
@@ -8634,6 +8823,15 @@
       "layout": "authorize_downgrade",
       "fields": {
         "magic": "00000000"
+      }
+    },
+    {
+      "name": "AUTHORIZE_DOWNGRADE: index above its maximum",
+      "message": "AUTHORIZE_DOWNGRADE",
+      "layout": "authorize_downgrade_request_order_chunk",
+      "fields": {
+        "index": 11,
+        "part": "00000000112233"
       }
     },
     {

@@ -117,8 +117,8 @@ def test_downgrade_authorisation_uses_the_shared_magic():
     magic = next(m for m in VECTORS["magic_payloads"] if m["name"] == "authorize_downgrade")
     source = Path(flasher_protocol.__file__).read_text(encoding="utf-8")
     assert flasher_config.CAN_ID_AUTHORIZE_DOWNGRADE == _id(magic["id"])
-    expected = ", ".join(f"0x{byte:02X}" for byte in _hex(magic["data"]))
-    assert expected in source or expected.lower() in source.lower()
+    assert flasher_protocol.downgrade_order.MAGIC == _hex(magic["data"])
+    assert "CAN_ID_AUTHORIZE_DOWNGRADE, downgrade_order.MAGIC" in source
 
 
 @pytest.mark.parametrize("vector", VECTORS["slcan_encode"], ids=lambda vector: vector["line"])

@@ -119,10 +119,10 @@ def run_cli(argv):
     parser.add_argument("--version", default=None, metavar="MAJOR.MINOR[.PATCH]",
                         help="Version of the firmware file, for an image that has no .manifest.json and no version in its name (never guessed); the optional patch is sent only to a bootloader that reads it")
     parser.add_argument("--allow-downgrade", action="store_true",
-                         help="Send CAN_ID_AUTHORIZE_DOWNGRADE (0x7FD) before ending the update, "
-                              "bypassing the bootloader's own anti-rollback check for this attempt "
-                              "only - use to deliberately revert to an older, still-signed release. "
-                              "Off by default.")
+                         help="Allow this attempt only to install an older, still-signed release. A current "
+                              "bootloader needs the signed order <image>.downgrade next to the image "
+                              "(tools/sign_downgrade_order.py of the firmware repository); an earlier one takes "
+                              "the fixed message on 0x7FD. Off by default.")
     parser.add_argument("--check-only", action="store_true",
                         help="Check the image and print the plan of the update without opening any bus or sending a frame (no --port needed): the plausibility of the file, the "
                              "published digest, the release signature, the version and the steps. Exit 0 when the flasher would go on with this image, 2 when it would refuse it.")

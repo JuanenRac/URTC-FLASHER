@@ -49,6 +49,7 @@ from flasher_config import (
 )
 
 import flasher_image_trust as _image_trust
+from urtc_can import downgrade_order
 from urtc_can import image_header as _image_header
 from urtc_can import protocol as _wire
 
@@ -89,6 +90,7 @@ class ImagePlan:
     record: bytes | None
     signature: bytes | None  # the HMAC of the main board (None for a record-only image and for the slave)
     version: tuple | None    # (major, minor) reported to the main bootloader (None for the slave, which reads it elsewhere)
+    downgrade_order: bytes | None = None  # the signed order found next to the image (main board only); sent only when a downgrade is asked for
 
 
 # the words that say why the header inside an image was refused (the status names of urtc_can/image_header.py)
@@ -221,6 +223,7 @@ class URTCFlasher:
         result["patch_aware"] = True
         result["version_patch"] = None if patch_byte == PATCH_UNKNOWN else patch_byte
         result["accepts_patch_in_end_update"] = bool(flags & 1)
+        result["wants_signed_downgrade"] = bool(flags & _wire.VERSION_FLAG_SIGNED_DOWNGRADE)
 
     @staticmethod
     def _end_update_minor_field(minor, patch, accepts_patch):
@@ -718,6 +721,22 @@ class URTCFlasher:
             self.can.send_frame(can_id, bytes([i]) + padded[i * self.RECORD_CHUNK_BYTES:(i + 1) * self.RECORD_CHUNK_BYTES])
             time.sleep(0.01)
 
+    def _downgrade_order_for(self, firmware_path):
+        """The signed downgrade order next to the image (<image>.downgrade), or None when there is none. A file that is there but is not an order is an error."""
+        candidates = [firmware_path + downgrade_order.FILE_SUFFIX]
+        stem, ext = os.path.splitext(firmware_path)
+        if ext.lower() in (".bin", ".hex"):
+            candidates.append(stem + downgrade_order.FILE_SUFFIX)
+        for path in candidates:
+            if not os.path.isfile(path):
+                continue
+            try:
+                with open(path, "r", encoding="utf-8") as f:
+                    return downgrade_order.decode_file(f.read())
+            except (OSError, ValueError) as e:
+                raise FlashError(_("ERR_DOWNGRADE_ORDER_BAD", name=os.path.basename(path), reason=str(e))) from e
+        return None
+
     def precheck(self, firmware_path, target="master", version=None):
         """Every check of an image that needs no answer from the board: size, the header inside the image, the manifest, the signing key found to differ by
         report_version_change(), the .imgsig record, a signature to send and the version. Raises FlashError and sends nothing. Callers run it BEFORE anything
@@ -759,7 +778,8 @@ class URTCFlasher:
             signature = None
         # The version the bootloader records (and compares for the anti-rollback of the NEXT update) is the real version of this image: the manifest's, the one the caller gave, or the
         # one in the file name (URTC_MAIN_FIRMWARE_v0.3.3.bin). It is never invented: reporting a made-up 1.0 made every later official image look older and be rejected.
-        return ImagePlan(firmware_path, "master", firmware, crc32, sha256, record, signature, self._resolve_version(firmware_path, manifest_info, version))
+        return ImagePlan(firmware_path, "master", firmware, crc32, sha256, record, signature, self._resolve_version(firmware_path, manifest_info, version),
+                         self._downgrade_order_for(firmware_path))
 
     def _plan_for(self, plan, firmware_path, target, version=None):
         """The given plan when it is the one of this file and board, else a new one."""
@@ -791,6 +811,17 @@ class URTCFlasher:
         payload = struct.pack(">II", size, THIS_HARDWARE_ID)
         self.can.send_frame(CAN_ID_START_UPDATE, payload)
         self._wait_for(CAN_ID_STATUS, timeout=5.0, expected_status_value=0x03)  # STATUS_RECEIVING specifically - not just STATUS_ERASING, which arrives first but before the (up to ~2s) erase has actually finished
+
+        # --- a downgrade: which authorisation does this bootloader take? Asked now, before the data, so that a missing order stops the update at once. ---
+        wants_signed_order = False
+        if allow_downgrade:
+            try:
+                board = self.query_version(timeout=0.8)
+            except Exception:
+                board = None
+            wants_signed_order = bool(board is not None and board["responder"] == "bootloader" and board.get("wants_signed_downgrade"))
+            if wants_signed_order and plan.downgrade_order is None:
+                raise FlashError(_("ERR_DOWNGRADE_NEEDS_ORDER", name=os.path.basename(firmware_path) + downgrade_order.FILE_SUFFIX))
 
         # --- 0x7EC x11: the Ed25519 record of the image (the bootloader verifies it) ---
         if record is not None:
@@ -920,15 +951,19 @@ class URTCFlasher:
         self.log(_("LOG_TRANSFER_COMPLETE", size=size, elapsed=transfer_elapsed,
                   kbps=overall_kbps, retries=total_retries, retry_word=retry_word))
 
-        # --- 0x7FD: authorize downgrade for THIS attempt, if requested -
-        # must arrive before 0x7F4 below, since HandleEndUpdate consumes
-        # the flag the moment its own anti-rollback check runs. Deliberate
-        # magic payload (see CANBUS.TXT) - never sent unless the caller
-        # explicitly opted in. ---
+        # --- 0x7FD: authorize downgrade for THIS attempt, if requested - must arrive before 0x7F4 below, since the bootloader judges it at the end of the
+        # update. A current bootloader takes the signed order (11 frames of 8 bytes); an earlier one takes the four fixed bytes. Each ignores the other
+        # form, so a board that did not say which it is gets both. Never sent unless the caller explicitly opted in. ---
         if allow_downgrade:
-            self.log(_("LOG_SENDING_AUTHORIZE_DOWNGRADE"))
-            self.can.send_frame(CAN_ID_AUTHORIZE_DOWNGRADE, bytes([0xD0, 0x9E, 0x12, 0xAD]))
-            time.sleep(0.01)
+            if plan.downgrade_order is not None:
+                self.log(_("LOG_SENDING_DOWNGRADE_ORDER"))
+                for frame in downgrade_order.chunks(plan.downgrade_order):
+                    self.can.send_frame(CAN_ID_AUTHORIZE_DOWNGRADE, frame)
+                    time.sleep(0.01)
+            if not wants_signed_order:
+                self.log(_("LOG_SENDING_AUTHORIZE_DOWNGRADE"))
+                self.can.send_frame(CAN_ID_AUTHORIZE_DOWNGRADE, downgrade_order.MAGIC)
+                time.sleep(0.01)
 
         # --- 0x7F4: end update (CRC32 + version) - report_major/minor
         # come from the firmware file's own manifest when available (see

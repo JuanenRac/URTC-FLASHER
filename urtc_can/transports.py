@@ -431,14 +431,16 @@ class MockCAN:
     ``installed_patch``: 0-127 or PATCH_UNKNOWN to make the board also send 0x7E9; ``accepts_patch`` sets its flag.
     ``slave_version``: a dict with ``version`` (major, minor), optional ``patch``, ``bootloader`` (major) and
     ``patch_extension``; without it the slave stays silent. The last end-of-update payloads are kept in
-    ``end_update_payload`` and ``slave_end_update_payload``.
+    ``end_update_payload`` and ``slave_end_update_payload``. ``signed_downgrade`` makes the board say (in 0x7E9) that
+    it allows an older version only with a signed order.
     """
 
     def __init__(self, simulate_failure: int | None = None, log: Callable[[str], None] | None = None,
                  installed_version: tuple[int, int] = (0, 2), installed_image: bytes = b"", installed_patch: int | None = None,
                  accepts_patch: bool = False, slave_version: dict | None = None, page_size: int = protocol.FLASH_PAGE_SIZE,
-                 delay: float = 0.005) -> None:
+                 delay: float = 0.005, signed_downgrade: bool = False) -> None:
         self.log = log or _noop_log
+        self.signed_downgrade = signed_downgrade
         self.simulate_failure = simulate_failure
         self.installed_version = installed_version
         self.installed_image = bytes(installed_image)
@@ -472,9 +474,10 @@ class MockCAN:
             self._queue.append((protocol.CAN_ID_VERSION_RESPONSE, bytes([0x01]) + struct.pack(">I", protocol.HARDWARE_ID_MAIN)
                                 + struct.pack(">H", self.installed_version[0]) + bytes([self.installed_version[1]])))
             self._queue.append((protocol.CAN_ID_BOOTLOADER_VERSION_RESPONSE, bytes([1, 0, 1])))
-            if self.installed_patch is not None:
-                self._queue.append((protocol.CAN_ID_VERSION_PATCH_RESPONSE,
-                                    bytes([0x01, self.installed_patch, protocol.PATCH_FLAG_ACCEPTS_IN_END_UPDATE if self.accepts_patch else 0x00])))
+            if self.installed_patch is not None or self.signed_downgrade:
+                flags = (protocol.PATCH_FLAG_ACCEPTS_IN_END_UPDATE if self.accepts_patch else 0) | (protocol.VERSION_FLAG_SIGNED_DOWNGRADE if self.signed_downgrade else 0)
+                known_patch: int = protocol.PATCH_UNKNOWN if self.installed_patch is None else self.installed_patch
+                self._queue.append((protocol.CAN_ID_VERSION_PATCH_RESPONSE, bytes([0x01, known_patch, flags])))
         elif can_id == protocol.CAN_ID_SLAVE_VERSION_RESP_1 and self.slave_version is not None:
             info = self.slave_version
             major, minor = info.get("version", (0, 1))

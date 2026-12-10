@@ -26,6 +26,10 @@
       "from": "src/urtc_common/conformance.py",
       "sha256": "ac21e8b66c3c7f0865d67cebf75b0347aee227efb51fed0c22a5fb133dfeae10"
     },
+    "downgrade_order.py": {
+      "from": "src/urtc_common/downgrade_order.py",
+      "sha256": "78cc48c4ee805e70f7245949b327fd026a865de4a7e1e269b9d61a39087a0609"
+    },
     "ed25519.py": {
       "from": "src/urtc_common/ed25519.py",
       "sha256": "c32eae555fee5c8d5061aeffcb44be1c116c628bc28aff3f62897fa925cbda6f"
@@ -156,7 +160,7 @@
     },
     "protocol.py": {
       "from": "src/urtc_common/protocol.py",
-      "sha256": "1323799bf692486490da0f49197a27c2a6199addf2a96f1cdcfe37a190c16127"
+      "sha256": "53a95545860a2085070cf28b46c5902dbbb0bff939c345b5c2b28965160059c5"
     },
     "quick_state.py": {
       "from": "src/urtc_common/quick_state.py",
@@ -184,7 +188,7 @@
     },
     "transports.py": {
       "from": "src/urtc_common/transports.py",
-      "sha256": "c7adede6b7025cb0639ec0ed50cfc86f07243abafaff41fa07be39a336605cdb"
+      "sha256": "72a9c2877bf1a4e311b9f0ceee56999774db498fffe56df328e81b25bf92af73"
     },
     "update_controller.py": {
       "from": "src/urtc_common/update_controller.py",
