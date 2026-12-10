@@ -4,6 +4,20 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The compatibility table names the shared code each program really runs:** the Shared
+
+code column of the copy in `docs/` now follows the copy of the protocol code of each project.
+
+- **An image with no release signature is now refused by default**, as the web studio and the updater do; for an image you built yourself set `require_release_signature` to `false` in `urtc_config.json` or use `--allow-unsigned` for one run. A signature record that does not verify is refused too (`imgsig_precheck` is now `refuse` by default).
+
+- **Update reports no longer carry the name of the account of the computer:** operator is empty unless you set `report_operator`.
+
+- **A signing key can be named by file** (`hmac_key_file`, `slave_hmac_key_file`), so that it does not have to be written in `urtc_config.json`.
+
+- **The check that the copies of the shared code are current now runs in the CI:** it was skipped on every run because the shared repository was not checked out there. Every job that runs the tests fetches it first, and on a runner its absence is a failure.
+
+- **A refused image no longer costs the board anything:** every check of the image now runs before the F-RAM is erased and before the board is asked to restart into its bootloader, both in the window and on the command line. Until now an image rejected for its signature, size or manifest was refused after the saved state was already gone and the tool had been stopped.
+
 ## [0.6.3] - Damaged files and odd values handled, and current copies of the shared code
 
 - **Current copies of the compatibility table and of the release notes tool:** the notes of a release are now refused when the table names another version of this project than the one released.

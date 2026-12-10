@@ -21,13 +21,13 @@
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Language-Python-3776AB.svg" alt="Python">
   <img src="https://img.shields.io/badge/UI-Qt%20Quick-38d4e6.svg" alt="Qt Quick">
-  <img src="https://img.shields.io/badge/Tests-1017-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-1034-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Protocol-CAN--OTA-orange.svg" alt="CAN-OTA">
 </p>
 
 ---
 
-**诚实核查 - 今天真正能运行的部分：** `tests/` 下有 77 个 pytest 文件（1017 个测试：全部通过，其中 106 个在没有 PySide6 时跳过）——针对真实 `MockCAN` 传输（`flasher_transports.py`）的 CAN-OTA 协议测试，它会回放完整的模拟引导程序序列（开始／擦除／接收、页数据 + PAGE_ACK、签名记录帧、以真实成功或特定 `VERIFY_FAIL_REASON` 结束更新）；签名规则（无需任何密钥即发送已发布的签名、拒绝未签名镜像、清单 sha256 不符时在任何总线通信前拒绝）；镜像完整性检查；以及随附 `firmware/` 与其清单的核对。GitHub Actions（`.github/workflows/ci.yml`）在每次推送时运行这套测试，`tools/build_test.py` 也会在 `build-test.sh`/`.bat` 中运行。它还会运行 `ruff check` 和 `python -m mypy`（对程序及共享代码副本的类型检查）。根目录下的三个 `verify_qt_*.py` 脚本是 pytest 之外的真实端到端检查（需要真实的 Qt 事件循环；用 `QT_QPA_PLATFORM=offscreen python verify_qt_*.py` 运行）；`verify_qt_swd_full_chip_flash.py` 只以 `dry_run=True` 构造 `PyOCDCLI`/`CubeProgrammerCLI` 命令。这些都没有在本环境中针对真实板卡运行过。已发布的内容请参见 `CHANGELOG.md`。模拟的引导程序（`MockCAN`）只是根据协议说明编写的模型：它能重现页确认、不完整的最后一页和回读帧，但它不是真正的引导程序，所以测试全部通过并不能代替在真实板卡上的试验（官方 73476 字节镜像曾无法安装、备份的最后一帧曾被丢弃，而测试却是通过的，正是因为模拟比真正的引导程序更宽松）。
+**诚实核查 - 今天真正能运行的部分：** `tests/` 下有 79 个 pytest 文件（1034 个测试：全部通过，其中 108 个在没有 PySide6 时跳过）——针对真实 `MockCAN` 传输（`flasher_transports.py`）的 CAN-OTA 协议测试，它会回放完整的模拟引导程序序列（开始／擦除／接收、页数据 + PAGE_ACK、签名记录帧、以真实成功或特定 `VERIFY_FAIL_REASON` 结束更新）；签名规则（无需任何密钥即发送已发布的签名、拒绝未签名镜像、清单 sha256 不符时在任何总线通信前拒绝）；镜像完整性检查；以及随附 `firmware/` 与其清单的核对。GitHub Actions（`.github/workflows/ci.yml`）在每次推送时运行这套测试，`tools/build_test.py` 也会在 `build-test.sh`/`.bat` 中运行。它还会运行 `ruff check` 和 `python -m mypy`（对程序及共享代码副本的类型检查）。根目录下的三个 `verify_qt_*.py` 脚本是 pytest 之外的真实端到端检查（需要真实的 Qt 事件循环；用 `QT_QPA_PLATFORM=offscreen python verify_qt_*.py` 运行）；`verify_qt_swd_full_chip_flash.py` 只以 `dry_run=True` 构造 `PyOCDCLI`/`CubeProgrammerCLI` 命令。这些都没有在本环境中针对真实板卡运行过。已发布的内容请参见 `CHANGELOG.md`。模拟的引导程序（`MockCAN`）只是根据协议说明编写的模型：它能重现页确认、不完整的最后一页和回读帧，但它不是真正的引导程序，所以测试全部通过并不能代替在真实板卡上的试验（官方 73476 字节镜像曾无法安装、备份的最后一帧曾被丢弃，而测试却是通过的，正是因为模拟比真正的引导程序更宽松）。
 
 ---
 
@@ -39,7 +39,7 @@
 |---|---|
 | 版本 | `0.6.3` |
 | 成熟度 | 可用 |
-| 测试 | 1017 (`python -m pytest tests -q`) |
+| 测试 | 1034 (`python -m pytest tests -q`) |
 | 技术栈 | Python / PySide6 / Qt Quick / CAN-OTA / SWD/JTAG |
 | 目标 | 使用者的电脑 |
 | 真实硬件 | 仅模拟：使用模拟器、替身或仿真测试；此版本没有在真实硬件上运行的记录 |
@@ -237,7 +237,7 @@ MLX9064x 系列热传感器（或完全没有）中实际装配的是哪一种�
 `docs/CANBUS.TXT`）；一个较旧的引导程序只会从不应答，表现为一次明确的
 超时，而非一个静默的空文件。实际上，这意味着该备份适用于没有有效应用程序、或更新进行到一半被中断的板卡：板卡有有效应用程序时，除非收到开始更新帧（`0x7F1`），引导程序会在复位约 600 ms 后跳转到应用程序，而本工具没有让引导程序持续等待的按钮（那需要修改引导程序）。对于正常运行的板卡，请改用 SWD/JTAG（第 6 节）备份闪存。
 
-**版本与签名提示**：传输之前，工具会询问板卡当前安装了什么，并记录“已安装 vX.Y -> 新版本 vA.B”；如果新版本更旧，会警告除非允许降级，否则引导程序将拒绝，并建议先做备份。如果某个镜像的清单表明它使用公开的开发密钥签名（测试构建即是如此；正式发布版本不使用该密钥签名），文件名下方会显示红色警告；在 `urtc_config.json` 中设置 `"require_production_signature": true` 即可完全拒绝此类镜像。发布其所接受签名密钥指纹的引导程序，会在传输前与镜像清单中的 `signing_key_id` 比较：不一致时按 `urtc_config.json` 中的 `"key_id_precheck"` 处理，仅记录（`"warn"`，默认）、拒绝（`"refuse"`）或不检查（`"off"`）；没有指纹的引导程序或清单永远不算不一致。仅在模拟引导程序上试过。当板卡从没有有效固件的引导程序中应答时，会自动选中 `firmware/` 中找到的最新官方主板镜像，供你检查后刷写。每次更新成功后会写入一份小报告（`logs/urtc_update_report_*.json`：工具版本、操作员、镜像名称、大小与 SHA-256、更新前后的版本）；报告带有自己的 SHA-256，因此被修改时能够察觉，但它不是签名。
+**版本与签名提示**：传输之前，工具会询问板卡当前安装了什么，并记录“已安装 vX.Y -> 新版本 vA.B”；如果新版本更旧，会警告除非允许降级，否则引导程序将拒绝，并建议先做备份。如果某个镜像的清单表明它使用公开的开发密钥签名（测试构建即是如此；正式发布版本不使用该密钥签名），文件名下方会显示红色警告；在 `urtc_config.json` 中设置 `"require_production_signature": true` 即可完全拒绝此类镜像。发布其所接受签名密钥指纹的引导程序，会在传输前与镜像清单中的 `signing_key_id` 比较：不一致时按 `urtc_config.json` 中的 `"key_id_precheck"` 处理，仅记录（`"warn"`，默认）、拒绝（`"refuse"`）或不检查（`"off"`）；没有指纹的引导程序或清单永远不算不一致。仅在模拟引导程序上试过。当板卡从没有有效固件的引导程序中应答时，会自动选中 `firmware/` 中找到的最新官方主板镜像，供你检查后刷写。每次更新成功后会写入一份小报告（`logs/urtc_update_report_*.json`：工具版本、操作员（未设置 `report_operator` 时为空）、镜像名称、大小与 SHA-256、更新前后的版本）；报告带有自己的 SHA-256，因此被修改时能够察觉，但它不是签名。
 
 **镜像内部的头**：用封印后的头构建的固件镜像（URTC-COMMON 的 `stamp_image.py seal`）会在文件本身中写明它面向的硬件、版本、长度和 CRC-32。在发送第一帧之前，刷写器会读取它，并拒绝：面向其他板卡的镜像、与文件名不一致的版本、长度或 CRC-32 不符的镜像、无人封印的头，以及 `.urimg` 文件（头放在二进制之前，永远不会被刷写）。没有头的旧镜像会带着警告刷写；`urtc_config.json` 中的 `image_header_policy` 可以改变这一点：`accept`（不警告）、`warn`（默认）或 `require`（拒绝）。
 
@@ -579,7 +579,7 @@ python3 urtc_flasher.py --cli --transport mock --file firmware.bin --no-trigger
 }
 ```
 `frame_gap_ms` 是一次传输中 8 字节数据帧之间的停顿（毫秒，默认 1.0，范围 0 到 50；0 表示连续发送）；超出范围的值会回退到默认值。
-`require_release_signature`（默认 `false`，只有 `true` 才生效）会拒绝旁边没有 `.sig` 的固件文件，签名错误的文件始终被拒绝。`imgsig_precheck` 在传输之前于本机检查 `<镜像>.imgsig` 记录，依据内置的引导程序信任表副本：`warn`（默认）记录无法验证的记录并继续，`refuse` 在发送任何数据帧之前停止，`off` 跳过检查；最终裁决始终由引导程序做出。
+旁边没有发布签名（`<镜像>.sig`）的固件文件会被拒绝，签名错误的文件始终被拒绝。对于你自己构建的镜像，请在 `urtc_config.json` 中把 `require_release_signature` 设为 `false`（只有 `false` 才能关闭），或在命令行加上 `--allow-unsigned`，仅对本次运行生效。`imgsig_precheck` 在传输之前于本机检查 `<镜像>.imgsig` 记录，依据内置的引导程序信任表副本：`refuse`（默认）在记录无法验证时于发送任何帧之前停止，`warn` 记录后继续，`off` 跳过检查；最终裁决始终由引导程序做出。对镜像的所有检查都在擦除 F-RAM 以及要求板卡重启进入引导程序之前完成。签名密钥可以用文件指定（`hmac_key_file`、`slave_hmac_key_file`），这样就不必写在 `urtc_config.json` 中。
 每个字段都是可选的——只覆盖实际需要更改的内容。缺失的字段会回退到本工具
 自身内置的默认值。**内存映射和 HardwareID 的覆盖仅适用于主板自身的常量**（唯一的例外是上一代扩展从机的签名密钥 `slave_hmac_key_hex`，它也可以在这里设置，但当前的从机引导程序不持有密钥，因此不会用它签名任何内容）——扩展从机芯片
 自身的等效常量（`SLAVE_BOOTLOADER_FLASH_ADDR`、`SLAVE_APP_FLASH_ADDR`、
@@ -815,7 +815,7 @@ SWD/JTAG 编程之前也会执行相同的检查。
 
 ## 🧪 测试
 
-测试套件在 77 个文件中共有 1017 个测试（`python -m pytest tests -q`；在没有屏幕的机器上使用 Qt 时设置 `QT_QPA_PLATFORM=offscreen`；其中 106 个需要 PySide6，没有它时会被跳过）：针对真实 `MockCAN` 传输层的 CAN-OTA 协议（它回放完整的模拟引导程序：开始、擦除、接收、页数据和 ACK、签名记录帧、带真实成功或特定 `VERIFY_FAIL_REASON` 的更新结束）、签名规则、镜像完整性检查、`firmware/` 中内置的固件与其清单的核对、用 `dry_run` 构造的 SWD/JTAG 命令、语言文件和 Qt Quick 面板。根目录下的三个脚本（`verify_qt_*.py`）对 Qt 面板做端到端驱动。CI 还会运行 `ruff check`、`python -m mypy` 和 `tools/ci_validate.py`。`MockCAN` 只是根据协议写成的模型：它比真实的引导程序宽容，所以测试全绿并不能代替在真实板卡上的试验。
+测试套件在 79 个文件中共有 1034 个测试（`python -m pytest tests -q`；在没有屏幕的机器上使用 Qt 时设置 `QT_QPA_PLATFORM=offscreen`；其中 108 个需要 PySide6，没有它时会被跳过）：针对真实 `MockCAN` 传输层的 CAN-OTA 协议（它回放完整的模拟引导程序：开始、擦除、接收、页数据和 ACK、签名记录帧、带真实成功或特定 `VERIFY_FAIL_REASON` 的更新结束）、签名规则、镜像完整性检查、`firmware/` 中内置的固件与其清单的核对、用 `dry_run` 构造的 SWD/JTAG 命令、语言文件和 Qt Quick 面板。根目录下的三个脚本（`verify_qt_*.py`）对 Qt 面板做端到端驱动。CI 还会运行 `ruff check`、`python -m mypy` 和 `tools/ci_validate.py`。`MockCAN` 只是根据协议写成的模型：它比真实的引导程序宽容，所以测试全绿并不能代替在真实板卡上的试验。
 
 ### 运维与工具
 
@@ -843,7 +843,7 @@ URTC-FLASHER/
 ├── urtc_can/                                          协议、传输和更新（副本）
 ├── urtc_ui/                                           界面辅助（副本）
 ├── firmware/                                          镜像存放处（起初为空）
-├── tests/                                             77 个测试文件，每个领域一个
+├── tests/                                             79 个测试文件，每个领域一个
 ├── language/                                          八个 .lng 语言文件
 ├── assets/                                            QML、横幅和图标
 ├── docs/                                              架构、构建与运行

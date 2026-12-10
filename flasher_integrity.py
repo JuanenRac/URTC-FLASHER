@@ -178,8 +178,8 @@ def preflight_image(path: str) -> Preflight:
     """Every published digest (`<image>.sha256` and the manifest's sha256)
     must match the image, and must agree with each other. A release signature
     (`<image>.sig`) next to the image must verify against the pinned key of the
-    releases; a missing one is only an error once the transition is over
-    (flasher_release_signature.REQUIRE_RELEASE_SIGNATURE)."""
+    releases; a missing one is an error too unless the requirement was switched
+    off (flasher_release_signature.REQUIRE_RELEASE_SIGNATURE)."""
     status = release_signature.check_file(path)
     refused = release_signature.refusal(status)
     unreadable = unreadable_published_files(path)

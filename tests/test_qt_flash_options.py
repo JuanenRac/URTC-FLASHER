@@ -30,6 +30,9 @@ class FakeFlasher:
         FakeFlasher.calls.append(("report", target))
         return {"installed": (1, 0), "new": (1, 1), "downgrade": False}
 
+    def precheck(self, path, target="master"):
+        FakeFlasher.calls.append(("precheck", target))
+
     def trigger_bootloader_entry(self):
         FakeFlasher.calls.append("trigger")
 
@@ -39,10 +42,10 @@ class FakeFlasher:
     def erase_fram(self):
         FakeFlasher.calls.append("erase_fram")
 
-    def flash(self, path, allow_downgrade=False):
+    def flash(self, path, allow_downgrade=False, plan=None):
         FakeFlasher.calls.append(("flash", allow_downgrade))
 
-    def flash_slave(self, path):
+    def flash_slave(self, path, plan=None):
         FakeFlasher.calls.append("flash_slave")
 
     def read_back_flash(self, path):
@@ -126,20 +129,20 @@ class QtFlashOptionsTests(unittest.TestCase):
     # -- worker -----------------------------------------------------------
     def test_a_main_board_update_enters_the_bootloader_then_flashes_without_downgrade(self):
         self._run()
-        self.assertEqual(FakeFlasher.calls, [("report", "master"), "trigger", ("flash", False)])
+        self.assertEqual(FakeFlasher.calls, [("report", "master"), ("precheck", "master"), "trigger", ("flash", False)])
         self.assertEqual(self.results, ["FLASH_COMPLETE"])
 
     def test_a_slave_update_uses_the_slave_path(self):
         self._run(target="slave")
-        self.assertEqual(FakeFlasher.calls, [("report", "slave"), "trigger_slave", "flash_slave"])
+        self.assertEqual(FakeFlasher.calls, [("report", "slave"), ("precheck", "slave"), "trigger_slave", "flash_slave"])
 
     def test_without_the_trigger_option_the_board_is_assumed_to_be_in_its_bootloader(self):
         self._run(trigger=False)
-        self.assertEqual(FakeFlasher.calls, [("report", "master"), ("flash", False)])
+        self.assertEqual(FakeFlasher.calls, [("report", "master"), ("precheck", "master"), ("flash", False)])
 
     def test_fram_is_erased_before_the_flash_only_when_the_bootloader_entry_is_requested(self):
         self._run(erase_fram=True)
-        self.assertEqual(FakeFlasher.calls, [("report", "master"), "erase_fram", "trigger", ("flash", False)])
+        self.assertEqual(FakeFlasher.calls, [("report", "master"), ("precheck", "master"), "erase_fram", "trigger", ("flash", False)])
         FakeFlasher.calls = []
         self._run(erase_fram=True, trigger=False)
         self.assertNotIn("erase_fram", FakeFlasher.calls)

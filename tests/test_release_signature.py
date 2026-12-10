@@ -66,7 +66,7 @@ def test_a_changed_or_renamed_image_is_blocked(signed_image):
     assert check.blocked and check.release_signature == "invalid"
 
 
-def test_an_unsigned_image_passes_during_the_transition_and_is_blocked_after(signed_image, monkeypatch):
+def test_an_unsigned_image_passes_only_when_the_requirement_is_switched_off(signed_image, monkeypatch):
     Path(str(signed_image) + ".sig").unlink()
     check = flasher_integrity.preflight_image(str(signed_image))
     assert (check.blocked, check.release_signature) == (False, "unsigned")
@@ -80,10 +80,10 @@ def test_garbage_in_the_signature_file_is_invalid_not_a_crash(signed_image):
     assert flasher_integrity.preflight_image(str(signed_image)).release_signature == "invalid"
 
 
-def test_the_requirement_of_a_release_signature_is_read_from_the_settings_and_only_true_counts():
+def test_the_requirement_of_a_release_signature_is_read_from_the_settings_and_only_false_switches_it_off():
     import flasher_config
 
-    assert flasher_config.release_signature_required({}) is False
-    assert flasher_config.release_signature_required({"require_release_signature": True}) is True
-    for value in (False, None, 1, "true", "yes", [True], 0):
-        assert flasher_config.release_signature_required({"require_release_signature": value}) is False
+    assert flasher_config.release_signature_required({}) is True
+    assert flasher_config.release_signature_required({"require_release_signature": False}) is False
+    for value in (True, None, 1, "false", "no", [False], 0):
+        assert flasher_config.release_signature_required({"require_release_signature": value}) is True

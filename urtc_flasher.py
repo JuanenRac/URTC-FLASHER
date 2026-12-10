@@ -75,6 +75,7 @@ elif not HAVE_SERIAL:
 from flasher_integrity import preflight_image
 from flasher_config import _CONFIG_LOADED, _load_config_overrides
 from flasher_transports import SLCAN, SLCANError, SocketCAN, SocketCANError, PythonCAN, PythonCANError, MockCAN
+import flasher_release_signature as release_signature
 from flasher_protocol import URTCFlasher, FlashError
 from flasher_validation import validate_firmware_file
 from flasher_config import FLASHER_VERSION
@@ -138,8 +139,19 @@ def run_cli(argv):
                          help="With --scenario: the seed of the scenario for this run (default: the one in the file).")
     parser.add_argument("--evidence-dir", default=None, metavar="DIR",
                          help="With --scenario: the folder for the report and the evidence record (default: the logs folder).")
+    parser.add_argument("--allow-unsigned", action="store_true",
+                         help="Accept an image with no release signature (<image>.sig) in this run, for one you built yourself. A wrong signature is still refused.")
     args = parser.parse_args(argv)
+    required_before = release_signature.REQUIRE_RELEASE_SIGNATURE
+    if args.allow_unsigned:
+        release_signature.REQUIRE_RELEASE_SIGNATURE = False
+    try:
+        return _run_parsed(args)
+    finally:
+        release_signature.REQUIRE_RELEASE_SIGNATURE = required_before
 
+
+def _run_parsed(args):
     if args.check_only:
         if args.scenario or args.seed is not None or args.evidence_dir:
             _cli_log("ERROR: --check-only opens no bus: it does not go with --scenario, --seed or --evidence-dir.")
@@ -221,10 +233,12 @@ def run_cli(argv):
         _cli_log(f"Connected via {args.transport}" + (f" on {args.port}." if args.port else "."))
 
         flasher = URTCFlasher(transport, log=_cli_log, progress_cb=lambda pct: None)
+        plan = None
         if not args.no_trigger:
             flasher.report_version_change(args.file, "master", args.version)
+            plan = flasher.precheck(args.file, "master", args.version)  # a refused image never makes the board leave its application
             flasher.trigger_bootloader_entry()
-        flasher.flash(args.file, allow_downgrade=args.allow_downgrade, version=args.version)
+        flasher.flash(args.file, allow_downgrade=args.allow_downgrade, version=args.version, plan=plan)
         _cli_log("SUCCESS: firmware update complete.")
         return 0
     except KeyboardInterrupt:
@@ -263,10 +277,12 @@ def _run_with_scenario(args, scenario, check, size):
         with flasher_scenario.virtual_clock(virtual):
             bus.open_channel()
             flasher = URTCFlasher(bus, log=_cli_log, progress_cb=lambda pct: None)
+            plan = None
             if not args.no_trigger:
                 versions = flasher.report_version_change(args.file, "master", args.version)
+                plan = flasher.precheck(args.file, "master", args.version)
                 flasher.trigger_bootloader_entry()
-            flasher.flash(args.file, allow_downgrade=args.allow_downgrade, version=args.version)
+            flasher.flash(args.file, allow_downgrade=args.allow_downgrade, version=args.version, plan=plan)
         _cli_log("SUCCESS: firmware update complete.")
     except KeyboardInterrupt:
         _cli_log("Cancelled.")

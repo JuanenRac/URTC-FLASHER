@@ -7,7 +7,9 @@
 use that is a self-built image on a bench board, which needs a signing key
 from urtc_config.json. This gives every test such a bench key, so they keep
 exercising the protocol; tests/test_firmware_signature.py removes it again
-to prove an unsigned image is refused when no key is configured."""
+to prove an unsigned image is refused when no key is configured. Those images
+carry no release signature either, so the requirement of one is off here;
+tests/test_signature_policy_defaults.py checks that it is on as shipped."""
 from __future__ import annotations
 
 import hashlib
@@ -23,6 +25,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import flasher_config  # noqa: E402
 import flasher_protocol  # noqa: E402
+import flasher_release_signature  # noqa: E402
 
 BENCH_KEY = bytes(range(32))
 
@@ -30,6 +33,7 @@ BENCH_KEY = bytes(range(32))
 @pytest.fixture(autouse=True)
 def bench_signing_keys(monkeypatch):
     monkeypatch.setattr(flasher_protocol, "HMAC_KEY", BENCH_KEY)
+    monkeypatch.setattr(flasher_release_signature, "REQUIRE_RELEASE_SIGNATURE", False)
 
 
 # No test may touch the real urtc_config.json (it can hold a signing key): every test gets its own path for it and, at the end of the whole run, the real file must be

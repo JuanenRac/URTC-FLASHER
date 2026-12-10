@@ -7,6 +7,9 @@
 the shared repository when it is next to this one, and the constants this program uses are the generated ones."""
 import hashlib
 import json
+import os
+import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -29,6 +32,15 @@ def _digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
+def _shared_repository():
+    """URTC-COMMON next to this one. On a CI runner its absence is a failure, not a skip: a check that never runs would pass with copies of any age."""
+    if not COMMON.is_dir():
+        message = "URTC-COMMON is not next to this repository"
+        if os.environ.get("CI") or os.environ.get("URTC_CI") == "1":
+            pytest.fail(message + ": the workflow must check it out before the tests")
+        pytest.skip(message)
+
+
 @pytest.mark.parametrize("lock_path", LOCKS, ids=lambda path: path.parent.name)
 def test_a_copied_file_is_not_edited_by_hand(lock_path):
     lock = json.loads(lock_path.read_text(encoding="utf-8"))
@@ -38,8 +50,7 @@ def test_a_copied_file_is_not_edited_by_hand(lock_path):
 
 
 def test_the_copies_have_not_fallen_behind_the_shared_repository():
-    if not COMMON.is_dir():
-        pytest.skip("URTC-COMMON is not next to this repository")
+    _shared_repository()
     lock = json.loads((ROOT / "urtc_can" / "urtc_common.lock.json").read_text(encoding="utf-8"))
     for name, entry in lock["files"].items():
         assert _digest(ROOT / "urtc_can" / name) == _digest(COMMON / entry["from"]), f"urtc_can/{name} fell behind URTC-COMMON: run vendor_copy.py sync again"
@@ -94,3 +105,23 @@ def test_socketcan_warnings_are_said_in_the_language_of_the_window():
     transport = flasher_transports.SocketCAN("can0", log=said.append, socket_module=_Module())
     transport.open_channel(listen_only=True)
     assert said and said[-1] == config._("WARN_SOCKETCAN_LISTEN_ONLY_SOFT", interface="can0")
+
+
+def test_on_a_runner_a_missing_shared_repository_fails_instead_of_skipping(monkeypatch, tmp_path):
+    monkeypatch.setattr(sys.modules[__name__], "COMMON", tmp_path / "nowhere")
+    monkeypatch.setenv("CI", "true")
+    with pytest.raises(pytest.fail.Exception):
+        _shared_repository()
+    monkeypatch.delenv("CI")
+    monkeypatch.delenv("URTC_CI", raising=False)
+    with pytest.raises(pytest.skip.Exception):
+        _shared_repository()
+
+
+def test_every_workflow_job_that_runs_the_tests_checks_out_the_shared_repository_first():
+    text = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    jobs = re.split(r"(?m)^  (?=[a-z_-]+:$)", text.split("\njobs:\n", 1)[1])
+    with_tests = [job for job in jobs if "-m pytest" in job]
+    assert with_tests
+    for job in with_tests:
+        assert "URTC-COMMON.git ../URTC-COMMON" in job and job.index("URTC-COMMON.git") < job.index("-m pytest"), job.splitlines()[0]

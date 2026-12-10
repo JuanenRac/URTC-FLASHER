@@ -27,6 +27,7 @@ import re
 import struct
 import time
 import zlib
+from dataclasses import dataclass
 
 from flasher_integrity import read_text as _read_text
 from flasher_config import (
@@ -73,6 +74,21 @@ def slave_reason_text(code):
 
 class FlashError(Exception):
     pass
+
+
+@dataclass(frozen=True)
+class ImagePlan:
+    """An image that passed every check that needs no answer from the board: what precheck() returns and flash() sends. It holds the bytes that were checked, so
+    what is sent is what was checked even if the file on disk changes in between."""
+
+    path: str
+    target: str              # "master" or "slave"
+    firmware: bytes
+    crc32: int
+    sha256: str
+    record: bytes | None
+    signature: bytes | None  # the HMAC of the main board (None for a record-only image and for the slave)
+    version: tuple | None    # (major, minor) reported to the main bootloader (None for the slave, which reads it elsewhere)
 
 
 # the words that say why the header inside an image was refused (the status names of urtc_can/image_header.py)
@@ -702,29 +718,38 @@ class URTCFlasher:
             self.can.send_frame(can_id, bytes([i]) + padded[i * self.RECORD_CHUNK_BYTES:(i + 1) * self.RECORD_CHUNK_BYTES])
             time.sleep(0.01)
 
-    def flash(self, firmware_path, allow_downgrade=False, version=None):
-        self._last_heartbeat_pct = None  # a stale value from a prior flash()
-        # call in this same session would otherwise always satisfy the
-        # page-ACK retry's ">=" check below, regardless of this update's
-        # actual progress.
+    def precheck(self, firmware_path, target="master", version=None):
+        """Every check of an image that needs no answer from the board: size, the header inside the image, the manifest, the signing key found to differ by
+        report_version_change(), the .imgsig record, a signature to send and the version. Raises FlashError and sends nothing. Callers run it BEFORE anything
+        that cannot be undone (erasing the F-RAM, asking the application to restart into the bootloader)."""
         with open(firmware_path, "rb") as f:
             firmware = f.read()
-
+        slave = target == "slave"
         size = len(firmware)
         if size == 0:
             raise FlashError(_("ERR_FIRMWARE_EMPTY"))
-        if size > APP_MAX_SIZE:
-            raise FlashError(_("ERR_FIRMWARE_TOO_BIG_MAIN", size=size, max=APP_MAX_SIZE))
-
-        self._check_image_header(firmware_path, firmware, THIS_HARDWARE_ID)
+        limit = SLAVE_APP_MAX_SIZE if slave else APP_MAX_SIZE
+        if size > limit:
+            raise FlashError(_("ERR_FIRMWARE_TOO_BIG_SLAVE" if slave else "ERR_FIRMWARE_TOO_BIG_MAIN", size=size, max=limit))
+        hardware_id = SLAVE_HARDWARE_ID if slave else THIS_HARDWARE_ID
+        self._check_image_header(firmware_path, firmware, hardware_id)
         crc32 = zlib.crc32(firmware) & 0xFFFFFFFF
-        actual_sha256 = hashlib.sha256(firmware).hexdigest()
-        manifest_info = self._check_manifest(firmware_path, actual_sha256)
+        sha256 = hashlib.sha256(firmware).hexdigest()
+        # The manifest published by the URTC build: checked against the image and against the board.
+        manifest_info = self._check_manifest(firmware_path, sha256, target="slave" if slave else "master")
+        if slave:
+            # The slave bootloader holds no key: the 0x212 frames carry the plain SHA-256 of the image and the main board verifies the Ed25519 record (0x21A)
+            # before it confirms the image to the slave. An image with no record cannot be installed.
+            record = self._record_for(firmware_path)
+            if record is None:
+                raise FlashError(_("ERR_NO_RECORD", board="slave", name=os.path.basename(firmware_path) + ".imgsig"))
+            self._check_record_signature(firmware_path, firmware, record, hardware_id)
+            return ImagePlan(firmware_path, "slave", firmware, crc32, sha256, record, None, None)
         mismatch = getattr(self, "_key_mismatch", None)
         if mismatch is not None and KEY_ID_PRECHECK == "refuse":
             raise FlashError(_("ERR_KEY_PRECHECK_REFUSED", board=mismatch[0], image=mismatch[1]))
         record = self._record_for(firmware_path)
-        self._check_record_signature(firmware_path, firmware, record, THIS_HARDWARE_ID)
+        self._check_record_signature(firmware_path, firmware, record, hardware_id)
         try:
             signature = self._signature_for(firmware, manifest_info, HMAC_KEY, "master")
         except FlashError:
@@ -732,6 +757,27 @@ class URTCFlasher:
             if record is None:
                 raise
             signature = None
+        # The version the bootloader records (and compares for the anti-rollback of the NEXT update) is the real version of this image: the manifest's, the one the caller gave, or the
+        # one in the file name (URTC_MAIN_FIRMWARE_v0.3.3.bin). It is never invented: reporting a made-up 1.0 made every later official image look older and be rejected.
+        return ImagePlan(firmware_path, "master", firmware, crc32, sha256, record, signature, self._resolve_version(firmware_path, manifest_info, version))
+
+    def _plan_for(self, plan, firmware_path, target, version=None):
+        """The given plan when it is the one of this file and board, else a new one."""
+        if plan is None:
+            return self.precheck(firmware_path, target, version)
+        if plan.path != firmware_path or plan.target != target:
+            raise ValueError("the plan belongs to another image or board")
+        return plan
+
+    def flash(self, firmware_path, allow_downgrade=False, version=None, plan=None):
+        self._last_heartbeat_pct = None  # a stale value from a prior flash()
+        # call in this same session would otherwise always satisfy the
+        # page-ACK retry's ">=" check below, regardless of this update's
+        # actual progress.
+        plan = self._plan_for(plan, firmware_path, "master", version)
+        firmware, crc32, record, signature = plan.firmware, plan.crc32, plan.record, plan.signature
+        report_major, report_minor = plan.version
+        size = len(firmware)
 
         self.log(_("LOG_FIRMWARE_PATH", path=firmware_path))
         self.log(_("LOG_FIRMWARE_SIZE", size=size, kb=size/1024))
@@ -739,10 +785,6 @@ class URTCFlasher:
         if signature is not None:
             self.log(_("LOG_FIRMWARE_HMAC", hmac=signature.hex()))
         self.log(_("LOG_FIRMWARE_HARDWAREID", hw_id=THIS_HARDWARE_ID))
-
-        # The version the bootloader records (and compares for the anti-rollback of the NEXT update) is the real version of this image: the manifest's, the one the caller gave, or the
-        # one in the file name (URTC_MAIN_FIRMWARE_v0.3.3.bin). It is never invented: reporting a made-up 1.0 made every later official image look older and be rejected.
-        report_major, report_minor = self._resolve_version(firmware_path, manifest_info, version)
 
         # --- 0x7F1: start update (size + HardwareID) ---
         self.log(_("LOG_SENDING_START_UPDATE"))
@@ -1158,31 +1200,14 @@ class URTCFlasher:
             info["accepts_patch_in_end_update"] = True
         return info
 
-    def flash_slave(self, firmware_path):
+    def flash_slave(self, firmware_path, plan=None):
         """Same overall flow as flash() above, targeting the expansion
         slave chip instead - see this section's own header comment for
         the real protocol differences."""
         self._last_heartbeat_pct = None
-        with open(firmware_path, "rb") as f:
-            firmware = f.read()
-
+        plan = self._plan_for(plan, firmware_path, "slave")
+        firmware, crc32, record, actual_sha256 = plan.firmware, plan.crc32, plan.record, plan.sha256
         size = len(firmware)
-        if size == 0:
-            raise FlashError(_("ERR_FIRMWARE_EMPTY"))
-        if size > SLAVE_APP_MAX_SIZE:
-            raise FlashError(_("ERR_FIRMWARE_TOO_BIG_SLAVE", size=size, max=SLAVE_APP_MAX_SIZE))
-
-        self._check_image_header(firmware_path, firmware, SLAVE_HARDWARE_ID)
-        crc32 = zlib.crc32(firmware) & 0xFFFFFFFF
-        actual_sha256 = hashlib.sha256(firmware).hexdigest()
-        # The manifest published by the URTC build: checked against the image and against the board (nothing else of it is needed to flash the slave).
-        self._check_manifest(firmware_path, actual_sha256, target="slave")
-        # The slave bootloader holds no key: the 0x212 frames carry the plain SHA-256 of the image and the main board verifies the Ed25519 record (0x21A) before it
-        # confirms the image to the slave. An image with no record cannot be installed, so it is refused here, before anything is sent.
-        record = self._record_for(firmware_path)
-        if record is None:
-            raise FlashError(_("ERR_NO_RECORD", board="slave", name=os.path.basename(firmware_path) + ".imgsig"))
-        self._check_record_signature(firmware_path, firmware, record, SLAVE_HARDWARE_ID)
         digest = bytes.fromhex(actual_sha256)
 
         self.log(_("LOG_FIRMWARE_PATH", path=firmware_path))

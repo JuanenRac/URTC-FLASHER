@@ -12,10 +12,10 @@ and the check uses the standard library only (no extra package to install).
 This is a layer in front of the signature the bootloader verifies on the
 board; it says who published the file, not that the board will accept it.
 
-REQUIRE_RELEASE_SIGNATURE is the transition switch: while False, a file with
-no `.sig` is reported as unsigned (the images of the bench pre-releases have
-none) and a wrong one is always refused; once the first official release
-exists it is set to True and an unsigned file is refused as well.
+A wrong signature is always refused. REQUIRE_RELEASE_SIGNATURE (on) refuses a
+file with no `.sig` as well, as URTC-WEB-STUDIO and URTC-UPDATER do. It can be
+switched off for images built on the bench: "require_release_signature": false
+in urtc_config.json, or --allow-unsigned on the command line for one run.
 """
 from __future__ import annotations
 
@@ -25,7 +25,8 @@ from dataclasses import dataclass
 
 SCHEME = "urtc-rel/1"
 PUBLIC_KEY_HEX = "4020c46d76c8ebacb64c5c7b9f3e7c62475afeb133d7421591988174e0f5dc90"
-REQUIRE_RELEASE_SIGNATURE = False
+REQUIRE_RELEASE_SIGNATURE = True
+HOW_TO_ALLOW = 'for an image you built yourself, put "require_release_signature": false in urtc_config.json or use --allow-unsigned'
 
 # --- Ed25519 verification (RFC 8032) ------------------------------------------
 _P = 2**255 - 19
@@ -133,9 +134,9 @@ def check_file(path: str, public_hex: str | None = None) -> SignatureStatus:
 
 
 def refusal(status: SignatureStatus, require: bool | None = None) -> str | None:
-    """Why a file must not be used (None when it may): a wrong signature always, a missing one once the transition is over."""
+    """Why a file must not be used (None when it may): a wrong signature always, a missing one unless the requirement was switched off."""
     if status.state == "invalid":
         return status.detail
     if status.state == "unsigned" and (REQUIRE_RELEASE_SIGNATURE if require is None else require):
-        return status.detail
+        return f"{status.detail} ({HOW_TO_ALLOW})"
     return None

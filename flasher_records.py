@@ -18,7 +18,6 @@ after an update.
 """
 from __future__ import annotations
 
-import getpass
 import glob
 import hashlib
 import json
@@ -130,10 +129,12 @@ def verify_signed_report(report: dict) -> bool:
 
 
 def _operator() -> str:
-    try:
-        return getpass.getuser()
-    except Exception:
-        return ""
+    """The name written as "operator" in a report: the ``report_operator`` setting, empty by default. A report is passed on as evidence, so the name of the
+    account of the computer is never put in it by itself."""
+    import flasher_config
+
+    value = flasher_config.load_config().get("report_operator", "")
+    return value.strip()[:64] if isinstance(value, str) else ""
 
 
 def write_update_report(report: dict, folder: str) -> str:

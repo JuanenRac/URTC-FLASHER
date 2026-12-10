@@ -2057,10 +2057,13 @@ class FlasherQtBridge(QObject):
                 speed_cb=self._flashSpeed.emit,
             )
             versions = flasher.report_version_change(firmware_path, options["target"])
+            # Every check of the image comes first: erasing the F-RAM cannot be undone and the trigger stops the tool that is working, so neither is
+            # sent for an image that would be refused afterwards.
+            plan = flasher.precheck(firmware_path, options["target"])
             if options["target"] == "slave":
                 if options["trigger"]:
                     flasher.trigger_slave_bootloader_entry()
-                flasher.flash_slave(firmware_path)
+                flasher.flash_slave(firmware_path, plan=plan)
             else:
                 if options["erase_fram"]:
                     if not options["trigger"]:
@@ -2069,7 +2072,7 @@ class FlasherQtBridge(QObject):
                         flasher.erase_fram()
                 if options["trigger"]:
                     flasher.trigger_bootloader_entry()
-                flasher.flash(firmware_path, allow_downgrade=options["allow_downgrade"])
+                flasher.flash(firmware_path, allow_downgrade=options["allow_downgrade"], plan=plan)
             self._write_update_report(firmware_path, options, check, versions)
             self._flashResult.emit("FLASH_COMPLETE")
         except FlashError as exc:

@@ -504,6 +504,35 @@ def _load_config_overrides(log=None):
             overridden.append("hardware_id")
         except (ValueError, TypeError) as e:
             skipped.append(f"hardware_id ({e})")
+    def _key_from_file(name):
+        """The key of the file named by the setting `name` (64 hexadecimal digits). The text of the file is never put in a message."""
+        value = cfg[name]
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("must be the path of a file")
+        path = os.path.expandvars(os.path.expanduser(value.strip()))
+        if not os.path.isabs(path):
+            path = os.path.join(os.path.dirname(os.path.abspath(CONFIG_FILE_PATH)), path)
+        try:
+            with open(path, "r", encoding="utf-8-sig") as stream:
+                text = stream.read().strip()
+        except (OSError, UnicodeDecodeError) as error:
+            raise ValueError(f"the file {path} cannot be read ({type(error).__name__})") from None
+        if len(text) != 64 or any(c not in "0123456789abcdefABCDEF" for c in text):
+            raise ValueError(f"the file {path} does not hold 64 hexadecimal digits")
+        return bytes.fromhex(text)
+
+    if "hmac_key_file" in cfg and "hmac_key_hex" not in cfg:
+        try:
+            key = _key_from_file("hmac_key_file")
+            overridden.append("hmac_key_hex")
+        except ValueError as e:
+            skipped.append(f"hmac_key_file ({e})")
+    if "slave_hmac_key_file" in cfg and "slave_hmac_key_hex" not in cfg:
+        try:
+            slave_key = _key_from_file("slave_hmac_key_file")
+            overridden.append("slave_hmac_key_hex")
+        except ValueError as e:
+            skipped.append(f"slave_hmac_key_file ({e})")
     if "hmac_key_hex" in cfg:
         try:
             candidate_key = bytes.fromhex(cfg["hmac_key_hex"])
@@ -556,17 +585,16 @@ THIS_HARDWARE_ID, HMAC_KEY, SLAVE_HMAC_KEY, APP_MAX_SIZE, BOOTLOADER_MAX_SIZE, F
 # official images in firmware/ are signed that way, so the default is off.
 REQUIRE_PRODUCTION_SIGNATURE = _config.get("require_production_signature") is True
 
-# Release signatures: "require_release_signature": true in urtc_config.json refuses a file with no `.sig` next to it (a wrong one is always refused). Only the exact value
-# true counts; the default is off, as in the module, so the images of the bench pre-releases keep working.
+# Release signatures: a file with no `.sig` next to it is refused (a wrong one always is). "require_release_signature": false in urtc_config.json accepts the unsigned
+# files, for images built on the bench. Only the exact value false switches it off; anything else keeps it on.
 import flasher_release_signature as _release_signature  # noqa: E402
 
 
 def release_signature_required(config: dict) -> bool:
-    return config.get("require_release_signature") is True
+    return config.get("require_release_signature") is not False
 
 
-if release_signature_required(_config):
-    _release_signature.REQUIRE_RELEASE_SIGNATURE = True
+_release_signature.REQUIRE_RELEASE_SIGNATURE = release_signature_required(_config)
 
 # Key check before the transfer: a bootloader that publishes the fingerprint of the signing key it accepts (the eight bytes of 0x7ED, sent right after its
 # 0x7F9 answer; 0x7FA stays at the three bytes of the version) is compared with the fingerprint the image's manifest declares ("signing_key_id"). "warn" (the
@@ -578,11 +606,14 @@ if KEY_ID_PRECHECK not in ("off", "warn", "refuse"):
 BOOTLOADER_KEY_ID_BYTES = 8  # the whole payload of 0x7ED
 
 # Signature check on this computer before the transfer: the record next to the image (`<image>.imgsig`) is verified against a pinned copy of the public trust table
-# of the bootloaders (flasher_image_trust.py). "warn" (the default) logs a record that does not verify and goes on, "refuse" stops before a single data frame is sent,
-# "off" skips the check. The bootloader always decides; a pinned table that is behind would say "unknown key" for a good image, which is why it is "warn".
-IMGSIG_PRECHECK = str(_config.get("imgsig_precheck", "warn")).strip().lower()
-if IMGSIG_PRECHECK not in ("off", "warn", "refuse"):
-    IMGSIG_PRECHECK = "warn"
+# of the bootloaders (flasher_image_trust.py). "refuse" (the default) stops before a single frame is sent when the record does not verify, "warn" logs it and goes
+# on, "off" skips the check. The bootloader always decides; if the pinned table of this tool is behind and says "unknown key" for a good image, use "warn".
+def imgsig_precheck_mode(config: dict) -> str:
+    mode = str(config.get("imgsig_precheck", "refuse")).strip().lower()
+    return mode if mode in ("off", "warn", "refuse") else "refuse"
+
+
+IMGSIG_PRECHECK = imgsig_precheck_mode(_config)
 
 # The header inside the image: an image built with the header slot sealed (docs/IMAGE_HEADER.md of URTC-COMMON) states the hardware it is for, its version, its length and
 # its CRC-32 inside the file. "image_header_policy" decides what happens to an image WITHOUT that header: "accept" (flash it), "warn" (the default: flash it and say that its

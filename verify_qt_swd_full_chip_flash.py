@@ -26,6 +26,7 @@ from pathlib import Path
 
 from PySide6.QtGui import QGuiApplication
 
+import flasher_release_signature
 import flasher_swd_tools
 
 # A machine without pyOCD or STM32CubeProgrammer (a CI runner) still has to
@@ -147,6 +148,13 @@ def _run() -> None:
     # --- real end-to-end dry-run flash: real PyOCDCLI/CubeProgrammerCLI,
     # real command construction, subprocess never actually spawned ---
     assert bridge.busy is False
+    # as shipped, these synthetic images (no release signature) are refused ...
+    flasher_release_signature.REQUIRE_RELEASE_SIGNATURE = True
+    bridge.startFullChipFlash("")
+    _pump_until(app, lambda: not bridge.busy)
+    assert bridge.swdFlashResult.startswith("SWD_FLASH_FAILED") and "no release signature" in bridge.swdFlashResult, bridge.swdFlashResult
+    # ... and with the requirement switched off, as for an image built on the bench, the run goes through
+    flasher_release_signature.REQUIRE_RELEASE_SIGNATURE = False
     bridge.startFullChipFlash("")
     _pump_until(app, lambda: not bridge.busy)
     assert bridge.swdFlashResult == "SWD_FLASH_DRY_RUN_COMPLETE", bridge.swdFlashResult

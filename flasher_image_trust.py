@@ -11,7 +11,7 @@ first 28 bytes of the image header (rebuilt from the hardware, the version in th
 
 PINNED_KEYS is a pinned copy of the public trust table of the bootloaders (the keys a bootloader accepts to sign an application image): the key that signs the
 official images, the reserved next key and the public development key of the bench builds. Only public values are written here. A table that has fallen behind
-would say "unknown key" for a good image, which is why the setting `imgsig_precheck` is `warn` by default.
+would say "unknown key" for a good image; the setting `imgsig_precheck` (`refuse` by default) can then be set to `warn`.
 """
 from __future__ import annotations
 
