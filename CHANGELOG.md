@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The lock file no longer names a folder of the computer that wrote it:** the `-c` constraints line of `requirements.lock` is now `-c constraints.txt` instead of a path into a user profile (the pins and hashes are unchanged), and `tools/ci_validate.py` runs the new `tools/_profile_paths.py`, which fails when a versioned text file holds such a path (`C:/Users/<name>/...`, with backslashes or seen from WSL); placeholders such as `x` or `<workspace-root>` are fine. Tests in `tests/test_profile_paths.py`.
+
 ## [0.6.4] - Signed downgrade order, unsigned images refused by default and safer reports
 
 - **Current copies of the shared code:** they are those of version 0.3.6 of the shared code.

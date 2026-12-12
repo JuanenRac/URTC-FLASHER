@@ -12,7 +12,7 @@ pyside6==6.11.2 \
     --hash=sha256:57fe867a6c93821a085d74e8a26f863fc2363516848181c466032595b33b1729 \
     --hash=sha256:dc6d03990489a5085842770718392ef5de36352d8f608d9a9fe03e60af4d7b66
     # via
-    #   -c C:/Users/juane/AppData/Local/Temp/claude/c--Users-juane-Documents-GitHub/b7d7df92-fe2d-42d6-bdd8-56ab0d69ca0f/scratchpad/constraints.txt
+    #   -c constraints.txt
     #   -r requirements.txt
 pyside6-addons==6.11.2 \
     --hash=sha256:354c574a839f7d0751960ba03f33bec87c95e0f2796dca3287f54d03abe97dac \
@@ -21,7 +21,7 @@ pyside6-addons==6.11.2 \
     --hash=sha256:d5606af369484b862b4d5741cfc179e19d2b8819c3e04d210b8188e0c9f85988 \
     --hash=sha256:f449ea4431da20e7b86752cca8d166f93434516fe417f981c27e5f8e1b554407
     # via
-    #   -c C:/Users/juane/AppData/Local/Temp/claude/c--Users-juane-Documents-GitHub/b7d7df92-fe2d-42d6-bdd8-56ab0d69ca0f/scratchpad/constraints.txt
+    #   -c constraints.txt
     #   pyside6
 pyside6-essentials==6.11.2 \
     --hash=sha256:77795c145202e65a78d88f7cd409d186e3ba23d159bdb3ba2dcd159ae5e5f0d9 \
@@ -30,7 +30,7 @@ pyside6-essentials==6.11.2 \
     --hash=sha256:d3ec6e1885c46e57f16364f38ea8040ffc5dc0b18341058f608fede3ba930567 \
     --hash=sha256:fadd75c5c20800d64dd0a586ea8cb337c5e630aa2246df0e5105738afa46e02c
     # via
-    #   -c C:/Users/juane/AppData/Local/Temp/claude/c--Users-juane-Documents-GitHub/b7d7df92-fe2d-42d6-bdd8-56ab0d69ca0f/scratchpad/constraints.txt
+    #   -c constraints.txt
     #   pyside6
     #   pyside6-addons
 shiboken6==6.11.2 \
@@ -40,7 +40,7 @@ shiboken6==6.11.2 \
     --hash=sha256:7a7a0a72a9ed26c9bf77d42246b1c736486befb8f31aa2fb29957ea4cdd1c1c2 \
     --hash=sha256:97c49432488df958f0308736f3d15b6915d8826fc380af17bb4b9ec5c4a5e81b
     # via
-    #   -c C:/Users/juane/AppData/Local/Temp/claude/c--Users-juane-Documents-GitHub/b7d7df92-fe2d-42d6-bdd8-56ab0d69ca0f/scratchpad/constraints.txt
+    #   -c constraints.txt
     #   pyside6
     #   pyside6-addons
     #   pyside6-essentials
