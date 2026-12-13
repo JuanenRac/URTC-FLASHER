@@ -184,7 +184,7 @@
     },
     "tools_catalog.py": {
       "from": "src/urtc_common/tools_catalog.py",
-      "sha256": "315c717a8fb1f0f4b1432bc775f71db56b56d3fe1be9c3f5fa43a663faf7c0ea"
+      "sha256": "20547d022cc06e40cc5784e55415e88e646420e9fa0699a405f737061e44c6de"
     },
     "transports.py": {
       "from": "src/urtc_common/transports.py",

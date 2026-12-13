@@ -29,6 +29,7 @@ code column of the copy in `docs/` now follows the copy of the protocol code of 
 - **The check that the copies of the shared code are current now runs in the CI:** it was skipped on every run because the shared repository was not checked out there. Every job that runs the tests fetches it first, and on a runner its absence is a failure.
 
 - **A refused image no longer costs the board anything:** every check of the image now runs before the F-RAM is erased and before the board is asked to restart into its bootloader, both in the window and on the command line. Until now an image rejected for its signature, size or manifest was refused after the saved state was already gone and the tool had been stopped.
+- **The tool profile of the crimping actuator labels the 10 A of the TMC5160A as a design aim**, not as a measured rating (copy of the shared tool table).
 
 ## [0.6.3] - Damaged files and odd values handled, and current copies of the shared code
 
