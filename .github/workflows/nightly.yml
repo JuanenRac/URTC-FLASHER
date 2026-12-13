@@ -12,8 +12,6 @@
 name: URTC nightly CI
 
 on:
-  schedule:
-    - cron: "19 2 * * *"
   workflow_dispatch:
   repository_dispatch:
     types: [urtc-firmware-released]

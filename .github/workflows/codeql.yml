@@ -5,8 +5,6 @@ name: CodeQL
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "31 4 * * 4"
   workflow_dispatch:
 
 permissions:
