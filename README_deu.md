@@ -37,7 +37,7 @@
 
 | | |
 |---|---|
-| Version | `0.6.4` |
+| Version | `0.6.5` |
 | Reifegrad | Funktionsfähig |
 | Tests | 1041 (`python -m pytest tests -q`) |
 | Technik | Python / PySide6 / Qt Quick / CAN-OTA / SWD/JTAG |
