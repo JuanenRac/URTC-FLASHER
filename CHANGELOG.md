@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The lock of the shared development tools follows URTC-DEVTOOLS 0.1.1:** `tools/devtools.lock.json` names the new version and no longer lists `dashboard-dispatch.yml`, which is not a shared file any more.
+
+- **The copy of the compatibility table is current:** `docs/COMPATIBILITY.md` (and `compat.json` where the repository carries it) is refreshed from URTC-COMMON, so it lists the present versions of the tools.
+
 ## [0.6.5] - No scheduled triggers and a lock file free of local folder paths
 
 - **The README files state the real number of tests and test files:** 1044 tests in 81 files, as the suite collects them, so the check of the tree of the README files passes.
