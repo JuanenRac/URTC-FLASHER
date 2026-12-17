@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ## [0.6.5] - No scheduled triggers and a lock file free of local folder paths
 
+- **The README files state the real number of tests and test files:** 1044 tests in 81 files, as the suite collects them, so the check of the tree of the README files passes.
+
 - **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
 
 - **The lock file no longer names a folder of the computer that wrote it:** the `-c` constraints line of `requirements.lock` is now `-c constraints.txt` instead of a path into a user profile (the pins and hashes are unchanged), and `tools/ci_validate.py` runs the new `tools/_profile_paths.py`, which fails when a versioned text file holds such a path (`C:/Users/<name>/...`, with backslashes or seen from WSL); placeholders such as `x` or `<workspace-root>` are fine. Tests in `tests/test_profile_paths.py`.
