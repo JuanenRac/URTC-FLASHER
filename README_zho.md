@@ -845,7 +845,7 @@ URTC-FLASHER/
 ├── urtc_can/                                          协议、传输和更新（副本）
 ├── urtc_ui/                                           界面辅助（副本）
 ├── firmware/                                          镜像存放处（起初为空）
-├── tests/                                             81 个测试文件，每个领域一个
+├── tests/                                             82 个测试文件，每个领域一个
 ├── language/                                          八个 .lng 语言文件
 ├── assets/                                            QML、横幅和图标
 ├── docs/                                              架构、构建与运行

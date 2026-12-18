@@ -1,3 +1,4 @@
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 """Building never changes a version: bump.py is the one explicit way to raise it."""
 import unittest
 from pathlib import Path
