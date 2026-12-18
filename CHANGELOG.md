@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Every source file names its author and contact address:** the header of the source files, scripts and workflows carries `Copyright (C) 2026 JuanenRac (Electro Hobby 3D)` with the address (only that line changes; code of other makers, generated files and the copies of the shared code are left as they are), and `tools/ci_validate.py` runs the new `tools/_file_headers.py`, which fails when a file lacks it (`--fix` writes it). Tests in `tests/test_file_headers.py`.
+
 - **The copies of the shared code are current:** `docs/COMPATIBILITY.md` and the version file of `urtc_can/` are refreshed from URTC-COMMON 0.3.7, so the table names the next tool head firmware and the comparison with the shared code passes.
 
 - **The lock of the shared development tools lists the profile path check:** `tools/devtools.lock.json` carries the line of `tools/_profile_paths.py`, now one of the shared files, so the check of the shared tools finds an edited copy of it.
