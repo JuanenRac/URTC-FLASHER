@@ -288,7 +288,7 @@ next to it (see section 3 above), falling back to this tool's own
 currently-configured version otherwise, logged clearly either way so
 it's never a silent guess.
 
-A board with a current bootloader allows the downgrade only with a signed order: the file `<image>.downgrade` next to the image, made with `tools/sign_downgrade_order.py` of the firmware repository (it needs the image-signing key). Without it the flasher stops before sending any data. A board with an earlier bootloader needs no file.
+A board with a current bootloader allows the downgrade only with a signed order (tested against a simulator only): the file `<image>.downgrade` next to the image, made with `tools/sign_downgrade_order.py` of the firmware repository (it needs the image-signing key). Without it the flasher stops before sending any data. A board with an earlier bootloader needs no file.
 
 ### Programming the complete chip via SWD/JTAG (advanced)
 

@@ -319,7 +319,7 @@ andernfalls aus der aktuell konfigurierten Version des Flashers, in
 beiden Fällen klar protokolliert, sodass es nie eine stille Vermutung
 ist.
 
-Eine Platine mit aktuellem Bootloader erlaubt das Downgrade nur mit einem signierten Auftrag: die Datei `<Image>.downgrade` neben dem Image, erstellt mit `tools/sign_downgrade_order.py` des Firmware-Repositorys (benötigt den Image-Signaturschlüssel). Ohne sie bricht der Flasher ab, bevor Daten gesendet werden. Eine Platine mit älterem Bootloader braucht keine Datei.
+Eine Platine mit aktuellem Bootloader erlaubt das Downgrade nur mit einem signierten Auftrag (nur gegen einen Simulator getestet): die Datei `<Image>.downgrade` neben dem Image, erstellt mit `tools/sign_downgrade_order.py` des Firmware-Repositorys (benötigt den Image-Signaturschlüssel). Ohne sie bricht der Flasher ab, bevor Daten gesendet werden. Eine Platine mit älterem Bootloader braucht keine Datei.
 
 ### Den kompletten Chip via SWD/JTAG programmieren (fortgeschritten)
 
