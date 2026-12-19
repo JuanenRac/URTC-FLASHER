@@ -128,7 +128,7 @@
     },
     "launcher.py": {
       "from": "src/urtc_common/launcher.py",
-      "sha256": "48db7ab050e0e96d48863e1cef29671bb95a930bfd55d48af70ac2630a78a150"
+      "sha256": "411ad3bd0f99cd77355714442d13e934fbc4995f3faefd0d3dd2cc1e268981f6"
     },
     "local_build.py": {
       "from": "src/urtc_common/local_build.py",
