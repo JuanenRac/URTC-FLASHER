@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.6.6] - First start of an update protected and current shared code
+
+- **An update installed while the program runs keeps its first-start protection:** the launcher of `urtc_can/` is refreshed from URTC-COMMON, so closing the old release no longer drops the protection of the first start of the new one.
+
 - **Every source file names its author and contact address:** the header of the source files, scripts and workflows carries `Copyright (C) 2026 JuanenRac (Electro Hobby 3D)` with the address (only that line changes; code of other makers, generated files and the copies of the shared code are left as they are), and `tools/ci_validate.py` runs the new `tools/_file_headers.py`, which fails when a file lacks it (`--fix` writes it). Tests in `tests/test_file_headers.py`.
 
 - **The copies of the shared code are current:** `docs/COMPATIBILITY.md` and the version file of `urtc_can/` are refreshed from URTC-COMMON 0.3.7, so the table names the next tool head firmware and the comparison with the shared code passes.

@@ -65,8 +65,12 @@ def resolve_entry(root: str | Path) -> Path:
 
 def launch(root: str | Path, arguments: Sequence[str] = (), run: Callable[..., int] | None = None, clock: Callable[[], float] = time.monotonic) -> int:
     """Runs the current release and returns its exit code. Rolls back by itself when a first start fails: it ends with an error, or (only when ``URTC_UPDATE_FIRST_START_MIN_S``
-    is set) ends with code 0 before that time without having reported ``mark_started``."""
+    is set) ends with code 0 before that time without having reported ``mark_started``.
+
+    Only the release that was run is judged: a pending first start of another version (installed while this one was running, so not started yet) stays, and
+    one of a release that is no longer current (rolled back before it ever started) is dropped without touching ``current.txt``."""
     base = Path(root)
+    started = su.current_version(base)
     entry = resolve_entry(base)
     command = [str(entry), *arguments]
     if entry.suffix.lower() == ".py":
@@ -76,9 +80,19 @@ def launch(root: str | Path, arguments: Sequence[str] = (), run: Callable[..., i
     pending = base / PENDING_FILE
     if pending.is_file():
         try:
+            waiting = pending.read_text(encoding="utf-8").strip()
+        except (OSError, UnicodeDecodeError):
+            waiting = ""      # unreadable (a cut while it was written): taken as the release that was just run
+        current = su.current_version(base)
+        of_another = bool(waiting) and waiting != started
+        if of_another and waiting == current:
+            return code      # installed while this release was running: it has not been started yet
+        try:
             pending.unlink()
         except OSError:
             pass
+        if of_another or current != started:
+            return code      # the release it was about, or the one that ran, has already been left
         minimum = first_start_min_seconds()
         su.finish_first_start(base, code == 0 and not (minimum > 0 and clock() - began < minimum))
     return code
