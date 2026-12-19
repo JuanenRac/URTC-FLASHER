@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The copies of the shared code are taken from URTC-COMMON 0.3.8:** the compatibility table and the files of `urtc_can/` are current.
+
 - **The copy of the compatibility table is current:** `docs/COMPATIBILITY.md` is taken again from URTC-COMMON, with the versions the repositories of the family are at.
 
 - **The README says what the signed downgrade order was tried against:** the sentence about the downgrade with a signed order now says it is tested against a simulator only, in the eight languages, so the nightly check of claims across the family accepts it.
