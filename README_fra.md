@@ -318,7 +318,7 @@ section 3 ci-dessus), retombant sur la version actuellement configurée
 du flasher sinon, journalisé clairement dans tous les cas afin que ce
 ne soit jamais une supposition silencieuse.
 
-Une carte avec un bootloader actuel n'autorise le downgrade qu'avec un ordre signé : le fichier `<image>.downgrade` à côté de l'image, créé avec `tools/sign_downgrade_order.py` du dépôt du firmware (il faut la clé de signature des images). Sans lui, le programme de flashage s'arrête avant d'envoyer la moindre donnée. Une carte avec un bootloader antérieur n'a besoin d'aucun fichier.
+Une carte avec un bootloader actuel n'autorise le downgrade qu'avec un ordre signé (testé seulement avec un simulateur) : le fichier `<image>.downgrade` à côté de l'image, créé avec `tools/sign_downgrade_order.py` du dépôt du firmware (il faut la clé de signature des images). Sans lui, le programme de flashage s'arrête avant d'envoyer la moindre donnée. Une carte avec un bootloader antérieur n'a besoin d'aucun fichier.
 
 ### Programmer la puce complète via SWD/JTAG (avancé)
 

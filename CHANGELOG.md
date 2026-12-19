@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The copy of the compatibility table is current:** `docs/COMPATIBILITY.md` is taken again from URTC-COMMON, with the versions the repositories of the family are at.
+
+- **The README says what the signed downgrade order was tried against:** the sentence about the downgrade with a signed order now says it is tested against a simulator only, in the eight languages, so the nightly check of claims across the family accepts it.
+
 ## [0.6.6] - First start of an update protected and current shared code
 
 - **An update installed while the program runs keeps its first-start protection:** the launcher of `urtc_can/` is refreshed from URTC-COMMON, so closing the old release no longer drops the protection of the first start of the new one.

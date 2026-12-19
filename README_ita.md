@@ -309,7 +309,7 @@ sezione 3 sopra), ricadendo sulla versione attualmente configurata di
 questo strumento altrimenti, registrato chiaramente in ogni caso in modo
 che non sia mai una supposizione silenziosa.
 
-Una scheda con un bootloader attuale consente il downgrade solo con un ordine firmato: il file `<immagine>.downgrade` accanto all'immagine, creato con `tools/sign_downgrade_order.py` del repository del firmware (serve la chiave di firma delle immagini). Senza, il flasher si ferma prima di inviare dati. Una scheda con un bootloader precedente non ha bisogno di alcun file.
+Una scheda con un bootloader attuale consente il downgrade solo con un ordine firmato (provato solo con un simulatore): il file `<immagine>.downgrade` accanto all'immagine, creato con `tools/sign_downgrade_order.py` del repository del firmware (serve la chiave di firma delle immagini). Senza, il flasher si ferma prima di inviare dati. Una scheda con un bootloader precedente non ha bisogno di alcun file.
 
 ### Programmare il chip completo via SWD/JTAG (avanzato)
 
