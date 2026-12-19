@@ -8,6 +8,8 @@ All notable changes to this project are documented here.
 
 - **The copies of the table of versions are current:** taken again from the shared code after the latest releases.
 
+- **The copies of the table of versions are current:** taken again from the shared code after the latest releases.
+
 - **The copies of the shared code are taken from URTC-COMMON 0.3.8:** the compatibility table and the files of `urtc_can/` are current.
 
 - **The copy of the compatibility table is current:** `docs/COMPATIBILITY.md` is taken again from URTC-COMMON, with the versions the repositories of the family are at.
