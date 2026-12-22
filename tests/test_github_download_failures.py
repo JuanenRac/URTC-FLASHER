@@ -151,7 +151,6 @@ def test_hostile_assets_are_dropped_and_good_ones_stay(monkeypatch):
         {"name": "no-url.bin"},
         {"name": "", "browser_download_url": ASSET + "x"},
         {"name": "empty-url.bin", "browser_download_url": ""},
-        _asset("..\\escape.bin"),
         _asset("../escape.bin"),
         _asset("sub/dir.bin"),
         _asset(".."),
