@@ -34,9 +34,9 @@ ARTIFACT_FIELDS = ("name", "sha256", "bytes")
 DETAIL_LIMIT = 500
 
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
-_TIME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$")
+_TIME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})\Z", re.ASCII)
 _HARDWARE_ID = re.compile(r"^0x[0-9A-F]{8}$")
-_VERSION = re.compile(r"^\d+(?:\.\d+){1,3}$")
+_VERSION = re.compile(r"^\d+(?:\.\d+){1,3}\Z", re.ASCII)
 _COMMIT = re.compile(r"^[0-9a-f]{7,64}$")
 _KEY_ID = re.compile(r"^[0-9a-f]{8,64}$")
 
@@ -155,7 +155,7 @@ def verify(record: Any) -> list[str]:
 
 def _version(value: Any) -> str | None:
     """``"1.2"`` from the pair ``(1, 2)`` or the text of one, else ``None``."""
-    if isinstance(value, (list, tuple)) and 2 <= len(value) <= 4 and all(isinstance(part, int) for part in value):
+    if isinstance(value, (list, tuple)) and 2 <= len(value) <= 4 and all(isinstance(part, int) and not isinstance(part, bool) for part in value):
         return ".".join(str(part) for part in value)
     return value if isinstance(value, str) and _VERSION.match(value) else None
 

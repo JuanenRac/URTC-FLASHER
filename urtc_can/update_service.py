@@ -45,7 +45,7 @@ RELEASE_KEY_ID = hashlib.sha256(bytes.fromhex(RELEASE_PUBLIC_KEY_HEX)).hexdigest
 GITHUB_OWNER = "JuanenRac"
 USER_AGENT = "urtc-self-update/1"
 PENDING_FILE = "first_start_pending.txt"
-_PACKAGE_NAME = re.compile(r"^(?P<app>[a-z][a-z0-9-]*?)-(?P<version>\d{1,4}(?:\.\d{1,4}){2,3})-(?P<platform>(?:windows|linux|macos)-(?:x64|arm64))\.(?:zip|tar\.gz)$")
+_PACKAGE_NAME = re.compile(r"^(?P<app>[a-z][a-z0-9-]*?)-(?P<version>\d{1,4}(?:\.\d{1,4}){2,3})-(?P<platform>(?:windows|linux|macos)-(?:x64|arm64))\.(?:zip|tar\.gz)\Z", re.ASCII)
 
 ENV_AUTO_CHECK = "URTC_UPDATE_AUTO_CHECK"
 ENV_REQUIRE_CONFIRMATION = "URTC_UPDATE_REQUIRE_CONFIRMATION"
