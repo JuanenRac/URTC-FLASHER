@@ -85,3 +85,26 @@ def test_a_serial_that_is_no_serial_a_bad_uid_and_a_bad_counter_are_refused(tmp_
 def test_the_tool_never_looks_for_a_key_of_the_workshop():
     source = (ROOT / "tools" / "serial_command.py").read_text(encoding="utf-8")
     assert "expanduser" not in source and "Path.home" not in source and ".urtc-keys" not in source.replace("NEVER looked for", "")
+
+
+# ---- words read strictly -------------------------------------------------------------------
+@pytest.mark.parametrize("word", ["", "+1", "-1", "0x1", "1_0", " 1", "123456789", "\u0661", "\uff11"])
+def test_a_word_that_is_not_one_to_eight_hexadecimal_digits_is_refused(word):
+    with pytest.raises(SystemExit):
+        serial_command.parse_word(word, "word")
+
+
+def test_the_words_of_a_uid_are_read_strictly_but_blanks_around_a_comma_stay():
+    assert serial_command.parse_uid("CAFEBABE, 0badf00d ,1") == (0xCAFEBABE, 0x0BADF00D, 1)
+    for text in ("1,2,-3", "1,2,0x3", "1,2,1FFFFFFFF", "1,2,3_0"):
+        with pytest.raises(SystemExit):
+            serial_command.parse_uid(text)
+
+
+def test_a_signed_or_prefixed_serial_is_refused(tmp_path):
+    key = tmp_path / "k"
+    key.write_text("11" * 32, encoding="ascii")
+    base = ["--key-file", str(key), "--uid", "1,2,3", "--counter", "1", "--yes"]
+    for current, serial in (("-1", "5"), ("1", "0x5"), ("1", "5_0"), ("+1", "5")):
+        with pytest.raises(SystemExit):
+            serial_command.main([*base, "--current-serial", current, "--serial", serial])

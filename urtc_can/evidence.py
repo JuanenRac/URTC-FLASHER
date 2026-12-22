@@ -33,12 +33,12 @@ TRANSPORT_FIELDS = ("adapter", "bus", "bitrate")
 ARTIFACT_FIELDS = ("name", "sha256", "bytes")
 DETAIL_LIMIT = 500
 
-_SHA256 = re.compile(r"[0-9a-f]{64}")
-_TIME = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})")
-_HARDWARE_ID = re.compile(r"0x[0-9A-F]{8}")
-_VERSION = re.compile(r"[0-9]+(?:\.[0-9]+){1,3}")
-_COMMIT = re.compile(r"[0-9a-f]{7,64}")
-_KEY_ID = re.compile(r"[0-9a-f]{8,64}")
+_SHA256 = re.compile(r"^[0-9a-f]{64}$")
+_TIME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})\Z", re.ASCII)
+_HARDWARE_ID = re.compile(r"^0x[0-9A-F]{8}$")
+_VERSION = re.compile(r"^\d+(?:\.\d+){1,3}\Z", re.ASCII)
+_COMMIT = re.compile(r"^[0-9a-f]{7,64}$")
+_KEY_ID = re.compile(r"^[0-9a-f]{8,64}$")
 
 
 def digest(record: Mapping[str, Any]) -> str:
@@ -102,7 +102,7 @@ def verify(record: Any) -> list[str]:
         problems.append(f"kind must be one of {KINDS}")
     if record.get("outcome") not in OUTCOMES:
         problems.append(f"outcome must be one of {OUTCOMES}")
-    if not (isinstance(record.get("timestamp_utc"), str) and _TIME.fullmatch(record["timestamp_utc"])):
+    if not (isinstance(record.get("timestamp_utc"), str) and _TIME.match(record["timestamp_utc"])):
         problems.append("timestamp_utc must be an ISO 8601 time with Z or an offset")
     for key in ("tool", "tool_version"):
         if not _text(record.get(key)):
@@ -114,10 +114,10 @@ def verify(record: Any) -> list[str]:
         problems.append(f"detail is longer than {DETAIL_LIMIT} characters")
     if "subject" in record:
         _check_group("subject", record["subject"], SUBJECT_FIELDS, {
-            "name": _text, "hardware_id": lambda v: isinstance(v, str) and bool(_HARDWARE_ID.fullmatch(v)),
-            "version_before": lambda v: isinstance(v, str) and bool(_VERSION.fullmatch(v)), "version_after": lambda v: isinstance(v, str) and bool(_VERSION.fullmatch(v)),
-            "commit_before": lambda v: isinstance(v, str) and bool(_COMMIT.fullmatch(v)), "commit_after": lambda v: isinstance(v, str) and bool(_COMMIT.fullmatch(v)),
-            "key_id": lambda v: isinstance(v, str) and bool(_KEY_ID.fullmatch(v)),
+            "name": _text, "hardware_id": lambda v: isinstance(v, str) and bool(_HARDWARE_ID.match(v)),
+            "version_before": lambda v: isinstance(v, str) and bool(_VERSION.match(v)), "version_after": lambda v: isinstance(v, str) and bool(_VERSION.match(v)),
+            "commit_before": lambda v: isinstance(v, str) and bool(_COMMIT.match(v)), "commit_after": lambda v: isinstance(v, str) and bool(_COMMIT.match(v)),
+            "key_id": lambda v: isinstance(v, str) and bool(_KEY_ID.match(v)),
         }, problems)
     if "transport" in record:
         _check_group("transport", record["transport"], TRANSPORT_FIELDS, {
@@ -130,7 +130,7 @@ def verify(record: Any) -> list[str]:
         else:
             for index, item in enumerate(items):
                 _check_group(f"artifacts[{index}]", item, ARTIFACT_FIELDS, {
-                    "name": _text, "sha256": lambda v: isinstance(v, str) and bool(_SHA256.fullmatch(v)),
+                    "name": _text, "sha256": lambda v: isinstance(v, str) and bool(_SHA256.match(v)),
                     "bytes": lambda v: isinstance(v, int) and not isinstance(v, bool) and v >= 0,
                 }, problems)
                 if isinstance(item, dict) and not {"name", "sha256"} <= set(item):
@@ -142,7 +142,7 @@ def verify(record: Any) -> list[str]:
                 and all(isinstance(block[k], str) and re.fullmatch(shapes[k], block[k]) for k in SIGNATURE_FIELDS)):
             problems.append("signature is not a well formed Ed25519 block")
     declared = record.get("evidence_sha256")
-    if not (isinstance(declared, str) and _SHA256.fullmatch(declared)):
+    if not (isinstance(declared, str) and _SHA256.match(declared)):
         problems.append("evidence_sha256 must be 64 lowercase hexadecimal digits")
     elif not problems:
         try:
@@ -155,9 +155,9 @@ def verify(record: Any) -> list[str]:
 
 def _version(value: Any) -> str | None:
     """``"1.2"`` from the pair ``(1, 2)`` or the text of one, else ``None``."""
-    if isinstance(value, (list, tuple)) and 2 <= len(value) <= 4 and all(isinstance(part, int) for part in value):
+    if isinstance(value, (list, tuple)) and 2 <= len(value) <= 4 and all(isinstance(part, int) and not isinstance(part, bool) for part in value):
         return ".".join(str(part) for part in value)
-    return value if isinstance(value, str) and _VERSION.fullmatch(value) else None
+    return value if isinstance(value, str) and _VERSION.match(value) else None
 
 
 def _utc(value: str) -> str:

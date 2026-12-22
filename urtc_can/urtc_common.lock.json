@@ -40,7 +40,7 @@
     },
     "evidence.py": {
       "from": "src/urtc_common/evidence.py",
-      "sha256": "a5c9c263f93fde735cfd3d07db33d7acb2820f083637998274b85e02ebe5a9b9"
+      "sha256": "2579898cc3878601dfcc24f859d5f15abe1fe42f54b53149a86a32f35ad8e898"
     },
     "evidence_history.py": {
       "from": "src/urtc_common/evidence_history.py",
@@ -200,7 +200,7 @@
     },
     "update_service.py": {
       "from": "src/urtc_common/update_service.py",
-      "sha256": "e2f4d06e669c48726cb29c141e6831920455fe8d3c199f47485dbdc205fd2319"
+      "sha256": "479b44e4ffa03257e05e5f8a780065035ebaf3cd4e14db93a69d99f45c89047c"
     },
     "update_strings.py": {
       "from": "src/urtc_common/update_strings.py",

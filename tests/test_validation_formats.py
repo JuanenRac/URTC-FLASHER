@@ -284,3 +284,19 @@ def test_swd_picker_applies_the_slot_size_to_a_bin(tmp_path):
     ok, reason, _ = validate_swd_image_file(path, 100, "bootloader", APP_FLASH_ADDR)
     assert not ok and "100" in reason
     assert validate_swd_image_file(path, APP_MAX_SIZE, "application", APP_FLASH_ADDR)[0] is True
+
+
+# ---- strict text of a HEX record ----------------------------------------------------------
+def test_text_after_the_checksum_of_a_record_is_refused(tmp_path):
+    records = _hex_image(APP_FLASH_ADDR)
+    records[1] += "00"
+    ok, reason, _ = validate_swd_image_file(_hex_file(tmp_path, records), APP_MAX_SIZE, "application", APP_FLASH_ADDR)
+    assert not ok and "after the checksum" in reason
+
+
+@pytest.mark.parametrize("junk", [" ", "+", "-", "_"])
+def test_a_sign_a_blank_or_an_underscore_inside_a_record_is_refused(tmp_path, junk):
+    records = _hex_image(APP_FLASH_ADDR)
+    records[1] = records[1][:3] + junk + records[1][4:]
+    ok, reason, _ = validate_swd_image_file(_hex_file(tmp_path, records), APP_MAX_SIZE, "application", APP_FLASH_ADDR)
+    assert not ok and "bad hex digits" in reason
