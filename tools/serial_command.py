@@ -19,6 +19,7 @@ describes what it would make: writing a serial is a deliberate act of the worksh
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -42,11 +43,18 @@ def read_seed(path: Path) -> bytes:
     return seed
 
 
+def parse_word(text: str, what: str) -> int:
+    """A 32-bit word written as one to eight hexadecimal digits: no sign, no "0x", no underscore, no blank, no more than eight digits."""
+    if not re.fullmatch(r"[0-9A-Fa-f]{1,8}", text):
+        raise SystemExit(f"{what} is one to eight hexadecimal digits")
+    return int(text, 16)
+
+
 def parse_uid(text: str) -> tuple[int, int, int]:
     parts = [p.strip() for p in text.split(",")]
     if len(parts) != 3:
         raise SystemExit("--uid takes three words in hexadecimal, separated by commas")
-    return tuple(int(p, 16) & 0xFFFFFFFF for p in parts)  # type: ignore[return-value]
+    return tuple(parse_word(p, "each word of --uid") for p in parts)  # type: ignore[return-value]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -60,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     uid = parse_uid(args.uid)
-    current, serial = int(args.current_serial, 16), int(args.serial, 16)
+    current, serial = parse_word(args.current_serial, "--current-serial"), parse_word(args.serial, "--serial")
     if serial in (0, 0xFFFFFFFF):
         raise SystemExit("0 and FFFFFFFF are not serials")
     if not 1 <= args.counter <= 0xFFFFFFFF:

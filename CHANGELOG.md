@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Intel HEX lines, evidence fields and serial words are read as plain text of the right shape:** a HEX record with a sign, a blank, an underscore or text after its checksum byte is refused; the time, version, digest and key fields of an evidence record no longer accept non-ASCII digits or a trailing line feed; the serial and the unique-ID words of the serial and version-rule command tools are one to eight hexadecimal digits, with no sign, no `0x` prefix and no wrap to 32 bits. 23 tests cover it.
+
 ### Changed
 
 - **The shared update module is refreshed:** `urtc_can/self_update.py` is copied again from URTC-COMMON with the tool, so the stricter version pattern (anchored at the end of the text) and the size check (a boolean is not a size) reach this tool. The lock file is rewritten with it; no hand edits.

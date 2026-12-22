@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
-from serial_command import parse_uid, read_seed  # noqa: E402
+from serial_command import parse_uid, parse_word, read_seed  # noqa: E402
 from urtc_can import slcan, version_compat  # noqa: E402
 
 
@@ -53,7 +53,7 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit("missing: " + ", ".join("--" + name.replace("_", "-") for name in missing))
 
     uid = parse_uid(args.uid)
-    current = int(args.current_serial, 16)
+    current = parse_word(args.current_serial, "--current-serial")
     if not 1 <= args.counter <= 0xFFFFFFFF:
         raise SystemExit("the counter is between 1 and 4294967295")
     plan = f"version rule {args.mode} on the head {current:08X} with unique ID {uid[0]:08X} {uid[1]:08X} {uid[2]:08X}, counter {args.counter}"
