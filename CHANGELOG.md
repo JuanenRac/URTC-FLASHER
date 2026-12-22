@@ -4,7 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
-- **The README states the current number of tests:** the badge, the At a glance row and the text of the eight README files say 1149 tests in 84 files, as the suite collects them.
+### Added
+
+- **Tests of the session logs, the update report and the recovery image:** where the logs go on each system, a folder that refuses the probe file, logs that cannot be removed, a limit below one, reports that are edited or are not reports, signing that fails without ever returning an unsigned record or the text of the key, and the choice of a recovery image among broken, foreign, bootloader and tied manifests (`tests/test_records_edges.py`).
+- **The README states the current number of tests:** the badge, the At a glance row and the text of the eight README files say 1216 tests in 85 files, as the suite collects them, after the new tests of the session logs, the update report and the recovery image.
 
 ## [0.6.7] - Tests of the download failures and of the signature verifier, with current shared copies
 
