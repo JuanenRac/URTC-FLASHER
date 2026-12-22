@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "ecosystem": "URTC",
   "name": "URTC-FLASHER",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "min_common": "0.3.8",
   "role": "tool",
   "stack": "python-qtquick",
