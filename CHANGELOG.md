@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The README states the current number of tests:** the badge, the At a glance row and the text of the eight README files say 1149 tests in 84 files, as the suite collects them.
+
 ### Added
 
 - **Tests of the failures of the firmware download:** every network or server failure is a readable error, a cut transfer leaves no file behind, hostile listings and addresses outside the allowed hosts are refused, release tags cannot change the address asked for, and the messages of the download exist in the eight languages with the same fields (`tests/test_github_download_failures.py`).
