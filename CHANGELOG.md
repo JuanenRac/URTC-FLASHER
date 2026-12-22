@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **The shared update module is refreshed:** `urtc_can/self_update.py` is copied again from URTC-COMMON with the tool, so the stricter version pattern (anchored at the end of the text) and the size check (a boolean is not a size) reach this tool. The lock file is rewritten with it; no hand edits.
+
 ### Added
 
 - **Tests of the session logs, the update report and the recovery image:** where the logs go on each system, a folder that refuses the probe file, logs that cannot be removed, a limit below one, reports that are edited or are not reports, signing that fails without ever returning an unsigned record or the text of the key, and the choice of a recovery image among broken, foreign, bootloader and tied manifests (`tests/test_records_edges.py`).

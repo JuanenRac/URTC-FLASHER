@@ -176,7 +176,7 @@
     },
     "self_update.py": {
       "from": "src/urtc_common/self_update.py",
-      "sha256": "acb2b408ccc94a7a916bef47b19e3279de778ae70d43c20b29e036a283164e47"
+      "sha256": "6c169ca025e41c0a82d94d50c5c69ac2bc4caa9020e157157fbbedb88befffed"
     },
     "slcan.py": {
       "from": "src/urtc_common/slcan.py",
