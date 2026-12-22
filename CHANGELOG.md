@@ -11,7 +11,8 @@ All notable changes to this project are documented here.
 ### Added
 
 - **Tests of the session logs, the update report and the recovery image:** where the logs go on each system, a folder that refuses the probe file, logs that cannot be removed, a limit below one, reports that are edited or are not reports, signing that fails without ever returning an unsigned record or the text of the key, and the choice of a recovery image among broken, foreign, bootloader and tied manifests (`tests/test_records_edges.py`).
-- **The README states the current number of tests:** the badge, the At a glance row and the text of the eight README files say 1216 tests in 85 files, as the suite collects them, after the new tests of the session logs, the update report and the recovery image.
+- **The README states the current number of tests:** the badge, the At a glance row and the text of the eight README files say 1302 tests in 86 files, as the suite collects them, after the new tests of the session logs, the update report, the recovery image, the optional functions panel and the plan of an update.
+- **Tests of the optional functions panel and of the plan of an update:** a config value that is not exactly `true`, masks outside one byte, answers of the wrong length or cut after the write, the mask cut to what the head supports, a silence that is a bool, a float or text, the limits of the silence, a version taken from the name of the file only, files that are missing, empty or forced through, the rounding of the data frames and the plan without the trigger step (`tests/test_functions_and_plan_edges.py`).
 
 ## [0.6.7] - Tests of the download failures and of the signature verifier, with current shared copies
 
