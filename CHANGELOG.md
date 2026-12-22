@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- **Tests of the failures of the firmware download:** every network or server failure is a readable error, a cut transfer leaves no file behind, hostile listings and addresses outside the allowed hosts are refused, release tags cannot change the address asked for, and the messages of the download exist in the eight languages with the same fields (`tests/test_github_download_failures.py`).
+
+- **Tests of the release signature verifier:** wrong lengths, a scalar that is not reduced, points outside the curve, a flipped bit anywhere and a different message are all refused; it agrees with the reference library on signatures made with a fixed seed (`tests/test_release_signature_edges.py`).
+
 ### Changed
 
 - The README now starts with the name and e-mail of the author.

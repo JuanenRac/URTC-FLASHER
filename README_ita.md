@@ -1085,7 +1085,7 @@ URTC-FLASHER/
 ├── urtc_can/                                          protocollo, trasporti e aggiornamenti (copia)
 ├── urtc_ui/                                           aiuti per l'interfaccia (copia)
 ├── firmware/                                          dove vanno le immagini (all'inizio vuota)
-├── tests/                                             82 file di test, uno per area
+├── tests/                                             84 file di test, uno per area
 ├── language/                                          gli otto file di lingua .lng
 ├── assets/                                            QML, banner e icona
 ├── docs/                                              architettura, compilazione ed esecuzione
