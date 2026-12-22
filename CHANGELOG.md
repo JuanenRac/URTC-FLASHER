@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The README states the current number of tests:** the badge, the At a glance row and the text of the eight README files say 1149 tests in 84 files, as the suite collects them.
+
 ## [0.6.7] - Tests of the download failures and of the signature verifier, with current shared copies
 
 ### Added
