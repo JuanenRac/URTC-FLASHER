@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Intel HEX lines and serial words are read as plain text of the right shape:** a HEX record with a sign, a blank, an underscore or text after its checksum byte is refused; the serial and the unique-ID words of the serial and version-rule command tools are one to eight hexadecimal digits, with no sign, no `0x` prefix and no wrap to 32 bits. Tests cover the HEX and serial cases.
+
 ### Changed
 
 - **The shared evidence and update modules are refreshed:** `urtc_can/evidence.py` and `urtc_can/update_service.py` are copied again from URTC-COMMON with the tool, so the time, the version and the package name of an evidence record are read as plain ASCII with no trailing line break. The lock file is rewritten with them; no hand edits.

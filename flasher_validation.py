@@ -5,6 +5,7 @@
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 import os
+import re
 import struct
 
 from flasher_config import APP_FLASH_ADDR, APP_MAX_SIZE
@@ -140,6 +141,12 @@ def _validate_intel_hex(path, size, max_size, label, expected_base_addr=None):
     for ln in lines:
         if not ln.startswith(":") or len(ln) < 11:
             return False, f"malformed Intel HEX line: {ln[:20]}", size
+        # int(..., 16) and bytes.fromhex take a sign, a "0x" prefix, spaces and a trailing tail: only hex digits make a line, and
+        # the line ends with its checksum byte
+        if not re.fullmatch(r"[0-9A-Fa-f]+", ln[1:]):
+            return False, f"malformed Intel HEX line (bad hex digits): {ln[:20]}", size
+        if len(ln) > 11 + int(ln[1:3], 16) * 2:
+            return False, f"malformed Intel HEX line (text after the checksum): {ln[:20]}", size
         try:
             byte_count = int(ln[1:3], 16)
             address = int(ln[3:7], 16)
