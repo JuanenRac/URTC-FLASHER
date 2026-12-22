@@ -51,8 +51,8 @@ MAX_PACKAGE_BYTES = 600 * 1024 * 1024
 MAX_EXTRACTED_BYTES = 2 * 1024 * 1024 * 1024
 MAX_EXTRACTED_FILES = 20_000
 KEEP_RELEASES = 2
-_APP = re.compile(r"^[a-z][a-z0-9-]{1,40}$")
-_VERSION = re.compile(r"^\d{1,4}(\.\d{1,4}){2,3}$")
+_APP = re.compile(r"^[a-z][a-z0-9-]{1,40}\Z")
+_VERSION = re.compile(r"^\d{1,4}(\.\d{1,4}){2,3}\Z")
 
 
 class UpdateError(Exception):
@@ -208,7 +208,7 @@ def _asset(release: dict, name: str) -> Asset | None:
         if isinstance(item, dict) and item.get("name") == name:
             url = str(item.get("browser_download_url", ""))
             size = item.get("size", 0)
-            return Asset(name, url, size if isinstance(size, int) and size >= 0 else 0)
+            return Asset(name, url, size if isinstance(size, int) and not isinstance(size, bool) and size >= 0 else 0)
     return None
 
 
