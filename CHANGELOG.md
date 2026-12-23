@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The pictures of the window are taken again:** they showed an earlier version of the program; they are drawn by the capture tool of the repository with made-up data.
+
 ## [0.6.8] - Strict HEX and serial parsing, refreshed shared modules and more edge tests
 
 - **The shared copies are those of URTC-COMMON 0.3.9:** the version of the shared package in `urtc_can/` and the compatibility table in `docs/` are copied again with the tool.
