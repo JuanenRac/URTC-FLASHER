@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.6.8] - Strict HEX and serial parsing, refreshed shared modules and more edge tests
+
+- **The shared copies are those of URTC-COMMON 0.3.9:** the version of the shared package in `urtc_can/` and the compatibility table in `docs/` are copied again with the tool.
+
 ### Fixed
 
 - **Intel HEX lines and serial words are read as plain text of the right shape:** a HEX record with a sign, a blank, an underscore or text after its checksum byte is refused; the serial and the unique-ID words of the serial and version-rule command tools are one to eight hexadecimal digits, with no sign, no `0x` prefix and no wrap to 32 bits. Tests cover the HEX and serial cases.
