@@ -43,7 +43,7 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| バージョン | `0.6.7` |
+| バージョン | `0.6.8` |
 | 成熟度 | 機能する |
 | テスト | 1359 (`python -m pytest tests -q`) |
 | 技術 | Python / PySide6 / Qt Quick / CAN-OTA / SWD/JTAG |
