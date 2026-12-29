@@ -89,7 +89,7 @@ def fetch_release(tag=None, log=None, only_firmware=True):
     entry a dict with the 3 fields download_file() needs: "name", "size" and
     "download_url" (the asset's browser_download_url, on github.com). With
     only_firmware (the default) the list is reduced to the images and the
-    files that travel with them (.bin, .sha256, .manifest.json); with False
+    files that travel with them (.bin, .sha256, .manifest.json, .sig, .imgsig); with False
     it holds every uploaded asset (the sync tool also wants
     firmware_manifest.json). Raises GitHubDownloadError with a human-readable
     reason on any failure (network unreachable, rate limited, release not
@@ -255,7 +255,8 @@ def download_file(download_url, dest_path, log=None, progress_cb=None, expected_
     return written
 
 
-SIDECAR_SUFFIXES = (".sha256", ".manifest.json")
+# The digest, the manifest, the release signature and the signature record the board asks for.
+SIDECAR_SUFFIXES = (".sha256", ".manifest.json", ".sig", ".imgsig")
 
 
 def is_sidecar(name):

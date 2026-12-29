@@ -618,6 +618,8 @@ class FlasherQtBridge(QObject):
                 if os.path.basename(side) == side:
                     download_file(sidecar["download_url"], os.path.join(staging, side), log=self._log, expected_size=sidecar.get("size"))
                     arrived.append(side)
+            if name.endswith(".bin") and f"{name}.sig" not in arrived:
+                self._log(f"GITHUB_FAILED {name}.sig")
             try:
                 for arrived_name in (*arrived, name):   # the image last: it is never in firmware/ before its files
                     os.replace(os.path.join(staging, arrived_name), os.path.join(FIRMWARE_FOLDER, arrived_name))

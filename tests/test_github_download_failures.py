@@ -333,14 +333,16 @@ def test_an_empty_file_is_written_when_nothing_was_announced(monkeypatch, tmp_pa
 
 
 # --- sidecars ----------------------------------------------------------------------------------------------------------------------------------
-def test_only_the_two_suffixes_make_a_sidecar():
-    assert is_sidecar("a.bin.sha256") and is_sidecar("a.bin.manifest.json")
-    assert not any(is_sidecar(name) for name in ("a.bin", "a.sha256.bak", "sha256", "", "a.bin.manifest.json.sig"))
+def test_the_files_that_travel_with_an_image_are_its_sidecars():
+    assert all(is_sidecar("a.bin" + suffix) for suffix in (".sha256", ".manifest.json", ".sig", ".imgsig"))
+    assert not any(is_sidecar(name) for name in ("a.bin", "a.sha256.bak", "sha256", "", "a.bin.sigx"))
 
 
 def test_the_sidecars_of_an_image_come_in_a_fixed_order_and_only_its_own():
     entries = [{"name": n} for n in ("b.bin.sha256", "a.bin.manifest.json", "a.bin", "a.bin.sha256", "ab.bin.sha256")]
     assert [e["name"] for e in sidecars_for(entries, "a.bin")] == ["a.bin.sha256", "a.bin.manifest.json"]
+    signed = entries + [{"name": "a.bin.imgsig"}, {"name": "a.bin.sig"}, {"name": "b.bin.sig"}]
+    assert [e["name"] for e in sidecars_for(signed, "a.bin")][2:] == ["a.bin.sig", "a.bin.imgsig"]
     assert sidecars_for(entries, "none.bin") == []
     assert sidecars_for([], "a.bin") == []
 
