@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **An update no longer leaves your data behind:** the settings, the downloaded firmware and the logs now live in a data folder that stays when the program updates itself; what earlier versions kept next to themselves is brought over the first time.
+
 - **A download from the window brings the signatures with the image:** only the digest and the manifest were downloaded, so an official image was refused for having no release signature. The release signature (`.sig`) and the signature record the board asks for (`.imgsig`) come with it now, and the log says so when a release has no signature for an image.
 
 - **The pictures of the window are taken again:** they showed an earlier version of the program; they are drawn by the capture tool of the repository with made-up data.

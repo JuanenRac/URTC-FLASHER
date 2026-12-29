@@ -51,6 +51,10 @@ MAX_PACKAGE_BYTES = 600 * 1024 * 1024
 MAX_EXTRACTED_BYTES = 2 * 1024 * 1024 * 1024
 MAX_EXTRACTED_FILES = 20_000
 KEEP_RELEASES = 2
+# What a program keeps next to itself that belongs to the person, not to the release: settings, own identifiers, records and evidence, plans, firmware.
+DATA_ENTRIES = ("urtc_config.json", "config.json", "urtc_custom_ids.json", "logs", "plans", "firmware")
+DATA_FOLDER = "data"
+ADOPTED_MARKER = ".data_adopted"
 _APP = re.compile(r"^[a-z][a-z0-9-]{1,40}\Z")
 _VERSION = re.compile(r"^\d{1,4}(\.\d{1,4}){2,3}\Z")
 
@@ -458,6 +462,71 @@ def installed_versions(root: str | Path) -> list[str]:
     return sorted(versions, key=parse_version)
 
 
+# --- the data of the person ----------------------------------------------------------------------------------------
+def _release_of(program_dir: Path) -> Path | None:
+    """The ``<root>/releases/<version>`` folder a program runs from, or None when it was not installed by this module."""
+    for candidate in (program_dir, *program_dir.parents):
+        if candidate.parent.name == "releases" and _VERSION.match(candidate.name) and (candidate.parent.parent / "current.txt").is_file():
+            return candidate
+    return None
+
+
+def _copy_missing(source: Path, target: Path) -> None:
+    """Copies a file or a folder without ever overwriting what is already there. Links are not followed."""
+    if source.is_symlink():
+        return
+    if source.is_dir():
+        target.mkdir(parents=True, exist_ok=True)
+        for child in source.iterdir():
+            _copy_missing(child, target / child.name)
+    elif source.is_file() and not target.exists():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        temporary = target.with_name(target.name + ".partial")
+        shutil.copy2(source, temporary)
+        os.replace(temporary, target)
+
+
+def keep_data(program_dir: str | Path, root: str | Path) -> None:
+    """Puts what the person has next to a release into ``<root>/data``, where no update removes it. Raises ``OSError`` when it cannot."""
+    for name in DATA_ENTRIES:
+        _copy_missing(Path(program_dir) / name, Path(root) / DATA_FOLDER / name)
+
+
+def data_dir(program_dir: str | Path) -> Path:
+    """Where a program keeps the data of the person. A program installed by ``install_package`` uses ``<root>/data``, outside the releases; any other one uses its own folder.
+
+    The first time a release asks, what earlier releases (and it) keep next to themselves is brought over, newest earlier release first. When that fails the
+    program goes on using its own folder."""
+    own = Path(program_dir).resolve()
+    release = _release_of(own)
+    if release is None:
+        return Path(program_dir)
+    root = release.parent.parent
+    marker = release / ADOPTED_MARKER
+    try:
+        if not marker.exists():
+            inside = own.relative_to(release)
+            for version in reversed(installed_versions(root)):
+                if version != release.name:
+                    keep_data(root / "releases" / version / inside, root)
+            keep_data(own, root)
+            marker.write_text("", encoding="utf-8")
+        (root / DATA_FOLDER).mkdir(exist_ok=True)
+    except OSError:
+        return Path(program_dir)
+    return root / DATA_FOLDER
+
+
+def _program_folder(release: Path) -> Path:
+    """The folder of the program inside a release: the one of its ``entry``, or the release itself."""
+    try:
+        entry = json.loads((release / "app_info.json").read_text(encoding="utf-8"))["entry"]
+        folder = (release / entry).parent.resolve()
+    except (OSError, ValueError, RecursionError, KeyError, TypeError):
+        return release
+    return folder if release.resolve() in (folder, *folder.parents) else release
+
+
 def install_package(archive: str | Path, root: str | Path, offer: Offer, busy_reason: str | None = None, sha256_hex: str = "") -> Path:
     """Installs a package that ``verify_package`` accepted. Returns the folder of the new release.
 
@@ -506,7 +575,12 @@ def _prune(base: Path, keep: int, previous: str | None = None) -> None:
             survivors.append(version)
     for version in versions:
         if version not in survivors:
-            shutil.rmtree(base / "releases" / version, ignore_errors=True)
+            release = base / "releases" / version
+            try:
+                keep_data(_program_folder(release), base)
+            except OSError:
+                continue   # its data could not be saved: the release stays
+            shutil.rmtree(release, ignore_errors=True)
 
 
 def _check_release_usable(base: Path, version: str) -> None:
