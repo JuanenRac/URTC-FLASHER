@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **A download from the window brings the signatures with the image:** only the digest and the manifest were downloaded, so an official image was refused for having no release signature. The release signature (`.sig`) and the signature record the board asks for (`.imgsig`) come with it now, and the log says so when a release has no signature for an image.
+
 - **The pictures of the window are taken again:** they showed an earlier version of the program; they are drawn by the capture tool of the repository with made-up data.
 
 ## [0.6.8] - Strict HEX and serial parsing, refreshed shared modules and more edge tests
