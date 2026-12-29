@@ -10,7 +10,7 @@ import os
 import json
 import re
 
-from urtc_can import protocol
+from urtc_can import protocol, self_update
 
 # =============================================================================
 # Protocol constants - must match bootloader_common.h exactly
@@ -215,9 +215,11 @@ if getattr(sys, "frozen", False):
     base_dir = os.path.dirname(sys.executable)
 else:
     base_dir = os.path.dirname(os.path.abspath(__file__))
-FIRMWARE_FOLDER = os.path.normpath(os.path.join(base_dir, "firmware"))
-LOGS_FOLDER = os.path.normpath(os.path.join(base_dir, "logs"))
-CONFIG_FILE_PATH = os.path.normpath(os.path.join(base_dir, "urtc_config.json"))
+# what the person wrote or downloaded (settings, firmware, logs) stays when the program updates itself into a new folder
+data_dir = str(self_update.data_dir(base_dir))
+FIRMWARE_FOLDER = os.path.normpath(os.path.join(data_dir, "firmware"))
+LOGS_FOLDER = os.path.normpath(os.path.join(data_dir, "logs"))
+CONFIG_FILE_PATH = os.path.normpath(os.path.join(data_dir, "urtc_config.json"))
 LANGUAGE_FOLDER = os.path.normpath(os.path.join(base_dir, "language"))
 AVAILABLE_LANGUAGES = list(LANGUAGES)  # the list every URTC program shares (urtc_ui)
 

@@ -23,9 +23,9 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": 250,
         "expansion_board": "none",
         "features": [
-            "PID Auto-Tune",
+            "Thermal PID Control",
             "ADC Thermocouple Reader",
-            "Sleep Mode Detection",
+            "Solder Wire Feeder",
             "Watchdog Safety Cutoff"
         ]
     },
@@ -45,10 +45,8 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": None,
         "expansion_board": "none",
         "features": [
-            "Micro-step Feed Control",
-            "Retract Pulse",
-            "Volumetric Calibration",
-            "Solder Syringe Pressure Shield"
+            "Stepper Feed Control",
+            "Direction Reversal"
         ]
     },
     {
@@ -67,9 +65,8 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": None,
         "expansion_board": "none",
         "features": [
-            "Anti-Drip Retraction",
-            "Fluid Viscosity Profile",
-            "Pneumatic Assist"
+            "Stepper Feed Control",
+            "Direction Reversal"
         ]
     },
     {
@@ -88,10 +85,8 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": None,
         "expansion_board": "none",
         "features": [
-            "Dynamic Stall Detection",
-            "Screw Depth Sensing",
             "Reversible Drive",
-            "Torque Ramp Control"
+            "Stepper Rotation"
         ]
     },
     {
@@ -111,8 +106,7 @@ TOOLS: tuple[dict, ...] = tuple([
         "expansion_board": "none",
         "features": [
             "Part Detect Feedback",
-            "Quick Blow-Off Release",
-            "Vacuum Pump PWM Control"
+            "Pressure Reading (ADC)"
         ]
     },
     {
@@ -132,9 +126,9 @@ TOOLS: tuple[dict, ...] = tuple([
         "expansion_board": "none",
         "features": [
             "Dynamic Braking",
-            "Optical Tachometer Reading",
+            "Tachometer Reading",
             "Direction Switch",
-            "Dedicated Enable Line"
+            "Dedicated Brake Line"
         ]
     },
     {
@@ -153,9 +147,7 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": None,
         "expansion_board": "none",
         "features": [
-            "FOC Compliance Control",
-            "Soft Touch Detection",
-            "Position/Torque Dual Mode"
+            "Stepper Drive"
         ]
     },
     {
@@ -174,9 +166,7 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": None,
         "expansion_board": "none",
         "features": [
-            "StallGuard Load Detection",
-            "Variable Current Hold",
-            "Auto-Homing Sequence"
+            "Stepper Drive"
         ]
     },
     {
@@ -195,9 +185,9 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": None,
         "expansion_board": "none",
         "features": [
-            "Stroboscopic Pulse (10µs)",
-            "RGB Color Matrix",
-            "Camera Trigger Out"
+            "Stroboscopic Pulse (1 to 500 ms)",
+            "RGB Ring Colour",
+            "Endstop Input"
         ]
     },
     {
@@ -216,10 +206,9 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": 250,
         "expansion_board": "none",
         "features": [
-            "Hardware Watchdog Lockdown",
+            "Communication Watchdog Cutoff",
             "PWM Power Scale",
-            "Safety Interlock Loop",
-            "Air Assist Solenoid"
+            "Safety Interlock Output"
         ]
     },
     {
@@ -260,9 +249,9 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": None,
         "expansion_board": "none",
         "features": [
-            "Sub-microsecond Trigger Latency",
-            "Hardware Debounce Filter",
-            "Surface Point Digitizer"
+            "Hardware Interrupt Input",
+            "Debounce Filter",
+            "Impact Counter"
         ]
     },
     {
@@ -281,9 +270,7 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": None,
         "expansion_board": "none",
         "features": [
-            "360° Continuous Rotation",
-            "Micro-degree Accuracy",
-            "Vacuum Link Integration"
+            "Rotary A-Axis Stepper"
         ]
     },
     {
@@ -298,13 +285,12 @@ TOOLS: tuple[dict, ...] = tuple([
         "default": 50,
         "maximum": 100,
         "unit": "%",
-        "metric": "COIL CURRENT",
+        "metric": "COIL (ABOVE 0 = ON)",
         "watchdog_ms": None,
         "expansion_board": "none",
         "features": [
-            "Reverse Demagnetization Pulse",
-            "Duty Cycle Power Saver",
-            "Thermal Protection"
+            "On/Off Coil Drive",
+            "Optional Release on Communication Loss"
         ]
     },
     {
@@ -323,9 +309,8 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": None,
         "expansion_board": "recommended",
         "features": [
-            "Pre-weld Cleanup Pulse",
-            "Contact Safety Gating",
-            "Energy Monitor"
+            "Timed Weld Pulse",
+            "Contact Safety Gating"
         ]
     },
     {
@@ -344,9 +329,7 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": None,
         "expansion_board": "none",
         "features": [
-            "Fan Pattern Adjustment",
-            "Solvent Purge Cycle",
-            "Anti-Clog Pulsing"
+            "Tool Identification Only"
         ]
     },
     {
@@ -365,9 +348,7 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": None,
         "expansion_board": "none",
         "features": [
-            "4-Zone Selective Vacuum",
-            "Panel Seating Sensor",
-            "Emergency Blow-Off"
+            "Shared Stepper Motion"
         ]
     },
     {
@@ -386,9 +367,8 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": None,
         "expansion_board": "none",
         "features": [
-            "16-bit ADC Resolution",
-            "Resistance / Voltage Mode",
-            "Kelvin 4-Wire Measurement"
+            "16-bit ADC (expansion board)",
+            "Voltage Reading"
         ]
     },
     {
@@ -407,9 +387,8 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": 250,
         "expansion_board": "none",
         "features": [
-            "Dual Wavelength Control",
-            "Exposure Timer",
-            "Over-Temp Thermal Throttle"
+            "PWM Intensity",
+            "Communication Watchdog Cutoff"
         ]
     },
     {
@@ -428,9 +407,8 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": 250,
         "expansion_board": "none",
         "features": [
-            "Auto Cool-Down Standby",
-            "Airflow Rate Regulation",
-            "PID Temperature Hold"
+            "PID Temperature Hold",
+            "Airflow Rate Regulation"
         ]
     },
     {
@@ -449,9 +427,7 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": None,
         "expansion_board": "none",
         "features": [
-            "Load Cell Force Profile",
-            "Depth Limit Stop",
-            "Double-Tap Seating"
+            "Tool Identification Only"
         ]
     },
     {
@@ -470,9 +446,8 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": None,
         "expansion_board": "required",
         "features": [
-            "TMC5160 High Current Mode (10 A design aim)",
-            "StallGuard Force Peak",
-            "Strip Length Control"
+            "Expansion Stepper Driver (10 A design aim)",
+            "DIAG0 Stall Input"
         ]
     },
     {
@@ -491,9 +466,7 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": None,
         "expansion_board": "required",
         "features": [
-            "32x24 IR Matrix Heatmap",
-            "Short Circuit Auto-Detect",
-            "Over-temperature Alarm"
+            "32x24 IR Matrix Heatmap"
         ]
     },
     {
@@ -512,9 +485,7 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": None,
         "expansion_board": "required",
         "features": [
-            "Sub-millisecond Local PWM",
-            "Viscosity Thermal Control",
-            "Droplet Count Profiler"
+            "Sub-millisecond Local PWM"
         ]
     },
     {
@@ -533,9 +504,7 @@ TOOLS: tuple[dict, ...] = tuple([
         "watchdog_ms": None,
         "expansion_board": "recommended",
         "features": [
-            "Resonance Frequency Lock",
-            "Weld Energy Integration",
-            "Solidification Hold Time"
+            "Timed Weld Pulse"
         ]
     }
 ])

@@ -172,11 +172,11 @@
     },
     "safety_policy.py": {
       "from": "src/urtc_common/safety_policy.py",
-      "sha256": "e37f38f37533d74fef425d89646b9969b68797642c7b27db4d19bbf51d246de2"
+      "sha256": "aa9dcfbd0f4fb3baf5d54692ddb8e1318917d9247ba40f967aa15e5c52c2ac89"
     },
     "self_update.py": {
       "from": "src/urtc_common/self_update.py",
-      "sha256": "6c169ca025e41c0a82d94d50c5c69ac2bc4caa9020e157157fbbedb88befffed"
+      "sha256": "867a9b8152f9e7ed94e7b6f86c1734519c99dc2619f04672275038c06ca0d186"
     },
     "slcan.py": {
       "from": "src/urtc_common/slcan.py",
@@ -184,11 +184,11 @@
     },
     "tools_catalog.py": {
       "from": "src/urtc_common/tools_catalog.py",
-      "sha256": "20547d022cc06e40cc5784e55415e88e646420e9fa0699a405f737061e44c6de"
+      "sha256": "547131661d0c6a40361d9df1f7386439e51582126c0c55c0a877d24d2d6452a2"
     },
     "transports.py": {
       "from": "src/urtc_common/transports.py",
-      "sha256": "72a9c2877bf1a4e311b9f0ceee56999774db498fffe56df328e81b25bf92af73"
+      "sha256": "cefcc2064948c44144a6f1958bf229f341cdb8c9ad2d6ccb69d72d902c642cfa"
     },
     "update_controller.py": {
       "from": "src/urtc_common/update_controller.py",
@@ -216,7 +216,7 @@
     },
     "virtual_board.py": {
       "from": "src/urtc_common/virtual_board.py",
-      "sha256": "4853c2f5bb706ddc14ac46cc6c28847d7bf2d9fdf1bea94e6ff0f8199100a134"
+      "sha256": "f2ec27e834b97ad90f5cd52ee63e1020f93b530d4452a4a2da20661eb0c8dee0"
     }
   }
 }

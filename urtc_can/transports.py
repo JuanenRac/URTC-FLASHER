@@ -178,23 +178,32 @@ class SLCAN:
         self._send_raw(encode_line(can_id, data))
 
     def read_frame(self, timeout: float = 0.05) -> Frame | None:
-        """(identifier, payload) or None when nothing arrived within ``timeout`` seconds."""
+        """(identifier, payload) or None when nothing arrived within ``timeout`` seconds.
+
+        A timeout of 0 gives what has already arrived: the lines in memory first, then one read of the bytes waiting in the port.
+        """
         deadline = time.monotonic() + timeout
-        while time.monotonic() < deadline:
-            if not self._reader.has_line():
-                try:
-                    waiting = self.ser.in_waiting
-                    chunk = self.ser.read(waiting if waiting > 0 else 1)
-                except self._serial_exception as exc:
-                    raise SLCANError(f"serial read failed (adapter disconnected?): {exc}") from exc
-                if not chunk:
-                    continue
-                self._reader.feed(chunk)
+        last_read_done = False
+        while True:
+            if self._reader.has_line():
+                frame = self._reader.next_frame()
+                if frame is not None:
+                    return frame.id, frame.data
                 continue
-            frame = self._reader.next_frame()
-            if frame is not None:
-                return frame.id, frame.data
-        return None
+            expired = time.monotonic() >= deadline
+            if expired and last_read_done:
+                return None
+            try:
+                waiting = self.ser.in_waiting
+                if expired:
+                    if waiting <= 0:
+                        return None
+                    last_read_done = True
+                chunk = self.ser.read(waiting if waiting > 0 else 1)
+            except self._serial_exception as exc:
+                raise SLCANError(f"serial read failed (adapter disconnected?): {exc}") from exc
+            if chunk:
+                self._reader.feed(chunk)
 
 
 # =============================================================================
@@ -330,7 +339,7 @@ class SocketCAN:
             self._last_timeout = timeout
         try:
             raw = self.sock.recv(self._FRAME_SIZE)
-        except TimeoutError:  # socket.timeout is this class
+        except (TimeoutError, BlockingIOError):  # socket.timeout is TimeoutError; with a timeout of 0 the socket does not block and says so with BlockingIOError
             return None
         except OSError as exc:
             # A timeout is the only case that means "quiet". Anything else (interface removed, taken down, socket

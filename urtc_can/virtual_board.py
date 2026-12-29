@@ -171,7 +171,7 @@ class VirtualBoard:
         from . import safety_policy   # here and not at the top: a program that copied this file before the decisions existed still imports it
         reason = self.error_reason if self.error_reason is not None else protocol.ERROR_REASON_UNKNOWN
         result = safety_policy.clear_error_decision(bool(self.features & protocol.FEATURE_CLEAR_ERROR), self.system_error, reason, self.temperature_c,
-                                                    self.actuators_off)
+                                                    self.actuators_off, self.estop is not None and self.estop.latched)
         self.clear_result = result
         if result == protocol.CLEAR_ERROR_CLEARED:
             self.system_error = False
