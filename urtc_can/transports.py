@@ -72,11 +72,25 @@ MESSAGES = {
     "WARN_NO_CARRIER": "interface '{interface}' has no carrier (bus-off, down or unplugged); nothing will get through until it is brought up again",
     "WARN_SOCKETCAN_READ_ERROR": "read error on '{interface}': {e}",
     "WARN_SOCKETCAN_LISTEN_ONLY_SOFT": "'{interface}' cannot be opened listen-only at kernel level from here; this connection will not transmit, but the controller may still acknowledge frames",
+    "ERR_SLCAN_REFUSED": "the adapter refused the command '{command}' (0x07): the channel is not open",
+    "WARN_SLCAN_REFUSED": "the adapter did not transmit {count} frame(s) (0x07)",
+    "WARN_PYTHON_CAN_LISTEN_ONLY_SOFT": "'{spec}' cannot be opened listen-only from here; this connection will not transmit, but the controller may still acknowledge frames",
 }
 
 
 def _noop_log(message: str) -> None:
     return None
+
+
+def _say(translate: Callable[..., str] | None, key: str, **params) -> str:
+    """The text of ``key`` through the tool's own language files, or the English one of MESSAGES."""
+    if translate is not None:
+        return translate(key, **params)
+    return MESSAGES[key].format(**params)
+
+
+# bit/s of each SLCAN speed code, for the transports that take a number
+_BITRATE_OF_CODE = {code: int(float(label.split()[0]) * (1_000_000 if "Mbit" in label else 1_000)) for label, code in protocol.SLCAN_BITRATES}
 
 
 def _checked(error: type[TransportError], can_id: int, data: bytes) -> bytes:
@@ -108,9 +122,11 @@ class SLCAN:
     """
 
     _OS_READ_TIMEOUT = 0.02
+    #: A write that takes longer fails: a stuck adapter must not hold the lock that the off orders also need.
+    _OS_WRITE_TIMEOUT = 0.5
 
     def __init__(self, port: str, baud: int = 115200, log: Callable[[str], None] | None = None, serial_module=None,
-                 settle_seconds: float = 0.2) -> None:
+                 settle_seconds: float = 0.2, translate: Callable[..., str] | None = None) -> None:
         if serial_module is None:
             try:
                 import serial as serial_module  # type: ignore[no-redef]
@@ -128,7 +144,15 @@ class SLCAN:
             except (self._serial_exception, OSError, ValueError) as exc:
                 raise SLCANError(f"couldn't open {port!r}: {exc}") from exc
         else:
-            self.ser = serial_module.Serial(port, baudrate=baud, timeout=self._OS_READ_TIMEOUT)
+            try:
+                self.ser = serial_module.Serial(port, baudrate=baud, timeout=self._OS_READ_TIMEOUT)
+            except (self._serial_exception, OSError, ValueError) as exc:
+                raise SLCANError(f"couldn't open {port!r}: {exc}") from exc
+        self.ser.write_timeout = self._OS_WRITE_TIMEOUT
+        self._translate = translate
+        #: How many frames or commands the adapter has refused (BELL, 0x07) since the port was opened.
+        self.refusals = 0
+        self._read_lock = threading.Lock()
         self._reader = LineReader()
         # Guards the write itself: send_frame can be called from a button, a keep-alive timer and a worker thread at once.
         self._write_lock = threading.Lock()
@@ -140,7 +164,7 @@ class SLCAN:
         with self._write_lock:
             try:
                 self.ser.write((command + "\r").encode("ascii"))
-            except self._serial_exception as exc:
+            except (self._serial_exception, OSError) as exc:
                 raise SLCANError(f"serial write failed (adapter disconnected?): {exc}") from exc
 
     def open_channel(self, bitrate_code: str | None = protocol.SLCAN_BITRATE_DEFAULT_CODE, listen_only: bool = False) -> None:
@@ -152,11 +176,47 @@ class SLCAN:
         self._reader.clear()
         self._send_raw("S" + bitrate_code)
         time.sleep(0.05)
+        self._check_accepted("S" + bitrate_code)
         self._send_raw("L" if listen_only else "O")
         time.sleep(0.1)
+        self._check_accepted("L" if listen_only else "O")
         self.ser.reset_input_buffer()
         self._reader.clear()
         self.listen_only = listen_only
+
+    def _receive(self, size: int) -> bytes:
+        """One read of the port; the refusals in it are counted and said."""
+        chunk = self.ser.read(size)
+        bells = chunk.count(b"\a")
+        if bells:
+            self.refusals += bells
+            self.log(_say(self._translate, "WARN_SLCAN_REFUSED", count=bells))
+        return chunk
+
+    def _check_accepted(self, command: str) -> None:
+        """An adapter answers CR to a command it takes and BELL to one it does not; one that answers nothing is taken at its word."""
+        try:
+            waiting = getattr(self.ser, "in_waiting", 0)
+            answer = self.ser.read(waiting) if waiting > 0 else b""
+        except (self._serial_exception, OSError) as exc:
+            raise SLCANError(f"serial read failed (adapter disconnected?): {exc}") from exc
+        if b"\a" in answer:
+            self.refusals += 1
+            raise SLCANError(_say(self._translate, "ERR_SLCAN_REFUSED", command=command))
+
+    def refused_since(self, count: int, wait: float = 0.06) -> bool:
+        """True when the adapter has refused something since ``refusals`` was ``count``, after giving it ``wait`` seconds to say so. For the
+        orders that switch something off. Frames that arrive meanwhile stay for ``read_frame``."""
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            with self._read_lock:
+                waiting = self.ser.in_waiting
+                if waiting > 0:
+                    self._reader.feed(self._receive(waiting))
+        except (self._serial_exception, OSError) as exc:
+            raise SLCANError(f"serial read failed (adapter disconnected?): {exc}") from exc
+        return self.refusals > count
 
     def close_channel(self) -> None:
         try:
@@ -194,16 +254,17 @@ class SLCAN:
             if expired and last_read_done:
                 return None
             try:
-                waiting = self.ser.in_waiting
-                if expired:
-                    if waiting <= 0:
-                        return None
-                    last_read_done = True
-                chunk = self.ser.read(waiting if waiting > 0 else 1)
-            except self._serial_exception as exc:
+                with self._read_lock:
+                    waiting = self.ser.in_waiting
+                    if expired:
+                        if waiting <= 0:
+                            return None
+                        last_read_done = True
+                    chunk = self._receive(waiting if waiting > 0 else 1)
+                    if chunk:
+                        self._reader.feed(chunk)
+            except (self._serial_exception, OSError) as exc:
                 raise SLCANError(f"serial read failed (adapter disconnected?): {exc}") from exc
-            if chunk:
-                self._reader.feed(chunk)
 
 
 # =============================================================================
@@ -367,8 +428,10 @@ class PythonCAN:
     The package is imported only when the channel is opened. The bus of the tool heads runs at 1 Mbit/s (``protocol.BITRATE``; 500 kbit/s for early boards).
     """
 
-    def __init__(self, spec: str, log: Callable[[str], None] | None = None, bitrate: int = protocol.BITRATE, can_module=None) -> None:
+    def __init__(self, spec: str, log: Callable[[str], None] | None = None, bitrate: int = protocol.BITRATE, can_module=None,
+                 translate: Callable[..., str] | None = None) -> None:
         self.log = log or _noop_log
+        self._translate = translate
         self.spec = spec
         self.bitrate = bitrate
         self._can = can_module
@@ -390,10 +453,13 @@ class PythonCAN:
         if not interface or not separator or not channel:
             raise PythonCANError(f"expected <interface>:<channel> (for example pcan:PCAN_USBBUS1), got {self.spec!r}")
         try:
-            self._bus = can.Bus(interface=interface, channel=int(channel) if channel.isdigit() else channel, bitrate=self.bitrate)
+            bitrate = self.bitrate if bitrate_code is None else _BITRATE_OF_CODE[bitrate_code]
+            self._bus = can.Bus(interface=interface, channel=int(channel) if channel.isdigit() else channel, bitrate=bitrate)
         except Exception as exc:
             raise PythonCANError(f"cannot open {self.spec}: {exc}") from exc
         self.listen_only = listen_only
+        if listen_only:
+            self.log(_say(self._translate, "WARN_PYTHON_CAN_LISTEN_ONLY_SOFT", spec=self.spec))
 
     def close_channel(self) -> None:
         if self._bus is not None:

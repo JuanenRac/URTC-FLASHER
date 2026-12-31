@@ -188,7 +188,7 @@
     },
     "transports.py": {
       "from": "src/urtc_common/transports.py",
-      "sha256": "cefcc2064948c44144a6f1958bf229f341cdb8c9ad2d6ccb69d72d902c642cfa"
+      "sha256": "9488edbc21f99fd4687a70e5dcbb96fd6955cea207e3169782a939e282da28a1"
     },
     "update_controller.py": {
       "from": "src/urtc_common/update_controller.py",

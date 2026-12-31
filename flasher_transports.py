@@ -27,7 +27,6 @@ from urtc_can.transports import (  # noqa: F401
     MESSAGES,
     CanTransport,
     MockCAN,
-    PythonCAN,
     PythonCANError,
     SLCANError,
     SocketCANError,
@@ -38,6 +37,7 @@ from urtc_can.transports import (  # noqa: F401
     list_socketcan_interfaces,
 )
 from urtc_can.transports import SLCAN as _SharedSLCAN
+from urtc_can.transports import PythonCAN as _SharedPythonCAN
 from urtc_can.transports import SocketCAN as _SharedSocketCAN
 
 
@@ -110,7 +110,14 @@ class SLCAN(_SharedSLCAN):
     """The shared SLCAN transport, opening the serial port through this module's ``serial``."""
 
     def __init__(self, port, baud=115200, log=None, serial_module=None, settle_seconds=0.2):
-        super().__init__(port, baud, log, serial_module=serial_module or serial, settle_seconds=settle_seconds)
+        super().__init__(port, baud, log, serial_module=serial_module or serial, settle_seconds=settle_seconds, translate=_)
+
+
+class PythonCAN(_SharedPythonCAN):
+    """The shared python-can transport with its warnings in the language of the window."""
+
+    def __init__(self, spec, log=None, **kwargs):
+        super().__init__(spec, log=log, translate=_, **kwargs)
 
 
 class SocketCAN(_SharedSocketCAN):
