@@ -1988,8 +1988,8 @@ class FlasherQtBridge(QObject):
                 transport = SocketCAN(self._selected_port, log=self._log)
                 transport.open_channel()
             elif is_python_can_port(self._selected_port):
-                transport = PythonCAN(python_can_spec(self._selected_port), log=self._log)  # fixed 500 kbit/s, like the bus
-                transport.open_channel()
+                transport = PythonCAN(python_can_spec(self._selected_port), log=self._log)
+                transport.open_channel(self._slcan_bitrate_code())  # the speed chosen in the window, as with a serial adapter
             else:
                 transport = SLCAN(self._selected_port, log=self._log)
                 transport.open_channel(self._slcan_bitrate_code())

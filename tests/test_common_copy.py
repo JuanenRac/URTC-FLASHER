@@ -80,7 +80,7 @@ def test_the_transports_come_from_the_shared_copy():
     assert flasher_transports.SLCAN.__mro__[1] is transports.SLCAN
     assert flasher_transports.SocketCAN.__mro__[1] is transports.SocketCAN
     assert flasher_transports.MockCAN is transports.MockCAN
-    assert flasher_transports.PythonCAN is transports.PythonCAN
+    assert flasher_transports.PythonCAN.__mro__[1] is transports.PythonCAN
     assert flasher_transports.detect_bitrate_listen_only is transports.detect_bitrate_listen_only
 
 

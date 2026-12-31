@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **An adapter that does not transmit is heard:** A python-can adapter opens at the speed chosen in the window. A serial channel the adapter does not open is an error, refused frames are said, a stuck adapter no longer blocks every send, and an unplugged one gives a clear error.
+
 - **A release without a signature is said in the window:** when the release has no `.sig` or no `.imgsig` for the image, the window names the missing file instead of reporting a normal download.
 
 - **An update no longer leaves your data behind:** the settings, the downloaded firmware and the logs now live in a data folder that stays when the program updates itself; what earlier versions kept next to themselves is brought over the first time.
