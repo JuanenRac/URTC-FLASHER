@@ -3,15 +3,24 @@
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
+import hashlib
 import os
+import struct
 import tempfile
 import unittest
 from unittest import mock
+
+import pytest
 
 try:
     import qt_flasher
 except ImportError:  # PySide6 is not installed
     qt_flasher = None
+
+import flasher_image_trust as trust
+import flasher_protocol
+from flasher_config import THIS_HARDWARE_ID
+from urtc_can import ed25519
 
 IMAGE = {"name": "URTC_MAIN_FIRMWARE_v9.9.9.bin", "download_url": "https://github.com/x", "size": 2048}
 SHA = {"name": "URTC_MAIN_FIRMWARE_v9.9.9.bin.sha256", "download_url": "https://github.com/y", "size": 5}
@@ -199,6 +208,63 @@ class QtGithubDownloadTests(unittest.TestCase):
             self.bridge.downloadReleaseFile(IMAGE["name"])
         self.assertIn("locked", self.bridge.releaseStatus)
         self.assertEqual(os.listdir(self.folder.name), [])
+
+
+# --- the signatures of a downloaded image ------------------------------------------------------------------------------------------------
+RECORD_NAME = "URTC_MAIN_FIRMWARE_v0.8.0.1.bin"
+RECORD_IMAGE = bytes(range(256)) * 3
+SEED = hashlib.sha256(b"urtc public development image key v1").digest()
+
+
+def _record() -> bytes:
+    kid = trust.key_id(ed25519.public_key(SEED))
+    counter = struct.pack(">I", 7)
+    message = b"URTC-IMG-SIG-V1\x00" + trust.header28(RECORD_IMAGE, THIS_HARDWARE_ID, (0, 8, 0, 1)) + hashlib.sha256(RECORD_IMAGE).digest() + counter + kid
+    return kid + counter + ed25519.sign(SEED, message)
+
+
+def _download(monkeypatch, tmp_path, files):
+    bridge = qt_flasher.FlasherQtBridge()
+    logs: list[str] = []
+    bridge._log = logs.append
+    entries = [{"name": n, "download_url": "https://github.com/" + n, "size": len(body)} for n, body in files.items()]
+
+    def fake_download(url, dest, log=None, progress_cb=None, expected_size=None):
+        with open(dest, "wb") as stream:
+            stream.write(files[url.rsplit("/", 1)[1]])
+
+    monkeypatch.setattr(qt_flasher, "FIRMWARE_FOLDER", str(tmp_path))
+    monkeypatch.setattr(qt_flasher, "fetch_release", lambda tag=None, log=None, only_firmware=True: ("v0.8.0.1", entries))
+    monkeypatch.setattr(qt_flasher, "download_file", fake_download)
+    monkeypatch.setattr(qt_flasher.threading, "Thread", Inline)
+    bridge.loadRelease("")
+    with mock.patch.object(bridge, "scanFirmware"):
+        bridge.downloadReleaseFile(RECORD_NAME)
+    return bridge, logs
+
+
+@unittest.skipIf(qt_flasher is None, "PySide6 is not available")
+def test_a_downloaded_image_passes_the_check_made_before_flashing(monkeypatch, tmp_path):
+    record = _record().hex().encode() + b"\n"
+    bridge, logs = _download(monkeypatch, tmp_path, {RECORD_NAME: RECORD_IMAGE, RECORD_NAME + ".sig": b"s", RECORD_NAME + ".imgsig": record})
+    assert not any(line.startswith("GITHUB_FAILED") for line in logs)
+    assert ".imgsig" not in bridge.releaseStatus
+
+    monkeypatch.setattr(flasher_protocol, "IMGSIG_PRECHECK", "refuse")
+    flash = flasher_protocol.URTCFlasher(object(), log=lambda _line: None)
+    path = str(tmp_path / RECORD_NAME)
+    found = flash._record_for(path)
+    assert flash._check_record_signature(path, (tmp_path / RECORD_NAME).read_bytes(), found, THIS_HARDWARE_ID) == trust.OK
+
+
+@pytest.mark.parametrize("absent", [".imgsig", ".sig"])
+@unittest.skipIf(qt_flasher is None, "PySide6 is not available")
+def test_a_release_without_one_of_the_signatures_is_said_in_the_window(monkeypatch, tmp_path, absent):
+    files = {RECORD_NAME: RECORD_IMAGE, RECORD_NAME + ".sig": b"s", RECORD_NAME + ".imgsig": b"00"}
+    del files[RECORD_NAME + absent]
+    bridge, logs = _download(monkeypatch, tmp_path, files)
+    assert f"GITHUB_FAILED {RECORD_NAME}{absent}" in logs
+    assert RECORD_NAME + absent in bridge.releaseStatus
 
 
 if __name__ == "__main__":

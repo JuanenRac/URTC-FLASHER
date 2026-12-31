@@ -224,6 +224,7 @@ LBL_GITHUB_EMPTY=The release has no firmware files (.bin images with their .sha2
 LBL_GITHUB_LOADED_RELEASE={count} file(s) available in release {tag}.
 LBL_GITHUB_DOWNLOADING_NAME=Downloading {name}...
 LBL_GITHUB_DOWNLOAD_DONE={name} downloaded - now available in the firmware list above.
+LBL_GITHUB_NO_SIGNATURE={name} downloaded, but the release has no {missing} for it: without that signature the board may refuse the image.
 LOG_GITHUB_FETCHING_LIST=Fetching firmware file list from GitHub...
 LOG_GITHUB_RELEASE_TAG=GitHub release: {tag}.
 LOG_GITHUB_LIST_COUNT=GitHub returned {count} firmware file(s).
