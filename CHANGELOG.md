@@ -4,7 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.6.9] - Refused adapters said and data kept across updates
+
 ### Fixed
+
+- **The README states the current number of tests (1379).**
 
 - **An adapter that does not transmit is heard:** A python-can adapter opens at the speed chosen in the window. A serial channel the adapter does not open is an error, refused frames are said, a stuck adapter no longer blocks every send, and an unplugged one gives a clear error.
 
