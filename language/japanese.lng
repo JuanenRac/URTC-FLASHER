@@ -224,6 +224,7 @@ LBL_GITHUB_EMPTY=このリリースにはファームウェアファイル（.bi
 LBL_GITHUB_LOADED_RELEASE=リリース {tag} で {count} 個のファイルが利用可能です。
 LBL_GITHUB_DOWNLOADING_NAME={name} をダウンロード中…
 LBL_GITHUB_DOWNLOAD_DONE={name} をダウンロードしました——上記のファームウェア一覧で利用可能になりました。
+LBL_GITHUB_NO_SIGNATURE={name} をダウンロードしましたが、リリースに {missing} がありません。この署名がないと、ボードがイメージを拒否することがあります。
 LOG_GITHUB_FETCHING_LIST=GitHub からファームウェアファイル一覧を取得中…
 LOG_GITHUB_RELEASE_TAG=GitHub リリース：{tag}。
 LOG_GITHUB_LIST_COUNT=GitHub は {count} 個のファームウェアファイルを返しました。

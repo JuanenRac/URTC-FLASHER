@@ -225,6 +225,7 @@ LBL_GITHUB_EMPTY=A release não tem ficheiros de firmware (imagens .bin com os r
 LBL_GITHUB_LOADED_RELEASE={count} ficheiro(s) disponível(eis) na release {tag}.
 LBL_GITHUB_DOWNLOADING_NAME=A descarregar {name}...
 LBL_GITHUB_DOWNLOAD_DONE={name} descarregado - agora disponível na lista de firmware acima.
+LBL_GITHUB_NO_SIGNATURE={name} transferido, mas a versão publicada não tem {missing}: sem essa assinatura a placa pode recusar a imagem.
 LOG_GITHUB_FETCHING_LIST=A obter a lista de ficheiros de firmware do GitHub...
 LOG_GITHUB_RELEASE_TAG=Release do GitHub: {tag}.
 LOG_GITHUB_LIST_COUNT=O GitHub devolveu {count} ficheiro(s) de firmware.

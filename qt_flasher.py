@@ -618,8 +618,11 @@ class FlasherQtBridge(QObject):
                 if os.path.basename(side) == side:
                     download_file(sidecar["download_url"], os.path.join(staging, side), log=self._log, expected_size=sidecar.get("size"))
                     arrived.append(side)
-            if name.endswith(".bin") and f"{name}.sig" not in arrived:
-                self._log(f"GITHUB_FAILED {name}.sig")
+            # An image the board verifies needs both: the release signature and the record sent to the bootloader.
+            missing = [name + suffix for suffix in (".sig", ".imgsig") if name.endswith(".bin") and name + suffix not in arrived]
+            for absent in missing:
+                self._log(f"GITHUB_FAILED {absent}")
+            self._release_missing_signature = ", ".join(missing)
             try:
                 for arrived_name in (*arrived, name):   # the image last: it is never in firmware/ before its files
                     os.replace(os.path.join(staging, arrived_name), os.path.join(FIRMWARE_FOLDER, arrived_name))
@@ -646,7 +649,9 @@ class FlasherQtBridge(QObject):
             self._release_status = error
             self._log(f"GITHUB_FAILED {error}")
         else:
-            self._release_status = _("LBL_GITHUB_DOWNLOAD_DONE", name=name)
+            missing = self._release_missing_signature
+            self._release_status = (_("LBL_GITHUB_NO_SIGNATURE", name=name, missing=missing) if missing
+                                    else _("LBL_GITHUB_DOWNLOAD_DONE", name=name))
             self._release_progress = 100
             self._log(f"GITHUB_DOWNLOADED {name}")
             self.scanFirmware()

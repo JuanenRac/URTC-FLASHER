@@ -225,6 +225,7 @@ LBL_GITHUB_EMPTY=Das Release enthält keine Firmware-Dateien (.bin-Images mit ih
 LBL_GITHUB_LOADED_RELEASE={count} Datei(en) im Release {tag} verfügbar.
 LBL_GITHUB_DOWNLOADING_NAME={name} wird heruntergeladen...
 LBL_GITHUB_DOWNLOAD_DONE={name} heruntergeladen - jetzt in der obigen Firmware-Liste verfügbar.
+LBL_GITHUB_NO_SIGNATURE={name} heruntergeladen, aber die Veröffentlichung hat keine Datei {missing}: ohne diese Signatur kann die Platine das Abbild ablehnen.
 LOG_GITHUB_FETCHING_LIST=Firmware-Dateiliste wird von GitHub abgerufen...
 LOG_GITHUB_RELEASE_TAG=GitHub-Release: {tag}.
 LOG_GITHUB_LIST_COUNT=GitHub hat {count} Firmware-Datei(en) zurückgegeben.
