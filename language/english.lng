@@ -218,6 +218,7 @@ BTN_DOWNLOAD_SELECTED=Download Selected
 TITLE_DOWNLOAD_FROM_GITHUB=Download Firmware from GitHub
 TITLE_FILE_EXISTS=File Already Exists
 MSG_GITHUB_FILE_EXISTS_OVERWRITE={name} already exists in your firmware folder. Overwrite it with the version from GitHub?
+MSG_SWD_FILE_WARNING=WARNING - {role}: {reason}
 LBL_GITHUB_LOADING=Loading the file list of the latest release from github.com/JuanenRac/URTC...
 LBL_GITHUB_RELEASE_TAG=Release (empty = latest):
 BTN_GITHUB_LOAD=Load
@@ -301,6 +302,7 @@ ERR_BOOTLOADER_FAILURE=Bootloader reported failure: {name}
 ERR_TIMEOUT_FINAL_VERIFICATION=Timed out waiting for final verification result
 ERR_FIRMWARE_TOO_BIG_SLAVE=Firmware is {size} bytes, exceeds the expansion slave's own {max}-byte main slot - refusing to send an update its own bootloader would reject anyway
 ERR_SLAVE_BRIDGE_STALLED=Expansion slave's I2C bridge stopped responding ({count} consecutive 0x216 progress queries with no answer) after sending {offset} of {size} bytes - aborting rather than continuing to send the rest of the image into a stalled/disconnected bridge. Check the slave chip is present and the I2C link is intact, then retry.
+ERR_SLAVE_VERSION_UNKNOWN=The version of this expansion slave image is unknown (no manifest, none in the image or in its name): nothing was sent. Put its .manifest.json next to it.
 ERR_TIMEOUT_SLAVE_FINAL_VERIFICATION=Timed out waiting for the expansion slave's own final verification result
 ERR_TIMEOUT_SLAVE_STATUS=Timed out waiting for the expansion slave to report status 0x{status}
 STATUS_FOUND_BITRATE=Found: {label}
@@ -346,6 +348,7 @@ QTLOG_BOARD_SNAPSHOT_FAILED=Board snapshot failed
 QTLOG_BOARD_SNAPSHOT_COMPLETE=Board snapshot complete
 QTLOG_CONFIG_WRITE_FAILED=Configuration write failed
 QTLOG_CONFIG_WRITE=Configuration write
+QTLOG_CONFIG_DAMAGED=The settings file is damaged: it is kept as it is and nothing is saved until it is repaired
 QTLOG_EXPANSION_TYPE_SAVE_BLOCKED=Expansion board type not saved: not connected, busy, or index out of range
 QTLOG_MLX_VARIANT_SAVE_BLOCKED=MLX sensor variant not saved: not connected, busy, or index out of range
 QTLOG_FREE_TOOL_SAVE_BLOCKED=Free tool configuration not saved: not connected, busy, or selection out of range
@@ -454,6 +457,7 @@ QTSTATUS_OPTIONAL_FUNCTIONS_IN_PROGRESS=OPTIONAL FUNCTIONS IN PROGRESS
 LBL_OPT_ESTOP_TIMEOUT=Silence of the master before the head stops, in ms (0 = default 100 ms, otherwise 40 to 500):
 CHK_OPT_ESTOP_TIMEOUT=Also write the silence of the master (acts after the next power-up)
 CHK_OPT_ESTOP_TIMEOUT_CONFIRM=I confirm that this value is written to the head now
+CHK_SWD_PROGRAM_ANYWAY=Program these files anyway
 BTN_READ_OPT_FUNCTIONS=Read the head
 LOG_OPT_TIMEOUT_READ=Silence of the master: in force {running} ms (0 = not running), stored {stored} ms (0 = default)
 LOG_OPT_TIMEOUT_INVALID=The silence must be 0 or between {min} and {max} ms: nothing was written

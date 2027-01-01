@@ -95,7 +95,7 @@ def test_a_file_that_is_not_a_plausible_image_is_refused_and_force_lets_it_throu
     bad.write_bytes(b"\xff" * 4000)
     code, out = check(capsys, "--file", str(bad))
     assert code == 2 and "FAILS" in out and "The flasher would refuse this image." in out
-    code, out = check(capsys, "--file", str(bad), "--force")
+    code, out = check(capsys, "--file", str(bad), "--force", "--version", "0.3")
     assert code == 0 and "overridden by --force" in out
 
 
@@ -135,4 +135,4 @@ def test_a_name_without_a_version_says_so(capsys, tmp_path):
     path = tmp_path / "firmware.bin"
     path.write_bytes(struct.pack("<II", 0x20003000, APP_FLASH_ADDR + 0x101) + bytes(range(200)) * 10)
     code, out = check(capsys, "--file", str(path))
-    assert code == 0 and "version: not known" in out
+    assert code == 2 and "version: not known" in out

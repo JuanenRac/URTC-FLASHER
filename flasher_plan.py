@@ -21,6 +21,7 @@ import zlib
 from typing import Any
 
 from flasher_integrity import preflight_image
+from flasher_protocol import FlashError, URTCFlasher
 from flasher_validation import validate_firmware_file
 
 PLAN_FORMAT = "urtc-flash-plan/1"
@@ -30,7 +31,7 @@ FRAME_BYTES = 8   # the data of a CAN frame: the image goes out eight bytes at a
 STEPS = (
     ("trigger", "Ask the running application to restart into the bootloader (0x7F0)"),
     ("start_update", "Send the start of the update with the size of the image and the hardware identifier (0x7F1)"),
-    ("signature", "Send the HMAC-SHA256 signature of the image in four chunks (0x7F7)"),
+    ("signature", "Send the signature of the image: the Ed25519 record in eleven frames (0x7EC) and, for bootloaders of the earlier generation, the HMAC-SHA256 in four (0x7F7)"),
     ("data", "Send the image page by page, eight bytes per frame, waiting for the acknowledgement of each page (0x7F2)"),
     ("end_update", "Send the end of the update with the CRC32 and the version of the image (0x7F4)"),
     ("verify", "The bootloader verifies the image and reports its result (0x7F5)"),
@@ -64,12 +65,21 @@ def build_plan(path: str, version: str | None = None, no_trigger: bool = False, 
         signature = check.release_signature or "none"
         if check.blocked:
             problems.extend(check.reasons)
+    # The same checks the update makes before it touches the board (header, manifest, signature record, signature and version), so that a plan that says
+    # "would go on" is not refused by the update a moment later.
+    refused = False
+    if size and (is_valid or force) and not (check is not None and check.blocked):
+        try:
+            URTCFlasher(None, lambda _line: None).precheck(path, "master", version or None)
+        except (FlashError, OSError) as exc:
+            refused = True
+            problems.append(str(exc))
     image_version = version or _version_from_name(path)
     steps: list[dict[str, Any]] = [{"step": key, "text": text} for key, text in STEPS if not (key == "trigger" and no_trigger)]
     for number, step in enumerate(steps, 1):
         step["number"] = number
     frames = -(-size // FRAME_BYTES) if size else 0
-    accepted = (is_valid or force) and not (check is not None and check.blocked) and not any(p.startswith("can't read") for p in problems)
+    accepted = (is_valid or force) and not refused and not (check is not None and check.blocked) and not any(p.startswith("can't read") for p in problems)
     return {
         "format": PLAN_FORMAT, "file": os.path.basename(path), "size": size, "sha256": sha256, "crc32": crc32, "plausible": is_valid, "reason": reason,
         "digest": digest, "release_signature": signature, "version": image_version, "data_frames": frames, "steps": steps, "problems": problems, "accepted": accepted,
@@ -85,5 +95,5 @@ def render(plan: dict[str, Any]) -> list[str]:
     lines.append(f"  {plan['data_frames']} data frames in all")
     lines += [f"  PROBLEM: {p}" for p in plan["problems"]]
     lines.append("The flasher would go on to open a bus with this image." if plan["accepted"] else "The flasher would refuse this image.")
-    lines.append("Nothing was sent: this is a check, not an update (the HMAC signature needs the key of the bench and is not made here).")
+    lines.append("Nothing was sent: this is a check, not an update (what only the board can answer, such as the version it has installed, is not checked).")
     return lines

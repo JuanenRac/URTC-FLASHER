@@ -89,7 +89,7 @@ class WriteTests(unittest.TestCase):
     def test_switching_it_on_keeps_the_other_functions(self):
         head = FakeHead(stored=0x11)
         answer = functions.write_optional_functions(head, True, translate)
-        self.assertEqual(head.can.sent, [(protocol.CAN_ID_FEATURES_RESP, b""), (protocol.CAN_ID_SET_FEATURES, b"FEAT\x91")])
+        self.assertEqual(head.can.sent, [(protocol.CAN_ID_FEATURES_RESP, b"\x02"), (protocol.CAN_ID_SET_FEATURES, b"FEAT\x91")])
         self.assertEqual(answer["stored"], 0x91)
         self.assertIn("LOG_OPT_FUNCTIONS_WRITTEN", head.lines[-1])
 
@@ -101,7 +101,7 @@ class WriteTests(unittest.TestCase):
     def test_a_head_that_does_not_answer_is_left_alone(self):
         head = FakeHead(silent=True)
         self.assertIsNone(functions.write_optional_functions(head, True, translate))
-        self.assertEqual(head.can.sent, [(protocol.CAN_ID_FEATURES_RESP, b"")])  # only the query: nothing was written
+        self.assertEqual(head.can.sent, [(protocol.CAN_ID_FEATURES_RESP, b"\x02")])  # only the query: nothing was written
         self.assertIn("LOG_OPT_FUNCTIONS_NO_ANSWER", head.lines[-1])
 
     def test_a_function_the_head_does_not_have_is_not_asked_for(self):

@@ -95,8 +95,11 @@ def _run() -> None:
     # --- a garbage file must be rejected, not silently accepted ---
     bridge.setSwdBootloaderPath(str(garbage))
     assert bridge.swdBootloaderValid is False
-    assert bridge.canFullChipFlash is True, "an invalid file is a warning, not a hard block - matches the original window's own askyesno override"
+    assert bridge.canFullChipFlash is False, "an invalid file blocks the programming until the person allows it"
+    bridge.setSwdAllowInvalid(True)
+    assert bridge.canFullChipFlash is True
     bridge.setSwdBootloaderPath(str(master_boot))  # restore for the rest of the run
+    assert bridge.swdAllowInvalid is False, "the permission ends with the files it was given for"
 
     # --- switching target re-validates both files against the new real addr/size table ---
     bridge.setSwdTarget("slave")

@@ -34,10 +34,13 @@ def features_frame(mask: int) -> tuple[int, bytes]:
 
 
 def decode_features(data: bytes) -> dict[str, int] | None:
-    """The answer of the head: the stored mask, the mask in force and the mask it supports (None for any other length)."""
-    if len(data) != 3:
-        return None
-    return {"stored": data[0], "running": data[1], "supported": data[2]}
+    """The answer of the head: the stored mask, the mask in force and the mask it supports, and the same for the second byte when the head has
+    one (six bytes); None for any other length."""
+    if len(data) == 3:
+        return {"stored": data[0], "running": data[1], "supported": data[2]}
+    if len(data) == 6:
+        return {"stored": data[0], "running": data[1], "supported": data[2], "stored_ext": data[3], "running_ext": data[4], "supported_ext": data[5]}
+    return None
 
 
 def merged_mask(stored: int, estop_follow: bool) -> int:
@@ -49,7 +52,7 @@ def write_optional_functions(flasher: Any, estop_follow: bool, translate: Any) -
     """Query the head, then write the merged mask; return the answer of the write, or None when the head did not answer (nothing is written then).
 
     ``flasher`` is a URTCFlasher (its ``can``, ``log`` and ``_wait_for``); ``translate`` is the text lookup of the flasher."""
-    flasher.can.send_frame(protocol.CAN_ID_FEATURES_RESP, b"")
+    flasher.can.send_frame(protocol.CAN_ID_FEATURES_RESP, b"\x02")     # the long answer, so that the second byte is kept
     try:
         before = decode_features(flasher._wait_for(protocol.CAN_ID_FEATURES_RESP, timeout=2.0))
     except Exception:
@@ -59,6 +62,8 @@ def write_optional_functions(flasher: Any, estop_follow: bool, translate: Any) -
         return None
     mask = merged_mask(before["stored"], estop_follow) & before["supported"] if before["supported"] else merged_mask(before["stored"], estop_follow)
     can_id, data = features_frame(mask)
+    if "stored_ext" in before:      # the five-byte write means "the second byte is zero": a head that has one gets it back
+        data += bytes([before["stored_ext"]])
     flasher.can.send_frame(can_id, data)
     try:
         after = decode_features(flasher._wait_for(protocol.CAN_ID_FEATURES_RESP, timeout=2.0))

@@ -219,6 +219,7 @@ BTN_DOWNLOAD_SELECTED=Télécharger la sélection
 TITLE_DOWNLOAD_FROM_GITHUB=Télécharger le firmware depuis GitHub
 TITLE_FILE_EXISTS=Le fichier existe déjà
 MSG_GITHUB_FILE_EXISTS_OVERWRITE={name} existe déjà dans votre dossier firmware. Écraser avec la version de GitHub ?
+MSG_SWD_FILE_WARNING=ATTENTION - {role} : {reason}
 LBL_GITHUB_LOADING=Chargement de la liste des fichiers de la dernière release depuis github.com/JuanenRac/URTC...
 LBL_GITHUB_RELEASE_TAG=Release (vide = la dernière) :
 BTN_GITHUB_LOAD=Charger
@@ -302,6 +303,7 @@ ERR_BOOTLOADER_FAILURE=Le bootloader a signalé un échec : {name}
 ERR_TIMEOUT_FINAL_VERIFICATION=Délai dépassé en attendant le résultat de la vérification finale
 ERR_FIRMWARE_TOO_BIG_SLAVE=Le firmware fait {size} octets et dépasse l'emplacement principal de {max} octets de l'esclave d'extension - la mise à jour, que son bootloader refuserait de toute façon, n'est pas envoyée
 ERR_SLAVE_BRIDGE_STALLED=Le pont I2C de l'esclave d'extension ne répond plus ({count} requêtes de progression 0x216 consécutives sans réponse) après l'envoi de {offset} octets sur {size} - abandon plutôt que d'envoyer le reste de l'image vers un pont bloqué ou déconnecté. Vérifiez que la puce esclave est présente et que la liaison I2C est intacte, puis réessayez.
+ERR_SLAVE_VERSION_UNKNOWN=La version de cette image de l'esclave d'extension est inconnue (pas de manifeste, ni dans l'image ni dans son nom) : rien n'a été envoyé. Placez son .manifest.json à côté.
 ERR_TIMEOUT_SLAVE_FINAL_VERIFICATION=Délai dépassé en attendant le résultat de la vérification finale de l'esclave d'extension
 ERR_TIMEOUT_SLAVE_STATUS=Délai dépassé en attendant que l'esclave d'extension signale l'état 0x{status}
 STATUS_FOUND_BITRATE=Trouvé : {label}
@@ -347,6 +349,7 @@ QTLOG_BOARD_SNAPSHOT_FAILED=Échec de l'instantané de la carte
 QTLOG_BOARD_SNAPSHOT_COMPLETE=Instantané de la carte terminé
 QTLOG_CONFIG_WRITE_FAILED=Échec de l'écriture de la configuration
 QTLOG_CONFIG_WRITE=Écriture de la configuration
+QTLOG_CONFIG_DAMAGED=Le fichier des réglages est endommagé : il est conservé tel quel et rien n'est enregistré tant qu'il n'est pas réparé
 QTLOG_EXPANSION_TYPE_SAVE_BLOCKED=Type de carte d'extension non enregistré : non connecté, occupé ou indice hors plage
 QTLOG_MLX_VARIANT_SAVE_BLOCKED=Variante du capteur MLX non enregistrée : non connecté, occupé ou indice hors plage
 QTLOG_FREE_TOOL_SAVE_BLOCKED=Configuration d'outil libre non enregistrée : non connecté, occupé ou sélection hors plage
@@ -455,6 +458,7 @@ QTSTATUS_OPTIONAL_FUNCTIONS_IN_PROGRESS=FONCTIONS FACULTATIVES EN COURS
 LBL_OPT_ESTOP_TIMEOUT=Silence du maître avant l'arrêt de la tête, en ms (0 = 100 ms par défaut, sinon de 40 à 500) :
 CHK_OPT_ESTOP_TIMEOUT=Écrire aussi le silence du maître (effectif après la prochaine mise sous tension)
 CHK_OPT_ESTOP_TIMEOUT_CONFIRM=Je confirme que cette valeur est écrite maintenant dans la tête
+CHK_SWD_PROGRAM_ANYWAY=Programmer ces fichiers quand même
 BTN_READ_OPT_FUNCTIONS=Lire la tête
 LOG_OPT_TIMEOUT_READ=Silence du maître : en vigueur {running} ms (0 = inactif), enregistré {stored} ms (0 = par défaut)
 LOG_OPT_TIMEOUT_INVALID=Le silence doit valoir 0 ou se situer entre {min} et {max} ms : rien n'a été écrit

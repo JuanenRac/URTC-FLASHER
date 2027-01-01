@@ -4,6 +4,19 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **An SWD file that fails its check is not programmed** unless "program anyway" is ticked.
+- **Writing one optional function keeps the second byte of the head:** it is queried first.
+- **A file chosen in the window becomes a normal path,** with its blanks and accents.
+- **A damaged settings file is kept and not written over,** and the log says so.
+- **A slave image of unknown version sends nothing,** and the flash plan refuses an image whose version the update cannot know.
+- **Building no longer empties the output folder:** only the files the build itself makes are replaced.
+
+### Changed
+
+- **Level of evidence: tried on a bench.** The README, the project manifest and the list of limitations say so.
+
 ## [0.6.9] - Refused adapters said and data kept across updates
 
 ### Fixed

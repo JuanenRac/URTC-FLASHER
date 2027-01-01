@@ -219,6 +219,7 @@ BTN_DOWNLOAD_SELECTED=Scarica selezionato
 TITLE_DOWNLOAD_FROM_GITHUB=Scarica firmware da GitHub
 TITLE_FILE_EXISTS=Il file esiste già
 MSG_GITHUB_FILE_EXISTS_OVERWRITE={name} esiste già nella tua cartella firmware. Sovrascriverlo con la versione da GitHub?
+MSG_SWD_FILE_WARNING=ATTENZIONE - {role}: {reason}
 LBL_GITHUB_LOADING=Caricamento dell'elenco dei file dell'ultima release da github.com/JuanenRac/URTC...
 LBL_GITHUB_RELEASE_TAG=Release (vuoto = l'ultima):
 BTN_GITHUB_LOAD=Carica
@@ -302,6 +303,7 @@ ERR_BOOTLOADER_FAILURE=Il bootloader ha segnalato un errore: {name}
 ERR_TIMEOUT_FINAL_VERIFICATION=Timeout in attesa del risultato della verifica finale
 ERR_FIRMWARE_TOO_BIG_SLAVE=Il firmware è di {size} byte e supera lo slot principale di {max} byte dello slave di espansione: non si invia un aggiornamento che il suo bootloader rifiuterebbe comunque
 ERR_SLAVE_BRIDGE_STALLED=Il ponte I2C dello slave di espansione ha smesso di rispondere ({count} richieste di avanzamento 0x216 consecutive senza risposta) dopo l'invio di {offset} byte su {size}: si interrompe invece di continuare a inviare il resto dell'immagine a un ponte bloccato o scollegato. Controlla che il chip slave sia presente e il collegamento I2C integro, poi riprova.
+ERR_SLAVE_VERSION_UNKNOWN=La versione di questa immagine dello slave di espansione è sconosciuta (nessun manifesto, né nell'immagine né nel nome): non è stato inviato nulla. Metti accanto il suo .manifest.json.
 ERR_TIMEOUT_SLAVE_FINAL_VERIFICATION=Timeout in attesa del risultato della verifica finale dello slave di espansione
 ERR_TIMEOUT_SLAVE_STATUS=Timeout in attesa che lo slave di espansione segnali lo stato 0x{status}
 STATUS_FOUND_BITRATE=Trovato: {label}
@@ -347,6 +349,7 @@ QTLOG_BOARD_SNAPSHOT_FAILED=Istantanea della scheda non riuscita
 QTLOG_BOARD_SNAPSHOT_COMPLETE=Istantanea della scheda completata
 QTLOG_CONFIG_WRITE_FAILED=Scrittura della configurazione non riuscita
 QTLOG_CONFIG_WRITE=Scrittura della configurazione
+QTLOG_CONFIG_DAMAGED=Il file delle impostazioni è danneggiato: viene lasciato com'è e non si salva nulla finché non è riparato
 QTLOG_EXPANSION_TYPE_SAVE_BLOCKED=Tipo di scheda di espansione non salvato: non connesso, occupato o indice fuori intervallo
 QTLOG_MLX_VARIANT_SAVE_BLOCKED=Variante del sensore MLX non salvata: non connesso, occupato o indice fuori intervallo
 QTLOG_FREE_TOOL_SAVE_BLOCKED=Configurazione dell'utensile libero non salvata: non connesso, occupato o selezione fuori intervallo
@@ -455,6 +458,7 @@ QTSTATUS_OPTIONAL_FUNCTIONS_IN_PROGRESS=FUNZIONI OPZIONALI IN CORSO
 LBL_OPT_ESTOP_TIMEOUT=Silenzio del master prima che la testa si fermi, in ms (0 = predefinito 100 ms, altrimenti da 40 a 500):
 CHK_OPT_ESTOP_TIMEOUT=Scrivi anche il silenzio del master (agisce dopo la prossima accensione)
 CHK_OPT_ESTOP_TIMEOUT_CONFIRM=Confermo che questo valore viene scritto ora nella testa
+CHK_SWD_PROGRAM_ANYWAY=Programma comunque questi file
 BTN_READ_OPT_FUNCTIONS=Leggi la testa
 LOG_OPT_TIMEOUT_READ=Silenzio del master: in vigore {running} ms (0 = non attivo), memorizzato {stored} ms (0 = predefinito)
 LOG_OPT_TIMEOUT_INVALID=Il silenzio deve essere 0 o compreso tra {min} e {max} ms: non è stato scritto nulla

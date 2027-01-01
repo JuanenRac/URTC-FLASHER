@@ -137,7 +137,7 @@ def test_the_steps_are_numbered_from_one_in_the_order_of_the_protocol(tmp_path):
 def test_force_lets_an_implausible_file_through_but_not_an_unreadable_one(tmp_path):
     bad = _write(tmp_path, "bad.bin", 0, 0, 64)
     assert flasher_plan.build_plan(bad)["accepted"] is False
-    forced = flasher_plan.build_plan(bad, force=True)
+    forced = flasher_plan.build_plan(bad, version="0.3", force=True)
     assert forced["accepted"] is True and any("overridden by --force" in problem for problem in forced["problems"])
     assert flasher_plan.build_plan(str(tmp_path / "missing.bin"), force=True)["accepted"] is False
 

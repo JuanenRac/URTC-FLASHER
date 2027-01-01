@@ -82,7 +82,7 @@ class SlavePeer:
 RECORD = bytes((i * 5 + 3) & 0xFF for i in range(76))   # the flasher carries the record and never judges it: the main board verifies it
 
 
-def _image(tmp_path, size=100, name="slave.bin", record=RECORD):
+def _image(tmp_path, size=100, name="slave_v2.3.bin", record=RECORD):
     path = tmp_path / name
     path.write_bytes(bytes((i * 7 + 1) & 0xFF for i in range(size)))
     if record is not None:
@@ -116,7 +116,7 @@ def test_a_successful_slave_update_sends_the_documented_sequence(tmp_path):
     assert b"".join(frame[1:] for frame in record_frames)[:76] == RECORD and b"".join(frame[1:] for frame in record_frames)[76:] == b"\x00"
     assert b"".join(peer.frames(cfg.CAN_ID_SLAVE_DATA)) == image
     assert [len(chunk) for chunk in peer.frames(cfg.CAN_ID_SLAVE_DATA)][-1] == 100 % 8
-    assert peer.frames(cfg.CAN_ID_SLAVE_END_UPDATE) == [struct.pack(">IHH", zlib.crc32(image) & 0xFFFFFFFF, 0, 0)]
+    assert peer.frames(cfg.CAN_ID_SLAVE_END_UPDATE) == [struct.pack(">IHH", zlib.crc32(image) & 0xFFFFFFFF, 2, 3)]
     assert percentages[-1] == 100
 
 
@@ -290,17 +290,17 @@ def test_a_file_that_is_not_a_record_is_an_error_and_not_ignored(tmp_path, text)
 
 def test_the_record_may_sit_next_to_the_image_without_its_extension(tmp_path):
     path, _image_bytes = _image(tmp_path, 64, record=None)
-    Path(str(tmp_path / "slave.imgsig")).write_text(RECORD.hex(), encoding="utf-8")
+    Path(str(tmp_path / "slave_v2.3.imgsig")).write_text(RECORD.hex(), encoding="utf-8")
     peer = SlavePeer()
     flasher, _logs = _flasher(peer)
     assert flasher.flash_slave(path) is True
     assert len(peer.frames(cfg.CAN_ID_SLAVE_RECORD_CHUNK)) == 11
 
 
-def test_a_manifest_that_is_not_an_object_leaves_the_version_unknown_and_does_not_stop_the_update(tmp_path):
+def test_a_manifest_that_is_not_an_object_is_passed_over_and_the_name_says_the_version(tmp_path):
     path, image = _image(tmp_path, 64)
     Path(path + ".manifest.json").write_text("[1, 2, 3]", encoding="utf-8")
     peer = SlavePeer()
     flasher, _logs = _flasher(peer)
     assert flasher.flash_slave(path) is True
-    assert peer.frames(cfg.CAN_ID_SLAVE_END_UPDATE) == [struct.pack(">IHH", zlib.crc32(image) & 0xFFFFFFFF, 0, 0)]
+    assert peer.frames(cfg.CAN_ID_SLAVE_END_UPDATE) == [struct.pack(">IHH", zlib.crc32(image) & 0xFFFFFFFF, 2, 3)]

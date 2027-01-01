@@ -552,6 +552,21 @@ class URTCFlasher:
         match = re.search(r"[vV](\d+)\.(\d+)(?:\.\d+)*", os.path.basename(firmware_path))
         return (int(match.group(1)), int(match.group(2))) if match else None
 
+    def _slave_image_version(self, firmware_path, firmware):
+        """(major, minor) of a slave image: from its manifest, else from the header inside the image, else from the file name; None when none says."""
+        try:
+            manifest = json.loads(_read_text(firmware_path + ".manifest.json"))
+        except (OSError, ValueError, RecursionError):
+            manifest = None
+        if isinstance(manifest, dict):      # a list or a number has no version
+            parts = str(manifest.get("version", "")).split(".")
+            if len(parts) >= 2 and parts[0].isdecimal() and parts[1].isdecimal():
+                return int(parts[0]), int(parts[1])
+        check = _image_header.inspect_image(firmware, IMAGE_HEADER_POLICY, SLAVE_HARDWARE_ID, None)
+        if check.info is not None:
+            return check.info.version_major, check.info.version_minor
+        return self._version_from_name(firmware_path)
+
     def _resolve_version(self, firmware_path, manifest_info, version):
         for source in (manifest_info["version"], self._normalise_version(version), self._version_from_name(firmware_path)):
             if source is not None:
@@ -1256,6 +1271,13 @@ class URTCFlasher:
         state = self.query_slave_version()
         if state is not None and state.get("responder") == "application":
             raise FlashError(_("ERR_SLAVE_NOT_IN_BOOTLOADER"))
+        # The version is settled before anything is sent: a made-up 0.0 is taken by the slave bootloader as a downgrade and refused only after the
+        # whole transfer. 0.0 is only right where nothing newer is installed.
+        slave_version = self._slave_image_version(firmware_path, firmware)
+        if slave_version is None:
+            if state is not None and (state.get("app_version_major"), state.get("app_version_minor")) != (0, 0):
+                raise FlashError(_("ERR_SLAVE_VERSION_UNKNOWN"))
+            slave_version = (0, 0)
 
         # --- 0x211: start update (size + slave's own HardwareID) ---
         self.log(_("LOG_SENDING_SLAVE_START_UPDATE"))
@@ -1343,19 +1365,7 @@ class URTCFlasher:
         # whatever version number this flash actually carries, taken
         # from the manifest if present, otherwise 0.0 (unknown) rather
         # than silently mislabeling it as the main board's own number. ---
-        manifest_path = firmware_path + ".manifest.json"
-        slave_major, slave_minor = 0, 0
-        if os.path.isfile(manifest_path):
-            try:
-                manifest = json.loads(_read_text(manifest_path))
-                if not isinstance(manifest, dict):
-                    raise ValueError("not a JSON object")   # a list or a number has no version: 0.0, as for a missing file
-                version_str = str(manifest.get("version", "0.0"))
-                parts = version_str.split(".")
-                slave_major = int(parts[0]) if len(parts) > 0 and parts[0].isdecimal() else 0
-                slave_minor = int(parts[1]) if len(parts) > 1 and parts[1].isdecimal() else 0
-            except (OSError, ValueError, json.JSONDecodeError):
-                pass
+        slave_major, slave_minor = slave_version
         slave_minor_field = slave_minor
         slave_patch = self.new_image_patch(firmware_path)
         if slave_patch is not None and state is not None and state.get("accepts_patch_in_end_update"):

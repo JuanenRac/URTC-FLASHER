@@ -250,6 +250,17 @@ def bus_health_thresholds(config=None):
     return bus_health.thresholds_from_config((load_config() if config is None else config).get("bus_health"))
 
 
+def config_damaged() -> bool:
+    """True when urtc_config.json is there but cannot be read as settings (a comma too many after a manual edit)."""
+    if not os.path.isfile(CONFIG_FILE_PATH):
+        return False
+    try:
+        with open(CONFIG_FILE_PATH, encoding="utf-8-sig") as f:
+            return not isinstance(json.load(f), dict)
+    except (OSError, ValueError, RecursionError):
+        return True
+
+
 def load_config():
     """Reads the same urtc_config.json that _load_config_overrides below
     already reads for its own technical keys (hardware_id, hmac_key_hex,
@@ -276,7 +287,19 @@ def save_config(updates):
     saving just the language preference. Written atomically (temp file +
     os.replace()) - a plain open(..., "w") would leave the real file
     truncated or half-written if the process was interrupted mid-write;
-    os.replace() only ever swaps in a fully-written file."""
+    os.replace() only ever swaps in a fully-written file.
+
+    A damaged file is never overwritten (it holds the keys and board data typed by hand): a copy is left next to it and nothing is saved
+    until the person repairs or removes it."""
+    if config_damaged():
+        try:
+            with open(CONFIG_FILE_PATH, "rb") as source:
+                content = source.read()
+            with open(CONFIG_FILE_PATH + ".damaged", "wb") as copy:
+                copy.write(content)
+        except OSError:
+            pass                                      # the file itself stays as it is anyway
+        return False
     current = load_config()
     current.update(updates)
     tmp_path = CONFIG_FILE_PATH + ".tmp"

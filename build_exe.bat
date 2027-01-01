@@ -64,15 +64,15 @@ echo.
 
 echo [3/6] Cleaning previous build...
 REM Clean slate before compiling: build\ holds PyInstaller's intermediate
-REM artifacts (its own bytecode/dependency cache), and dist\ holds the
-REM previous output - removing both first means nothing stale from an
-REM earlier build can survive into this one, rather than relying on
-REM --noconfirm alone to just overwrite the final .exe.
+REM artifacts (its own bytecode/dependency cache). Of dist\ only what this
+REM script writes goes: it also keeps prepared releases.
 if exist build rmdir /s /q build
-if exist dist (
-    rmdir /s /q dist
-    if exist dist (
-        echo       ERROR: couldn't remove dist\ - is URTC_Flasher.exe currently running?
+if exist dist\firmware rmdir /s /q dist\firmware
+if exist dist\language rmdir /s /q dist\language
+if exist dist\URTC_Flasher.exe (
+    del /f /q dist\URTC_Flasher.exe
+    if exist dist\URTC_Flasher.exe (
+        echo       ERROR: couldn't remove dist\URTC_Flasher.exe - is it currently running?
         echo       Close it first, then run this script again.
         %KEEP_OPEN%
         exit /b 1
