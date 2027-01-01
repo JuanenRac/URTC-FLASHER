@@ -12,6 +12,7 @@ only window of the program (the headless ``--cli`` mode needs no window).
 from __future__ import annotations
 
 import glob
+import json
 import logging
 import os
 import platform
@@ -193,6 +194,7 @@ class FlasherQtBridge(QObject):
         self._swd_selected_probe = ""
         self._swd_dry_run = True
         self._swd_backup = False
+        self._swd_allow_invalid = False
         self._swd_bootloader_path = ""
         self._swd_bootloader_valid = True
         self._swd_bootloader_reason = ""
@@ -222,6 +224,8 @@ class FlasherQtBridge(QObject):
         self._logRequested.connect(self._append_log)
         self._configWriteResult.connect(self._on_config_write_result)
         self.scanPorts()
+        if flasher_config.config_damaged():
+            self._log("CONFIG_DAMAGED")
         self.scanFirmware()
         self.scanSwdCapabilities()
 
@@ -1184,11 +1188,59 @@ class FlasherQtBridge(QObject):
         probe_ok = len(matching_probes) <= 1 or bool(self._swd_selected_probe)
         return (
             not self._busy
+            and (not self.swdFilesLookWrong or self._swd_allow_invalid)
             and tool_available
             and probe_ok
             and bool(self._swd_bootloader_path)
             and bool(self._swd_app_path)
         )
+
+    @Property(bool, notify=changed)
+    def swdFilesLookWrong(self) -> bool:
+        """Both files are chosen and at least one does not look like what its slot needs."""
+        return bool(self._swd_bootloader_path and self._swd_app_path) and not (self._swd_bootloader_valid and self._swd_app_valid)
+
+    @Property(bool, notify=changed)
+    def swdAllowInvalid(self) -> bool:
+        return self._swd_allow_invalid
+
+    @Slot(bool)
+    def setSwdAllowInvalid(self, allowed: bool) -> None:
+        if not self._busy:
+            self._swd_allow_invalid = bool(allowed)
+            self.changed.emit()
+
+    def _swd_file_warnings(self) -> str:
+        wrong = [(_("LBL_BOOTLOADER_FILE"), self._swd_bootloader_valid, self._swd_bootloader_reason),
+                 (_("LBL_APPLICATION_FILE"), self._swd_app_valid, self._swd_app_reason)]
+        return "".join(_("MSG_SWD_FILE_WARNING", role=role, reason=reason) + "\n" for role, valid, reason in wrong if not valid)
+
+    def _swd_manifest_problem(self, path: str, bootloader: bool) -> str:
+        """Why the manifest next to a file says it does not go in this slot of this board ("" when it says nothing against it)."""
+        try:
+            with open(path + ".manifest.json", encoding="utf-8-sig") as f:
+                manifest = json.load(f)
+        except (OSError, ValueError, RecursionError):
+            return ""
+        if not isinstance(manifest, dict):
+            return ""
+        component = str(manifest.get("component") or "")
+        other_board = "main_" if self._swd_target == "slave" else "slave_"
+        if component.startswith(other_board) or (component and ("boot" in component) != bootloader):
+            return f"manifest: {component}"
+        declared = manifest.get("hardware_id")
+        wanted = SLAVE_HARDWARE_ID if self._swd_target == "slave" else THIS_HARDWARE_ID
+        try:
+            if declared not in (None, "") and int(str(declared), 0) != wanted:
+                return f"manifest: hardware_id {declared}"
+        except ValueError:
+            return ""
+        return ""
+
+    @Slot(str, result=str)
+    def localPath(self, url: str) -> str:
+        """The path of a file chosen in a dialog: ``file:`` address to path, on every system (blanks and accents included)."""
+        return QUrl(url).toLocalFile() or url
 
     @Property(bool, notify=changed)
     def swdNeedsProbeChoice(self) -> bool:
@@ -1212,7 +1264,7 @@ class FlasherQtBridge(QObject):
             return _("MSG_DRY_RUN_CONFIRM", tool=tool_name)
         probe_line = _("LBL_PROBE") + f" {self._swd_selected_probe}\n" if self._swd_selected_probe else ""
         backup_line = _("LOG_BACKUP_TO_LINE", path=backup_path) if backup_path else ""
-        return _(
+        return self._swd_file_warnings() + _(
             "MSG_CONFIRM_FULL_CHIP",
             tool=tool_name, probe_line=probe_line,
             bootloader=self._swd_bootloader_path, app=self._swd_app_path,
@@ -1550,10 +1602,13 @@ class FlasherQtBridge(QObject):
         if self._busy:
             return
         local_path = QUrl(path).toLocalFile() or path
+        self._swd_allow_invalid = False      # the permission was for the files that were there
         self._swd_bootloader_path = local_path
         if local_path and os.path.isfile(local_path):
             boot_addr, boot_max, _app_addr, _app_max = self._swd_target_addrs()
             ok, reason, _size = validate_swd_image_file(local_path, boot_max, "bootloader", boot_addr)
+            problem = self._swd_manifest_problem(local_path, bootloader=True)
+            ok, reason = (False, problem) if ok and problem else (ok, reason)
             self._swd_bootloader_valid, self._swd_bootloader_reason = ok, reason
         else:
             self._swd_bootloader_valid, self._swd_bootloader_reason = False, "file not found"
@@ -1565,10 +1620,13 @@ class FlasherQtBridge(QObject):
         if self._busy:
             return
         local_path = QUrl(path).toLocalFile() or path
+        self._swd_allow_invalid = False      # the permission was for the files that were there
         self._swd_app_path = local_path
         if local_path and os.path.isfile(local_path):
             _boot_addr, _boot_max, app_addr, app_max = self._swd_target_addrs()
             ok, reason, _size = validate_swd_image_file(local_path, app_max, "application", app_addr)
+            problem = self._swd_manifest_problem(local_path, bootloader=False)
+            ok, reason = (False, problem) if ok and problem else (ok, reason)
             self._swd_app_valid, self._swd_app_reason = ok, reason
         else:
             self._swd_app_valid, self._swd_app_reason = False, "file not found"

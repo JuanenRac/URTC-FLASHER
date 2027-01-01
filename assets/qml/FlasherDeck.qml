@@ -484,7 +484,7 @@ ApplicationWindow {
         title: flasherBackend.uiText("QT_SWD_BACKUP_DIALOG_TITLE")
         fileMode: FileDialog.SaveFile
         nameFilters: ["Binary files (*.bin)"]
-        onAccepted: window.requestFullChipFlash(selectedFile.toString().replace("file:///", ""))
+        onAccepted: window.requestFullChipFlash(flasherBackend.localPath(selectedFile.toString()))
     }
 
     RowLayout {
@@ -1031,6 +1031,17 @@ ApplicationWindow {
                     Layout.fillWidth: true
                 }
 
+                CheckBox {
+                    // a file that does not look right blocks the programming until the person says so here
+                    id: swdAllowInvalid
+                    objectName: "swdAllowInvalid"
+                    visible: flasherBackend.swdFilesLookWrong
+                    text: flasherBackend.uiText("CHK_SWD_PROGRAM_ANYWAY")
+                    checked: flasherBackend.swdAllowInvalid
+                    palette.windowText: window.textPrimary
+                    Layout.fillWidth: true
+                    onToggled: flasherBackend.setSwdAllowInvalid(checked)
+                }
                 GameButton {
                     id: fullChipFlashButton
                     text: flasherBackend.uiText("BTN_FLASH_COMPLETE_CHIP")

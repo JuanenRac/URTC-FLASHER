@@ -93,11 +93,10 @@ echo
 
 echo "[4/6] Cleaning previous build..."
 # Clean slate before compiling: build/ holds PyInstaller's intermediate
-# artifacts (its own bytecode/dependency cache), and dist/ holds the
-# previous output - removing both first means nothing stale from an
-# earlier build can survive into this one, rather than relying on
-# --noconfirm alone to just overwrite the final binary.
-rm -rf build dist
+# artifacts (its own bytecode/dependency cache). Of dist/ only what this
+# script writes goes: it also keeps prepared releases.
+rm -rf build dist/firmware dist/language
+rm -f dist/URTC_Flasher
 echo "      Done."
 echo
 

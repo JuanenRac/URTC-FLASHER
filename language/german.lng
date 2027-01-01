@@ -219,6 +219,7 @@ BTN_DOWNLOAD_SELECTED=Auswahl herunterladen
 TITLE_DOWNLOAD_FROM_GITHUB=Firmware von GitHub herunterladen
 TITLE_FILE_EXISTS=Datei existiert bereits
 MSG_GITHUB_FILE_EXISTS_OVERWRITE={name} existiert bereits in Ihrem Firmware-Ordner. Mit der Version von GitHub überschreiben?
+MSG_SWD_FILE_WARNING=WARNUNG - {role}: {reason}
 LBL_GITHUB_LOADING=Dateiliste des neuesten Releases wird von github.com/JuanenRac/URTC geladen...
 LBL_GITHUB_RELEASE_TAG=Release (leer = neuestes):
 BTN_GITHUB_LOAD=Laden
@@ -302,6 +303,7 @@ ERR_BOOTLOADER_FAILURE=Der Bootloader meldete einen Fehler: {name}
 ERR_TIMEOUT_FINAL_VERIFICATION=Zeitüberschreitung beim Warten auf das Ergebnis der Endprüfung
 ERR_FIRMWARE_TOO_BIG_SLAVE=Die Firmware hat {size} Byte und überschreitet den eigenen Hauptslot des Erweiterungs-Slaves von {max} Byte - ein Update, das dessen Bootloader ohnehin ablehnen würde, wird nicht gesendet
 ERR_SLAVE_BRIDGE_STALLED=Die I2C-Brücke des Erweiterungs-Slaves antwortet nicht mehr ({count} aufeinanderfolgende Fortschrittsabfragen 0x216 ohne Antwort) nach {offset} von {size} gesendeten Byte - Abbruch, statt den Rest des Images in eine blockierte oder getrennte Brücke zu senden. Prüfen Sie, ob der Slave-Chip vorhanden und die I2C-Verbindung intakt ist, und versuchen Sie es erneut.
+ERR_SLAVE_VERSION_UNKNOWN=Die Version dieses Images für den Erweiterungs-Slave ist unbekannt (kein Manifest, weder im Image noch im Namen): Es wurde nichts gesendet. Legen Sie die zugehörige .manifest.json daneben.
 ERR_TIMEOUT_SLAVE_FINAL_VERIFICATION=Zeitüberschreitung beim Warten auf das Ergebnis der Endprüfung des Erweiterungs-Slaves
 ERR_TIMEOUT_SLAVE_STATUS=Zeitüberschreitung beim Warten darauf, dass der Erweiterungs-Slave den Status 0x{status} meldet
 STATUS_FOUND_BITRATE=Gefunden: {label}
@@ -347,6 +349,7 @@ QTLOG_BOARD_SNAPSHOT_FAILED=Platinen-Momentaufnahme fehlgeschlagen
 QTLOG_BOARD_SNAPSHOT_COMPLETE=Platinen-Momentaufnahme abgeschlossen
 QTLOG_CONFIG_WRITE_FAILED=Schreiben der Konfiguration fehlgeschlagen
 QTLOG_CONFIG_WRITE=Konfiguration geschrieben
+QTLOG_CONFIG_DAMAGED=Die Einstellungsdatei ist beschädigt: Sie bleibt unverändert, und bis zur Reparatur wird nichts gespeichert
 QTLOG_EXPANSION_TYPE_SAVE_BLOCKED=Erweiterungsplatinentyp nicht gespeichert: nicht verbunden, beschäftigt oder Index außerhalb des Bereichs
 QTLOG_MLX_VARIANT_SAVE_BLOCKED=MLX-Sensorvariante nicht gespeichert: nicht verbunden, beschäftigt oder Index außerhalb des Bereichs
 QTLOG_FREE_TOOL_SAVE_BLOCKED=Freie Werkzeugkonfiguration nicht gespeichert: nicht verbunden, beschäftigt oder Auswahl außerhalb des Bereichs
@@ -455,6 +458,7 @@ QTSTATUS_OPTIONAL_FUNCTIONS_IN_PROGRESS=OPTIONALE FUNKTIONEN LAUFEN
 LBL_OPT_ESTOP_TIMEOUT=Schweigen des Masters, bevor der Kopf stoppt, in ms (0 = Standard 100 ms, sonst 40 bis 500):
 CHK_OPT_ESTOP_TIMEOUT=Auch das Schweigen des Masters schreiben (wirkt nach dem nächsten Einschalten)
 CHK_OPT_ESTOP_TIMEOUT_CONFIRM=Ich bestätige, dass dieser Wert jetzt in den Kopf geschrieben wird
+CHK_SWD_PROGRAM_ANYWAY=Diese Dateien trotzdem programmieren
 BTN_READ_OPT_FUNCTIONS=Kopf lesen
 LOG_OPT_TIMEOUT_READ=Schweigen des Masters: wirksam {running} ms (0 = läuft nicht), gespeichert {stored} ms (0 = Standard)
 LOG_OPT_TIMEOUT_INVALID=Das Schweigen muss 0 sein oder zwischen {min} und {max} ms liegen: es wurde nichts geschrieben

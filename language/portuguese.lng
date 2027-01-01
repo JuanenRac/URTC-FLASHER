@@ -219,6 +219,7 @@ BTN_DOWNLOAD_SELECTED=Descarregar selecionado
 TITLE_DOWNLOAD_FROM_GITHUB=Descarregar firmware do GitHub
 TITLE_FILE_EXISTS=O ficheiro já existe
 MSG_GITHUB_FILE_EXISTS_OVERWRITE={name} já existe na sua pasta de firmware. Substituir pela versão do GitHub?
+MSG_SWD_FILE_WARNING=AVISO - {role}: {reason}
 LBL_GITHUB_LOADING=A carregar a lista de ficheiros da última release de github.com/JuanenRac/URTC...
 LBL_GITHUB_RELEASE_TAG=Release (vazio = a última):
 BTN_GITHUB_LOAD=Carregar
@@ -302,6 +303,7 @@ ERR_BOOTLOADER_FAILURE=O bootloader comunicou uma falha: {name}
 ERR_TIMEOUT_FINAL_VERIFICATION=Tempo esgotado à espera do resultado da verificação final
 ERR_FIRMWARE_TOO_BIG_SLAVE=O firmware tem {size} bytes e excede o slot principal de {max} bytes do escravo de expansão - não se envia uma atualização que o seu bootloader rejeitaria na mesma
 ERR_SLAVE_BRIDGE_STALLED=A ponte I2C do escravo de expansão deixou de responder ({count} consultas de progresso 0x216 seguidas sem resposta) depois de enviar {offset} de {size} bytes - aborta-se em vez de continuar a enviar o resto da imagem para uma ponte bloqueada ou desligada. Verifique se o chip escravo está presente e a ligação I2C intacta, e tente de novo.
+ERR_SLAVE_VERSION_UNKNOWN=Não se conhece a versão desta imagem do escravo de expansão (sem manifesto, nem na imagem nem no nome): nada foi enviado. Coloque o respetivo .manifest.json ao lado.
 ERR_TIMEOUT_SLAVE_FINAL_VERIFICATION=Tempo esgotado à espera do resultado da verificação final do próprio escravo de expansão
 ERR_TIMEOUT_SLAVE_STATUS=Tempo esgotado à espera de que o escravo de expansão comunique o estado 0x{status}
 STATUS_FOUND_BITRATE=Encontrado: {label}
@@ -347,6 +349,7 @@ QTLOG_BOARD_SNAPSHOT_FAILED=Falhou o instantâneo da placa
 QTLOG_BOARD_SNAPSHOT_COMPLETE=Instantâneo da placa concluído
 QTLOG_CONFIG_WRITE_FAILED=Falhou a escrita da configuração
 QTLOG_CONFIG_WRITE=Escrita da configuração
+QTLOG_CONFIG_DAMAGED=O ficheiro de definições está danificado: é mantido como está e nada é guardado até ser reparado
 QTLOG_EXPANSION_TYPE_SAVE_BLOCKED=Tipo de placa de expansão não guardado: sem ligação, ocupado ou índice fora do intervalo
 QTLOG_MLX_VARIANT_SAVE_BLOCKED=Variante do sensor MLX não guardada: sem ligação, ocupado ou índice fora do intervalo
 QTLOG_FREE_TOOL_SAVE_BLOCKED=Configuração de ferramenta livre não guardada: sem ligação, ocupado ou seleção fora do intervalo
@@ -455,6 +458,7 @@ QTSTATUS_OPTIONAL_FUNCTIONS_IN_PROGRESS=FUNÇÕES OPCIONAIS EM CURSO
 LBL_OPT_ESTOP_TIMEOUT=Silêncio do mestre antes de a cabeça parar, em ms (0 = predefinição de 100 ms, caso contrário de 40 a 500):
 CHK_OPT_ESTOP_TIMEOUT=Escrever também o silêncio do mestre (atua após o próximo arranque)
 CHK_OPT_ESTOP_TIMEOUT_CONFIRM=Confirmo que este valor é escrito agora na cabeça
+CHK_SWD_PROGRAM_ANYWAY=Programar estes ficheiros mesmo assim
 BTN_READ_OPT_FUNCTIONS=Ler a cabeça
 LOG_OPT_TIMEOUT_READ=Silêncio do mestre: em vigor {running} ms (0 = inativo), guardado {stored} ms (0 = predefinição)
 LOG_OPT_TIMEOUT_INVALID=O silêncio tem de ser 0 ou estar entre {min} e {max} ms: não foi escrito nada

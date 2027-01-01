@@ -27,13 +27,13 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Language-Python-3776AB.svg" alt="Python">
   <img src="https://img.shields.io/badge/UI-Qt%20Quick-38d4e6.svg" alt="Qt Quick">
-  <img src="https://img.shields.io/badge/Tests-1379-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-1387-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Protocol-CAN--OTA-orange.svg" alt="CAN-OTA">
 </p>
 
 ---
 
-**Honesty check - what actually runs today:** `tests/` holds 88 pytest files (1379 tests: all pass; 108 of them skip without PySide6) - the CAN-OTA protocol against a real `MockCAN` transport (`flasher_transports.py`) that plays back a full simulated bootloader sequence (start/erase/receive, page data + PAGE_ACK, signature record frames, end-update with a real success or a specific `VERIFY_FAIL_REASON`), the signature rules (published signature sent without any key, unsigned image refused, manifest sha256 mismatch refused before any bus traffic), the image integrity checks and the bundled `firmware/` against its manifests. GitHub Actions (`.github/workflows/ci.yml`) runs this suite on every push, and `tools/build_test.py` runs it in `build-test.sh`/`.bat`. It also runs `ruff check` and `python -m mypy` (a type check of the program and of the copies of the shared code). The three `verify_qt_*.py` scripts at the repo root are real end-to-end checks kept outside pytest (they need a real Qt event loop; run them with `QT_QPA_PLATFORM=offscreen python verify_qt_*.py`); `verify_qt_swd_full_chip_flash.py` only builds the `PyOCDCLI`/`CubeProgrammerCLI` commands with `dry_run=True`. None of this has been run against a real board over real hardware in this environment. See `CHANGELOG.md` for exactly what has shipped so far. The simulated bootloader (`MockCAN`) is only a model written from the protocol description: it reproduces the page acknowledgements, the partial last page and the readback frames, but it is not the real bootloader, so a green test run does not replace a trial on a real board (the official 73476-byte image could not be installed, and the last frame of a backup was dropped, while the tests passed, precisely because the simulation was more forgiving than the real bootloader).
+**Honesty check - what actually runs today:** `tests/` holds 89 pytest files (1387 tests: all pass; 110 of them skip without PySide6) - the CAN-OTA protocol against a real `MockCAN` transport (`flasher_transports.py`) that plays back a full simulated bootloader sequence (start/erase/receive, page data + PAGE_ACK, signature record frames, end-update with a real success or a specific `VERIFY_FAIL_REASON`), the signature rules (published signature sent without any key, unsigned image refused, manifest sha256 mismatch refused before any bus traffic), the image integrity checks and the bundled `firmware/` against its manifests. GitHub Actions (`.github/workflows/ci.yml`) runs this suite on every push, and `tools/build_test.py` runs it in `build-test.sh`/`.bat`. It also runs `ruff check` and `python -m mypy` (a type check of the program and of the copies of the shared code). The three `verify_qt_*.py` scripts at the repo root are real end-to-end checks kept outside pytest (they need a real Qt event loop; run them with `QT_QPA_PLATFORM=offscreen python verify_qt_*.py`); `verify_qt_swd_full_chip_flash.py` only builds the `PyOCDCLI`/`CubeProgrammerCLI` commands with `dry_run=True`. None of this has been run against a real board over real hardware in this environment. See `CHANGELOG.md` for exactly what has shipped so far. The simulated bootloader (`MockCAN`) is only a model written from the protocol description: it reproduces the page acknowledgements, the partial last page and the readback frames, but it is not the real bootloader, so a green test run does not replace a trial on a real board (the official 73476-byte image could not be installed, and the last frame of a backup was dropped, while the tests passed, precisely because the simulation was more forgiving than the real bootloader).
 
 ---
 
@@ -45,10 +45,10 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.6.9` |
 | Maturity | Functional |
-| Tests | 1379 (`python -m pytest tests -q`) |
+| Tests | 1387 (`python -m pytest tests -q`) |
 | Stack | Python / PySide6 / Qt Quick / CAN-OTA / SWD/JTAG |
 | Target | The PC of the person using it |
-| On real hardware | Simulated only: tested against emulators, fakes or simulators; no run on real hardware is recorded for this version |
+| On real hardware | Tried on a bench with a real board over USB-CAN; the changes made since then are tested only with fakes or a simulator |
 
 **Jump to:** [Overview](#-overview) · [Architecture](#-architecture) · [Features](#-features) · [Security](#-security--safety) · [Interfaces](#-interfaces) · [Configuration](#-configuration) · [Quick start](#-quick-start) · [Testing](#-testing) · [Structure](#-repository-structure) · [Related](#-related-projects)
 
@@ -59,10 +59,10 @@ GPL-3.0-or-later - see LICENSE
 
 | Part | Status | What the repository can show |
 | --- | :---: | --- |
-| Software | 🟡 | Works on a PC and against the simulator; never run against a real board. |
-| Interface | 🟡 | The window runs and is checked against a simulated board; not tried with a real adapter. |
+| Software | 🟡 | Works on a PC and against the simulator; tried on a bench with a real board. |
+| Interface | 🟡 | The window runs; tried on a bench with a real adapter and board, the latest changes only against a simulated one. |
 | Tests | 🟢 | The test suite passes in the CI on every push. |
-| Real hardware | 🟠 | No run on a real board yet: the bench test is still pending. |
+| Real hardware | 🟡 | Tried on a bench with a real board; not in daily use, and the latest changes have not been repeated on it. |
 | Security | 🟡 | Releases are signed with Ed25519 and checked before use; the key handling was not reviewed by anyone else. |
 | Languages and accessibility | 🟡 | The interface and its help are in eight languages; keyboard and screen-reader use has not been tested |
 | Documentation | 🟡 | README in eight languages and reference documents; the translations were not reviewed by native speakers. |
@@ -968,7 +968,7 @@ Which versions of the URTC programs work together, and which protocol version ea
 
 ## 🧪 Testing
 
-The suite has 1379 tests in 88 files (`python -m pytest tests -q`; with Qt on a machine with no screen, `QT_QPA_PLATFORM=offscreen`; the 108 that need PySide6 skip without it): the CAN-OTA protocol against a real `MockCAN` transport that plays back a full simulated bootloader (start, erase, receive, page data and ACK, signature record frames, end-update with a real success or a specific `VERIFY_FAIL_REASON`), the signature rules, the image integrity checks, the firmware bundled in `firmware/` against its manifests, the SWD/JTAG commands built with `dry_run`, the language files and the Qt Quick panels. Three scripts at the root (`verify_qt_*.py`) drive the Qt panels end to end. CI also runs `ruff check`, `python -m mypy` and `tools/ci_validate.py`. `MockCAN` is only a model written from the protocol: it is more forgiving than the real bootloader, so a green run does not replace a trial on a real board.
+The suite has 1387 tests in 89 files (`python -m pytest tests -q`; with Qt on a machine with no screen, `QT_QPA_PLATFORM=offscreen`; the 110 that need PySide6 skip without it): the CAN-OTA protocol against a real `MockCAN` transport that plays back a full simulated bootloader (start, erase, receive, page data and ACK, signature record frames, end-update with a real success or a specific `VERIFY_FAIL_REASON`), the signature rules, the image integrity checks, the firmware bundled in `firmware/` against its manifests, the SWD/JTAG commands built with `dry_run`, the language files and the Qt Quick panels. Three scripts at the root (`verify_qt_*.py`) drive the Qt panels end to end. CI also runs `ruff check`, `python -m mypy` and `tools/ci_validate.py`. `MockCAN` is only a model written from the protocol: it is more forgiving than the real bootloader, so a green run does not replace a trial on a real board.
 
 ### Operation and tools
 
@@ -996,7 +996,7 @@ URTC-FLASHER/
 ├── urtc_can/                                          protocol, transports and updates (copy)
 ├── urtc_ui/                                           interface helpers (copy)
 ├── firmware/                                          where the images go (starts empty)
-├── tests/                                             88 test files, one per area
+├── tests/                                             89 test files, one per area
 ├── language/                                          the eight .lng language files
 ├── assets/                                            QML, banner and icon
 ├── docs/                                              architecture, build and run
@@ -1030,10 +1030,7 @@ The annotated list of every source file, one line each, is in [docs/SOURCE_MAP.m
 **Status:** the CRC32 and HMAC-SHA256 computation in this tool have been
 verified byte-for-byte against the bootloader's own C implementation, and
 the SocketCAN frame packing was verified against Linux's `struct can_frame`
-layout with a round-trip pack/unpack test. What has **not** been tested on
-either platform is a real board over real hardware — treat a first
-real-world flash attempt with the same caution you'd give any new tool
-talking to a bootloader: have JTAG on hand as a fallback. Everything else described here was exercised only against `MockCAN`, a simulated bootloader, never against a real board.
+layout with a round-trip pack/unpack test. The flasher was tried on a bench with a real board over USB-CAN; what changed since then is exercised only against `MockCAN`, a simulated bootloader. Treat a first real-world flash attempt with the same caution you'd give any new tool talking to a bootloader: have JTAG on hand as a fallback.
 
 ## 🌍 Languages
 

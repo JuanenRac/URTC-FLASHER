@@ -218,6 +218,7 @@ BTN_DOWNLOAD_SELECTED=選択したものをダウンロード
 TITLE_DOWNLOAD_FROM_GITHUB=GitHub からファームウェアをダウンロード
 TITLE_FILE_EXISTS=ファイルはすでに存在します
 MSG_GITHUB_FILE_EXISTS_OVERWRITE={name} はすでにファームウェアフォルダに存在します。GitHub のバージョンで上書きしますか？
+MSG_SWD_FILE_WARNING=警告 - {role}: {reason}
 LBL_GITHUB_LOADING=github.com/JuanenRac/URTC から最新リリースのファイル一覧を読み込み中…
 LBL_GITHUB_RELEASE_TAG=リリース（空欄 = 最新）：
 BTN_GITHUB_LOAD=読み込み
@@ -301,6 +302,7 @@ ERR_BOOTLOADER_FAILURE=ブートローダーが失敗を報告しました：{na
 ERR_TIMEOUT_FINAL_VERIFICATION=最終検証の結果の待機中にタイムアウトしました
 ERR_FIRMWARE_TOO_BIG_SLAVE=ファームウェアは {size} バイトで、拡張スレーブのメインスロットの {max} バイトを超えています。スレーブのブートローダーがどのみち拒否する更新は送信しません
 ERR_SLAVE_BRIDGE_STALLED=拡張スレーブの I2C ブリッジが応答しなくなりました（{size} バイト中 {offset} バイトの送信後、0x216 の進捗照会に {count} 回連続で応答なし）。停止または切断されたブリッジにイメージの残りを送り続けず、中止します。スレーブチップが搭載され I2C 接続が正常か確認してから再試行してください。
+ERR_SLAVE_VERSION_UNKNOWN=この拡張スレーブ用イメージのバージョンが分かりません（マニフェストがなく、イメージ内にも名前にもありません）。何も送信していません。.manifest.json を同じ場所に置いてください。
 ERR_TIMEOUT_SLAVE_FINAL_VERIFICATION=拡張スレーブ自身の最終検証結果の待機中にタイムアウトしました
 ERR_TIMEOUT_SLAVE_STATUS=拡張スレーブがステータス 0x{status} を報告するのを待つ間にタイムアウトしました
 STATUS_FOUND_BITRATE=検出：{label}
@@ -346,6 +348,7 @@ QTLOG_BOARD_SNAPSHOT_FAILED=ボードのスナップショットに失敗しま�
 QTLOG_BOARD_SNAPSHOT_COMPLETE=ボードのスナップショットが完了しました
 QTLOG_CONFIG_WRITE_FAILED=設定の書き込みに失敗しました
 QTLOG_CONFIG_WRITE=設定の書き込み
+QTLOG_CONFIG_DAMAGED=設定ファイルが破損しています。そのまま保持し、修復されるまで何も保存しません
 QTLOG_EXPANSION_TYPE_SAVE_BLOCKED=拡張ボードの種類を保存しませんでした：未接続、処理中、またはインデックスが範囲外です
 QTLOG_MLX_VARIANT_SAVE_BLOCKED=MLX センサーのバリアントを保存しませんでした：未接続、処理中、またはインデックスが範囲外です
 QTLOG_FREE_TOOL_SAVE_BLOCKED=フリーツール設定を保存しませんでした：未接続、処理中、または選択が範囲外です
@@ -454,6 +457,7 @@ QTSTATUS_OPTIONAL_FUNCTIONS_IN_PROGRESS=オプション機能を処理中
 LBL_OPT_ESTOP_TIMEOUT=ヘッドが停止するまでのマスターの無通信時間（ms）（0 = 既定の100 ms、それ以外は40～500）：
 CHK_OPT_ESTOP_TIMEOUT=マスターの無通信時間も書き込む（次回の電源投入後に有効）
 CHK_OPT_ESTOP_TIMEOUT_CONFIRM=この値を今すぐヘッドに書き込むことを確認します
+CHK_SWD_PROGRAM_ANYWAY=それでもこのファイルを書き込む
 BTN_READ_OPT_FUNCTIONS=ヘッドを読み取る
 LOG_OPT_TIMEOUT_READ=マスターの無通信時間：有効 {running} ms（0 = 動作していない）、保存値 {stored} ms（0 = 既定）
 LOG_OPT_TIMEOUT_INVALID=無通信時間は0、または{min}～{max} msでなければなりません：何も書き込まれませんでした

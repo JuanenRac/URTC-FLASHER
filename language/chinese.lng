@@ -218,6 +218,7 @@ BTN_DOWNLOAD_SELECTED=下载所选
 TITLE_DOWNLOAD_FROM_GITHUB=从 GitHub 下载固件
 TITLE_FILE_EXISTS=文件已存在
 MSG_GITHUB_FILE_EXISTS_OVERWRITE={name} 已存在于你的固件文件夹中。是否用来自 GitHub 的版本覆盖它？
+MSG_SWD_FILE_WARNING=警告 - {role}：{reason}
 LBL_GITHUB_LOADING=正在从 github.com/JuanenRac/URTC 加载最新发布版本的文件列表…
 LBL_GITHUB_RELEASE_TAG=发布版本（留空 = 最新）：
 BTN_GITHUB_LOAD=加载
@@ -301,6 +302,7 @@ ERR_BOOTLOADER_FAILURE=引导程序报告失败：{name}
 ERR_TIMEOUT_FINAL_VERIFICATION=等待最终校验结果超时
 ERR_FIRMWARE_TOO_BIG_SLAVE=固件大小为 {size} 字节，超过了扩展从机 {max} 字节的主槽，其引导程序本来也会拒绝，因此不发送此次更新
 ERR_SLAVE_BRIDGE_STALLED=扩展从机的 I2C 桥已停止响应（发送 {offset}/{size} 字节后，连续 {count} 次 0x216 进度查询无应答），为避免继续把剩余镜像发送到已停止或断开的桥，现中止。请检查从机芯片是否存在、I2C 链路是否完好，然后重试。
+ERR_SLAVE_VERSION_UNKNOWN=无法确定此扩展从机镜像的版本（没有清单，镜像内和文件名中也没有）：未发送任何内容。请将其 .manifest.json 放在旁边。
 ERR_TIMEOUT_SLAVE_FINAL_VERIFICATION=等待扩展从机自身的最终校验结果超时
 ERR_TIMEOUT_SLAVE_STATUS=等待扩展从机报告状态 0x{status} 超时
 STATUS_FOUND_BITRATE=已找到：{label}
@@ -346,6 +348,7 @@ QTLOG_BOARD_SNAPSHOT_FAILED=板卡快照失败
 QTLOG_BOARD_SNAPSHOT_COMPLETE=板卡快照完成
 QTLOG_CONFIG_WRITE_FAILED=配置写入失败
 QTLOG_CONFIG_WRITE=配置写入
+QTLOG_CONFIG_DAMAGED=设置文件已损坏：将原样保留，修复之前不保存任何内容
 QTLOG_EXPANSION_TYPE_SAVE_BLOCKED=未保存扩展板类型：未连接、忙碌或索引超出范围
 QTLOG_MLX_VARIANT_SAVE_BLOCKED=未保存 MLX 传感器变体：未连接、忙碌或索引超出范围
 QTLOG_FREE_TOOL_SAVE_BLOCKED=未保存自由工具配置：未连接、忙碌或选择超出范围
@@ -454,6 +457,7 @@ QTSTATUS_OPTIONAL_FUNCTIONS_IN_PROGRESS=可选功能处理中
 LBL_OPT_ESTOP_TIMEOUT=主控静默多久后工具头停止，单位毫秒（0 = 默认 100 毫秒，否则 40 至 500）：
 CHK_OPT_ESTOP_TIMEOUT=同时写入主控静默时间（下次上电后生效）
 CHK_OPT_ESTOP_TIMEOUT_CONFIRM=我确认现在将此值写入工具头
+CHK_SWD_PROGRAM_ANYWAY=仍然烧录这些文件
 BTN_READ_OPT_FUNCTIONS=读取工具头
 LOG_OPT_TIMEOUT_READ=主控静默时间：当前生效 {running} 毫秒（0 = 未运行），已保存 {stored} 毫秒（0 = 默认）
 LOG_OPT_TIMEOUT_INVALID=静默时间必须为 0 或介于 {min} 与 {max} 毫秒之间：未写入任何内容
