@@ -8089,7 +8089,7 @@
       "message": "PRINTER_THERMAL_MOTION",
       "layout": "printer_thermal_motion_request",
       "fields": {
-        "nozzle_setpoint_c": 301,
+        "nozzle_setpoint_c": 311,
         "extruder_direction": 1,
         "extruder_steps": 16
       }
@@ -8109,7 +8109,7 @@
       "message": "PRINTER_THERMAL_MOTION",
       "layout": "printer_thermal_motion_request_heater_only",
       "fields": {
-        "nozzle_setpoint_c": 301
+        "nozzle_setpoint_c": 311
       }
     },
     {

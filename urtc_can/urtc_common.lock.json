@@ -160,7 +160,7 @@
     },
     "protocol.py": {
       "from": "src/urtc_common/protocol.py",
-      "sha256": "e9648cfdaef50606b8da6a5d902f43bd2384e675da7b148a81b669018cbb564d"
+      "sha256": "9ac2742b33edaa1d3e5cdcd4182b4778f29c1cd5e407966546acf162cf3fe92b"
     },
     "quick_state.py": {
       "from": "src/urtc_common/quick_state.py",
@@ -184,7 +184,7 @@
     },
     "tools_catalog.py": {
       "from": "src/urtc_common/tools_catalog.py",
-      "sha256": "6f983252407b69d99a9114d24ce686392ad4fa1df5a47aac8460dd02c4b6815a"
+      "sha256": "3bc509ac59bd41650e050613b8c273dbaabf944e1e78f65aaf104298ab3d78c4"
     },
     "transports.py": {
       "from": "src/urtc_common/transports.py",

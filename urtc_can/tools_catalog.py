@@ -221,7 +221,7 @@ TOOLS: tuple[dict, ...] = tuple([
         "category": "Shipped (v0.0)",
         "minimum": 20,
         "default": 215,
-        "maximum": 300,
+        "maximum": 310,
         "unit": "°C",
         "metric": "NOZZLE TEMP",
         "watchdog_ms": 250,
