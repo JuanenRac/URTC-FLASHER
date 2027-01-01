@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "urtc_common_version": "0.3.8",
+  "urtc_common_version": "0.4.0",
   "files": {
     "EvidenceHistoryDialog.qml": {
       "from": "qml/EvidenceHistoryDialog.qml",
