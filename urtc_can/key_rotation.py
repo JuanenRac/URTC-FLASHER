@@ -5,7 +5,7 @@
 # =============================================================================
 """Rotation of the signing key: up to two fingerprints announced and accepted during a configurable window.
 
-[FIRMWARE] The bootloader side is designed and tested on the host only; nothing is built for the board or flashed. See ``docs/BOOTLOADER_AUTH.md``.
+[FIRMWARE] The main bootloader has this behind URTC_BL_ROTATION_COMMAND (off by default); not run on a board. See ``docs/BOOTLOADER_AUTH.md``.
 
 A bootloader trusts a *current* key and, while a rotation is in progress, also the *previous* one. The rules, all of them in ``active_key_ids``:
 

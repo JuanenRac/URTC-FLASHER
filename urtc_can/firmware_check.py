@@ -22,6 +22,7 @@ No window, no thread, no global state; standard library only.
 """
 from __future__ import annotations
 
+import http.client
 import json
 import time
 import urllib.error
@@ -177,7 +178,7 @@ def latest_release(
         if error.code == 404:
             raise FirmwareCheckError("no_release", "HTTP 404") from error
         raise FirmwareCheckError("network", f"HTTP {error.code}") from error
-    except (urllib.error.URLError, OSError, TimeoutError) as error:
+    except (urllib.error.URLError, OSError, TimeoutError, http.client.HTTPException) as error:    # IncompleteRead: cut in the middle
         _note_failure(path, cache, stamp)
         raise FirmwareCheckError("network", str(getattr(error, "reason", error))) from error
     if len(raw) > MAX_LISTING_BYTES:

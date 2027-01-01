@@ -51,6 +51,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "UPD_ERR_ROLLBACK_DAMAGED": "The previous version cannot be used (its files are missing or damaged). Nothing was changed.",
         "UPD_ERR_PLATFORM": "There is no package for this system.",
         "UPD_ERR_NOT_NEWER": "This version is not newer than the one installed.",
+        "UPD_ERR_ALREADY_INSTALLED": "A newer version is already installed next to this program. Close this window and open the installed program (with its launcher).",
     },
     "spanish": {
         "UPD_TITLE": "Buscar actualización",
@@ -87,6 +88,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "UPD_ERR_ROLLBACK_DAMAGED": "La versión anterior no se puede usar (faltan archivos o están dañados). No se ha cambiado nada.",
         "UPD_ERR_PLATFORM": "No hay paquete para este sistema.",
         "UPD_ERR_NOT_NEWER": "Esta versión no es más nueva que la instalada.",
+        "UPD_ERR_ALREADY_INSTALLED": "Ya hay instalada una versión más nueva junto a este programa. Cierra esta ventana y abre el programa instalado (con su lanzador).",
     },
     "italian": {
         "UPD_TITLE": "Cerca aggiornamenti",
@@ -123,6 +125,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "UPD_ERR_ROLLBACK_DAMAGED": "La versione precedente non può essere usata (mancano dei file o sono danneggiati). Non è stato modificato nulla.",
         "UPD_ERR_PLATFORM": "Non esiste un pacchetto per questo sistema.",
         "UPD_ERR_NOT_NEWER": "Questa versione non è più recente di quella installata.",
+        "UPD_ERR_ALREADY_INSTALLED": "Una versione più recente è già installata accanto a questo programma. Chiudi questa finestra e apri il programma installato (con il suo avviatore).",
     },
     "french": {
         "UPD_TITLE": "Rechercher une mise à jour",
@@ -159,6 +162,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "UPD_ERR_ROLLBACK_DAMAGED": "La version précédente ne peut pas être utilisée (des fichiers manquent ou sont endommagés). Rien n'a été modifié.",
         "UPD_ERR_PLATFORM": "Il n'existe pas de paquet pour ce système.",
         "UPD_ERR_NOT_NEWER": "Cette version n'est pas plus récente que celle qui est installée.",
+        "UPD_ERR_ALREADY_INSTALLED": "Une version plus récente est déjà installée à côté de ce programme. Fermez cette fenêtre et ouvrez le programme installé (avec son lanceur).",
     },
     "german": {
         "UPD_TITLE": "Nach Updates suchen",
@@ -195,6 +199,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "UPD_ERR_ROLLBACK_DAMAGED": "Die vorherige Version kann nicht verwendet werden (Dateien fehlen oder sind beschädigt). Es wurde nichts geändert.",
         "UPD_ERR_PLATFORM": "Für dieses System gibt es kein Paket.",
         "UPD_ERR_NOT_NEWER": "Diese Version ist nicht neuer als die installierte.",
+        "UPD_ERR_ALREADY_INSTALLED": "Neben diesem Programm ist bereits eine neuere Version installiert. Schließen Sie dieses Fenster und öffnen Sie das installierte Programm (mit seinem Starter).",
     },
     "chinese": {
         "UPD_TITLE": "检查更新",
@@ -231,6 +236,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "UPD_ERR_ROLLBACK_DAMAGED": "无法使用上一个版本（文件缺失或已损坏）。未作任何更改。",
         "UPD_ERR_PLATFORM": "没有适用于此系统的包。",
         "UPD_ERR_NOT_NEWER": "此版本不比已安装的版本更新。",
+        "UPD_ERR_ALREADY_INSTALLED": "本程序旁边已经安装了更新的版本。请关闭此窗口，并用启动器打开已安装的程序。",
     },
     "japanese": {
         "UPD_TITLE": "更新を確認",
@@ -267,6 +273,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "UPD_ERR_ROLLBACK_DAMAGED": "以前のバージョンは使用できません（ファイルが見つからないか破損しています）。何も変更されていません。",
         "UPD_ERR_PLATFORM": "このシステム用のパッケージがありません。",
         "UPD_ERR_NOT_NEWER": "このバージョンはインストール済みのものより新しくありません。",
+        "UPD_ERR_ALREADY_INSTALLED": "このプログラムの隣には、より新しいバージョンがすでにインストールされています。このウィンドウを閉じて、ランチャーからインストール済みのプログラムを開いてください。",
     },
     "portuguese": {
         "UPD_TITLE": "Procurar atualizações",
@@ -303,6 +310,7 @@ STRINGS: dict[str, dict[str, str]] = {
         "UPD_ERR_ROLLBACK_DAMAGED": "A versão anterior não pode ser utilizada (faltam ficheiros ou estão danificados). Não foi alterado nada.",
         "UPD_ERR_PLATFORM": "Não existe pacote para este sistema.",
         "UPD_ERR_NOT_NEWER": "Esta versão não é mais recente do que a instalada.",
+        "UPD_ERR_ALREADY_INSTALLED": "Já está instalada uma versão mais recente junto a este programa. Feche esta janela e abra o programa instalado (com o respetivo lançador).",
     },
 }
 
@@ -311,6 +319,7 @@ _ERROR_KEYS = {
     "bad_release_listing": "UPD_ERR_RELEASE",
     "too_big": "UPD_ERR_CORRUPT", "size_mismatch": "UPD_ERR_CORRUPT", "sha256_mismatch": "UPD_ERR_CORRUPT",
     "bad_checksum_file": "UPD_ERR_CORRUPT", "bad_signature_file": "UPD_ERR_CORRUPT", "bad_package_name": "UPD_ERR_WRONG_PACKAGE", "not_newer": "UPD_ERR_NOT_NEWER",
+    "corrupt": "UPD_ERR_CORRUPT", "already_installed": "UPD_ERR_ALREADY_INSTALLED",
     "bad_signature": "UPD_ERR_SIGNATURE", "bad_key": "UPD_ERR_SIGNATURE", "key_mismatch": "UPD_ERR_SIGNATURE",
     "unsafe_member": "UPD_ERR_UNSAFE", "unsafe_path": "UPD_ERR_UNSAFE", "unknown_archive": "UPD_ERR_UNSAFE",
     "app_info_missing": "UPD_ERR_WRONG_PACKAGE", "app_info_mismatch": "UPD_ERR_WRONG_PACKAGE",

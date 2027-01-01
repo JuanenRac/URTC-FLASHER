@@ -198,8 +198,19 @@ class UpdateService:
         except (ValueError, RecursionError) as error:
             raise su.UpdateError("bad_release_listing", "the release listing is not JSON") from error
         offer = su.find_update(release, self.app, self.installed, self.platform)
+        newer = None if offer else su.newer_release(release, self.installed)
         self._note(event="check", result="offer" if offer else "none", offered=offer.version if offer else None)
+        if newer and not su.has_package(release, self.app, newer, self.platform):
+            raise su.UpdateError("unsupported_platform", f"{newer} has no package for {self.platform}")
+        if offer:
+            self._refuse_installed(offer.version)
         return offer
+
+    def _refuse_installed(self, version: str) -> None:
+        """A program started from another folder (the code folder) must not be offered the release that is already installed next to it."""
+        current = su.current_version(self.root)
+        if current is not None and current != self.installed and not su.is_newer(current, version):
+            raise su.UpdateError("already_installed", f"{version} is already installed: start it with python -m urtc_common.launcher {self.root}")
 
     def prepare(self, offer: su.Offer, progress: Callable[[int, int], None] | None = None) -> Prepared:
         """Downloads and verifies; installs nothing. The package never reaches ``install`` unless it passed the checksum and the signature."""
@@ -235,6 +246,7 @@ class UpdateService:
             raise su.UpdateError("unsupported_platform", f"{path.name} is for {platform}, this system is {self.platform}")
         if not su.is_newer(self.installed, version):
             raise su.UpdateError("not_newer", f"{version} is not higher than the installed {self.installed}")
+        self._refuse_installed(version)
         try:
             sha = path.with_name(path.name + ".sha256").read_text(encoding="ascii").split()[0].lower()
             signature = bytes.fromhex(path.with_name(path.name + ".sig").read_text(encoding="ascii").strip())
@@ -251,8 +263,20 @@ class UpdateService:
         if self.policy.require_confirmation and not confirmed:
             raise su.UpdateError("confirmation_required", "the person has not confirmed this update")
         reason = self.busy() if self.busy else None
-        final = su.install_package(prepared.path, self.root, prepared.offer, reason, prepared.sha256)
-        (self.root / PENDING_FILE).write_text(prepared.offer.version + "\n", encoding="utf-8")
+        # the protection of the first start is written BEFORE current.txt changes: a cut between the two must not leave a new release active without it
+        # (the launcher drops a mark that is not about the release it ran)
+        pending = self.root / PENDING_FILE
+        before = pending.read_bytes() if pending.is_file() else None
+        self.root.mkdir(parents=True, exist_ok=True)
+        pending.write_text(prepared.offer.version + "\n", encoding="utf-8")
+        try:
+            final = su.install_package(prepared.path, self.root, prepared.offer, reason, prepared.sha256)
+        except BaseException:
+            if before is None:
+                pending.unlink(missing_ok=True)
+            else:
+                pending.write_bytes(before)
+            raise
         if prepared.path.parent == self.root / "downloads":  # a package picked by hand from another folder is the person's file: it stays
             try:
                 prepared.path.unlink()

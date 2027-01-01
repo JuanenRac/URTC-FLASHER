@@ -8,7 +8,7 @@
     },
     "bl_select.py": {
       "from": "src/urtc_common/bl_select.py",
-      "sha256": "01d4745a1a1306ae2b2f80e2cd7fd3a93bb944a5840ff0071084c3772036a146"
+      "sha256": "e21393d18adf73964971f4829b014c73fa5ff319acb42646bc18cb8196eef05d"
     },
     "bl_serial.py": {
       "from": "src/urtc_common/bl_serial.py",
@@ -24,7 +24,7 @@
     },
     "conformance.py": {
       "from": "src/urtc_common/conformance.py",
-      "sha256": "ac21e8b66c3c7f0865d67cebf75b0347aee227efb51fed0c22a5fb133dfeae10"
+      "sha256": "f86fec137af5b4a9faa20547e8f932a0e93830dbda2420fc037179e50c053be3"
     },
     "downgrade_order.py": {
       "from": "src/urtc_common/downgrade_order.py",
@@ -36,15 +36,15 @@
     },
     "estop_follow.py": {
       "from": "src/urtc_common/estop_follow.py",
-      "sha256": "8f6bb5a0107efdd1b8e1f7f1720b3e1c12098f16d83dc1a91344e24c1dbaa826"
+      "sha256": "b44c5fa16977b847fa003f82cd0ac254fd15112aeb640ac7d4193117148d83d0"
     },
     "evidence.py": {
       "from": "src/urtc_common/evidence.py",
-      "sha256": "2579898cc3878601dfcc24f859d5f15abe1fe42f54b53149a86a32f35ad8e898"
+      "sha256": "7dcda7768d5d2516e53136a82903aea566c4ec2c0a11719a130967b4c9ef2007"
     },
     "evidence_history.py": {
       "from": "src/urtc_common/evidence_history.py",
-      "sha256": "a35a774ade4dfdde2f6d8a1f0a1f59e4127ea0f0435b3f31cc7ce933bc63b09b"
+      "sha256": "599b1de231c0bcb564a1075cd782d79e726b6e1554f9733a915abf737952b289"
     },
     "evidence_history_qt.py": {
       "from": "src/urtc_common/evidence_history_qt.py",
@@ -72,7 +72,7 @@
     },
     "firmware_check.py": {
       "from": "src/urtc_common/firmware_check.py",
-      "sha256": "ff125dbc37989aa959089a35f76d7be1975c479f95110e93131815848551f4c6"
+      "sha256": "9deae6bfa86fb5c83d251034d5676adb9f147dad89392257d24861510ae6fc9e"
     },
     "firmware_check_strings.py": {
       "from": "src/urtc_common/firmware_check_strings.py",
@@ -120,11 +120,11 @@
     },
     "key_rotation.py": {
       "from": "src/urtc_common/key_rotation.py",
-      "sha256": "c43d769595490772c7e59a9e034d9da58e3f5f3e475dc6fd3bfc8edb6713387e"
+      "sha256": "a8da1723b5b0f55210eee58971176dda77de21d20749d102f043d177084d74f9"
     },
     "key_rotation_command.py": {
       "from": "src/urtc_common/key_rotation_command.py",
-      "sha256": "b707909f1738aded0dea2f29c2753c7879f4f9152bd4adaca2dd1977d0adaed0"
+      "sha256": "18ba71c5c179cf14f9b4d77b2eb1f28cc21f1772c697e275cff881f79428e1e6"
     },
     "launcher.py": {
       "from": "src/urtc_common/launcher.py",
@@ -148,7 +148,7 @@
     },
     "node_picker.py": {
       "from": "src/urtc_common/node_picker.py",
-      "sha256": "5c6b64d13b4c026223c9893d090817f4d29bc44c8b2e00ffba2827a7ecf856c0"
+      "sha256": "86de949a1249badcf629bfd265c6c125970d23b7f95468d64c5086c61b26afa3"
     },
     "node_picker_qt.py": {
       "from": "src/urtc_common/node_picker_qt.py",
@@ -156,11 +156,11 @@
     },
     "node_picker_strings.py": {
       "from": "src/urtc_common/node_picker_strings.py",
-      "sha256": "814032414bda76141818f27cfe33bed82261388654babde5781c8aad96b353c6"
+      "sha256": "17865b1067296aaad28ff9c80c0e87dc385e081703df738cbfe38270e431bec3"
     },
     "protocol.py": {
       "from": "src/urtc_common/protocol.py",
-      "sha256": "53a95545860a2085070cf28b46c5902dbbb0bff939c345b5c2b28965160059c5"
+      "sha256": "e9648cfdaef50606b8da6a5d902f43bd2384e675da7b148a81b669018cbb564d"
     },
     "quick_state.py": {
       "from": "src/urtc_common/quick_state.py",
@@ -168,7 +168,7 @@
     },
     "record_signing.py": {
       "from": "src/urtc_common/record_signing.py",
-      "sha256": "3319983cc18428409251afe87ce4d3dd6967b1d92623f41fb2ac98c611c59164"
+      "sha256": "bea5c74c2b7c2aceed8c7b346d1f71a824f5ffabb371329ff69f2731cfb60b7b"
     },
     "safety_policy.py": {
       "from": "src/urtc_common/safety_policy.py",
@@ -176,7 +176,7 @@
     },
     "self_update.py": {
       "from": "src/urtc_common/self_update.py",
-      "sha256": "867a9b8152f9e7ed94e7b6f86c1734519c99dc2619f04672275038c06ca0d186"
+      "sha256": "688b795e5baad84016da215dbbe3bba6a7b36a550c4b877154818d68a04c271a"
     },
     "slcan.py": {
       "from": "src/urtc_common/slcan.py",
@@ -184,7 +184,7 @@
     },
     "tools_catalog.py": {
       "from": "src/urtc_common/tools_catalog.py",
-      "sha256": "547131661d0c6a40361d9df1f7386439e51582126c0c55c0a877d24d2d6452a2"
+      "sha256": "6f983252407b69d99a9114d24ce686392ad4fa1df5a47aac8460dd02c4b6815a"
     },
     "transports.py": {
       "from": "src/urtc_common/transports.py",
@@ -192,7 +192,7 @@
     },
     "update_controller.py": {
       "from": "src/urtc_common/update_controller.py",
-      "sha256": "48eeb961739ed4d89c9e5456adbbce48b338f14b13d04a417cb01c3656304b33"
+      "sha256": "d5c074a300b6b07ce12d9f18273571c945b44076f55e9ee4f9b502e86221c4be"
     },
     "update_qt.py": {
       "from": "src/urtc_common/update_qt.py",
@@ -200,11 +200,11 @@
     },
     "update_service.py": {
       "from": "src/urtc_common/update_service.py",
-      "sha256": "479b44e4ffa03257e05e5f8a780065035ebaf3cd4e14db93a69d99f45c89047c"
+      "sha256": "c015dcfed08fe1eb49035c6d3184d665d5eeaa995bbe2c608529a3d7d5266d2e"
     },
     "update_strings.py": {
       "from": "src/urtc_common/update_strings.py",
-      "sha256": "a25f0a0f177487a4d670896e27e7182841f8ff9dccfda85b66998b2ca458c58a"
+      "sha256": "be393cfbec1767c5028e4febb7726fd78bd45b7eaacb1096fdf8bedeaf9ede9a"
     },
     "version_compat.py": {
       "from": "src/urtc_common/version_compat.py",
@@ -216,7 +216,7 @@
     },
     "virtual_board.py": {
       "from": "src/urtc_common/virtual_board.py",
-      "sha256": "f2ec27e834b97ad90f5cd52ee63e1020f93b530d4452a4a2da20661eb0c8dee0"
+      "sha256": "25439d2686fd695e49c62dcb666278533f66dea3b8ab7b6b833f9932df44e2ae"
     }
   }
 }

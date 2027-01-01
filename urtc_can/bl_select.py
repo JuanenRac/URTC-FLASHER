@@ -5,7 +5,7 @@
 # =============================================================================
 """Addressing one bootloader by its serial number on a bus that has several: the host reference of ``firmware_base/urtc_bl_select.h``.
 
-[FIRMWARE] The bootloader side is designed and tested on the host only; no board runs it. See ``docs/BOOTLOADER_AUTH.md``.
+[FIRMWARE] The main bootloader answers this; tested on the host, not recorded as run on a board. See ``docs/BOOTLOADER_AUTH.md``.
 
 The serial number is 32 bits folded from the 96-bit unique ID of the STM32 (the same fold the application uses for its multinode serial). A bootloader that
 has no valid serial (blank or all ones) takes no part and answers as before. A bootloader that hears a command on ``0x7EA`` switches to *addressed mode*:

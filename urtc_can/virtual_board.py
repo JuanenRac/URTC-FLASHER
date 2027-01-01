@@ -523,7 +523,14 @@ class VirtualBoardServer:
                     pass
 
         if self.command:
-            backend: SlcanAdapter | ProcessBackend = ProcessBackend(self.command, send)
+            try:
+                backend: SlcanAdapter | ProcessBackend = ProcessBackend(self.command, send)
+            except OSError as error:
+                # say why and hang up: a client left connected to nothing waits for an answer that never comes
+                print(f"urtc-virtual-board: the program could not be started: {error}", file=sys.stderr, flush=True)
+                client.close()
+                self._clients.remove(client)
+                return
         else:
             backend = SlcanAdapter(self.board, self.acknowledge_transmit)
             self._adapters[client] = (backend, send)
