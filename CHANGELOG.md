@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- - The shared code and texts copied from URTC-COMMON are up to date with its latest changes.
+
 ### Fixed
 
 - **An SWD file that fails its check is not programmed** unless "program anyway" is ticked.

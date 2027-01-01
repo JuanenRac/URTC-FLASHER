@@ -126,7 +126,11 @@ def _entries_of(path: Path, base: Path) -> list[Entry]:
         return [Entry(name, 0, problems=[f"the file could not be read: {error}"])]
     if path.suffix == ".jsonl":
         out: list[Entry] = []
-        for number, line in enumerate(text.splitlines()[:LINE_LIMIT], 1):
+        lines = text.splitlines()
+        first = max(0, len(lines) - LINE_LIMIT)    # a log grows at its end: the newest lines are the ones read
+        if first:
+            out.append(Entry(name, 0, problems=[f"{first} lines were not read: at most {LINE_LIMIT} are read from one file, the last ones"]))
+        for number, line in enumerate(lines[first:], first + 1):
             if line.strip():
                 out.append(_entry(name, number, line))
         return out
@@ -160,8 +164,12 @@ def load_folder(folder: str | Path, recursive: bool = False) -> list[Entry]:
     if not base.is_dir():
         raise FileNotFoundError(f"{base} is not a folder")
     pattern = "**/*" if recursive else "*"
-    paths = sorted(p for p in base.glob(pattern) if p.is_file() and p.suffix in (".json", ".jsonl"))[:FILE_LIMIT]
+    found = sorted(p for p in base.glob(pattern) if p.is_file() and p.suffix in (".json", ".jsonl"))
+    skipped = max(0, len(found) - FILE_LIMIT)
+    paths = found[skipped:]    # the names carry the date, so the last ones are the newest
     entries: list[Entry] = []
+    if skipped:    # never silently: the history promises that it lists every record, so what was not read is an entry with a problem
+        entries.append(Entry("(folder)", 0, problems=[f"{skipped} files were not read: at most {FILE_LIMIT} are read from one folder, the last by name"]))
     for path in paths:
         entries += _entries_of(path, base)
     return entries
@@ -289,8 +297,13 @@ def to_csv(entries: Sequence[Entry]) -> str:
     writer = csv.DictWriter(out, fieldnames=COLUMNS, lineterminator="\n")
     writer.writeheader()
     for entry in entries:
-        writer.writerow(row(entry))
+        writer.writerow({key: _csv_text(value) for key, value in row(entry).items()})
     return out.getvalue()
+
+
+def _csv_text(value: Any) -> Any:
+    """A text that a spreadsheet would run as a formula starts with an apostrophe."""
+    return "'" + value if isinstance(value, str) and value.startswith(("=", "+", "-", "@", "\t", "\r")) else value
 
 
 def to_json(entries: Sequence[Entry], others: Sequence[Entry] = ()) -> str:

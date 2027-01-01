@@ -5,7 +5,7 @@
 # =============================================================================
 """The signed command that starts a rotation of the signing key, with the time of the host.
 
-[FIRMWARE] Host reference and simulator only; nothing is built for a board and no bootloader reads these bytes yet. See ``docs/BOOTLOADER_AUTH.md``.
+[FIRMWARE] Host reference and simulator; the main bootloader reads these bytes only when built with URTC_BL_ROTATION_COMMAND (off by default). See ``docs/BOOTLOADER_AUTH.md``.
 
 A bootloader has no clock of its own that survives a reset, so the HOST says when the rotation starts: it signs a small record with the key the bootloader
 trusts now (the release key; the bootloader only VERIFIES, it never signs) and sends it. The record (big-endian, 100 bytes)::

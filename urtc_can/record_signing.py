@@ -223,7 +223,7 @@ STATE_INVALID = "invalid"
 STATE_TRUSTED = "trusted"          # a good signature by a key of the trust store (the alias says whose)
 STATE_UNKNOWN_KEY = "unknown_key"  # a good signature, but the key is not in the trust store
 TRUST_KEY = "trusted_keys"         # the setting of a program that holds the store: {alias: public key in hexadecimal}
-_ALIAS = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ._@-]{0,39}$")
+_ALIAS = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ._@-]{0,39}\Z")
 
 
 def signing_settings(config: object) -> tuple[bool, str]:

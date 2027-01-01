@@ -154,8 +154,11 @@ class NodePicker:
 
     def tick(self) -> None:
         """Call while the program works: keeps the selection alive and reports a head that stopped being confirmed."""
-        with self.lock:
-            self.host.tick()
+        try:
+            with self.lock:
+                self.host.tick()
+        except Exception as error:  # noqa: BLE001 - as in confirm
+            self._adapter_failed(error)
         for lapse in self.host.take_lapses():
             self._say("NP_LAPSE_RELEASED" if lapse.released else "NP_LAPSE_KEPT", level="warning" if lapse.released else "error",
                       node=lapse.node, why=lapse.reason)
@@ -202,15 +205,29 @@ class NodePicker:
         except mh.NodeNotReady as error:
             self._say(strings.fail_key(error.reason), level="error")
             return False
+        except Exception as error:  # noqa: BLE001 - a transport that fails must reach the person as a notice
+            self._adapter_failed(error)
+            return False
         self._say("NP_MSG_SELECTED", node=node)
         return True
 
     def release(self) -> None:
-        with self.lock:
-            self.host.release()
+        try:
+            with self.lock:
+                self.host.release()
+        except Exception as error:  # noqa: BLE001 - as in confirm
+            self._adapter_failed(error)
+            return
         self.pending = None
         self.in_bootloader_session = False
         self._say("NP_MSG_RELEASED")
+
+    def _adapter_failed(self, error: Exception) -> None:
+        """The adapter failed in the middle: nothing stays selected (no order may follow it) and the person is told."""
+        self.host.wanted = None
+        self.pending = None
+        self.in_bootloader_session = False
+        self._say("NP_MSG_ADAPTER_FAILED", level="error", text=str(error) or type(error).__name__)
 
     @property
     def selected(self) -> int | None:

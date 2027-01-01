@@ -51,8 +51,10 @@ class UpdateController:
         with self._lock:
             done, total = self._progress
             try:
-                can_roll_back = len(su.installed_versions(self.service.root)) > 1
-            except OSError:
+                current = self.service.current()
+                # only when a release LOWER than the active one is kept: the button must not answer that there is nothing to go back to
+                can_roll_back = current is not None and any(su.is_newer(v, current) for v in su.installed_versions(self.service.root))
+            except (OSError, su.UpdateError):
                 can_roll_back = False
             return {
                 "state": self._state,

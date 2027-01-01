@@ -239,6 +239,8 @@ def check_all(vectors: dict | None = None) -> list[str]:
         if section not in vectors:
             problems.append(f"the vectors have no {section} section")
     for name, check in CHECKS.items():
-        if name in vectors:
+        if name in vectors and not vectors[name]:
+            problems.append(f"the {name} section of the vectors is empty")
+        elif name in vectors:
             problems += check(vectors)
     return problems

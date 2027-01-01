@@ -41,6 +41,7 @@ import tarfile
 import time
 import urllib.parse
 import zipfile
+import zlib
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
@@ -216,6 +217,23 @@ def _asset(release: dict, name: str) -> Asset | None:
     return None
 
 
+def newer_release(release: object, installed: str) -> str | None:
+    """The version of a published (not draft, not prerelease) release higher than ``installed``, whatever its files are."""
+    if not isinstance(release, dict) or release.get("draft") or release.get("prerelease"):
+        return None
+    tag = str(release.get("tag_name", ""))
+    try:
+        version = ".".join(str(n) for n in parse_version(tag)[: (4 if tag.count(".") >= 3 else 3)])
+    except UpdateError:
+        return None
+    return version if is_newer(installed, version) else None
+
+
+def has_package(release: dict, app: str, version: str, platform: str) -> bool:
+    """True when the release carries the package of this program and system."""
+    return _asset(release, package_name(app, version, platform)) is not None
+
+
 def find_update(release: dict, app: str, installed: str, platform: str) -> Offer | None:
     """The package of the release for this platform when its version is higher than ``installed``; None when there is nothing to do.
 
@@ -359,6 +377,14 @@ def _copy_bounded(source, out, spent: int) -> int:
 
 
 def safe_extract(archive: str | Path, destination: str | Path) -> int:
+    """``_extract`` with a damaged archive reported as ``UpdateError("corrupt")``: a package changed after it was verified must not end the install thread."""
+    try:
+        return _extract(archive, destination)
+    except (zipfile.BadZipFile, tarfile.TarError, zlib.error, EOFError) as error:
+        raise UpdateError("corrupt", str(error) or type(error).__name__) from error
+
+
+def _extract(archive: str | Path, destination: str | Path) -> int:
     """Extracts a ``.zip`` or ``.tar.gz`` into ``destination``; returns the number of files. Refuses any path outside it, any
     link or device, and an archive that expands past the limits."""
     root = Path(destination)

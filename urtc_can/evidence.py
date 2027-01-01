@@ -33,12 +33,12 @@ TRANSPORT_FIELDS = ("adapter", "bus", "bitrate")
 ARTIFACT_FIELDS = ("name", "sha256", "bytes")
 DETAIL_LIMIT = 500
 
-_SHA256 = re.compile(r"^[0-9a-f]{64}$")
+_SHA256 = re.compile(r"^[0-9a-f]{64}\Z")
 _TIME = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})\Z", re.ASCII)
-_HARDWARE_ID = re.compile(r"^0x[0-9A-F]{8}$")
+_HARDWARE_ID = re.compile(r"^0x[0-9A-F]{8}\Z")
 _VERSION = re.compile(r"^\d+(?:\.\d+){1,3}\Z", re.ASCII)
-_COMMIT = re.compile(r"^[0-9a-f]{7,64}$")
-_KEY_ID = re.compile(r"^[0-9a-f]{8,64}$")
+_COMMIT = re.compile(r"^[0-9a-f]{7,64}\Z")
+_KEY_ID = re.compile(r"^[0-9a-f]{8,64}\Z")
 
 
 def digest(record: Mapping[str, Any]) -> str:

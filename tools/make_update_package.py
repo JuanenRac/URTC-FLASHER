@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import gzip
 import io
 import json
 import os
@@ -122,7 +123,7 @@ def build_archive(source: Path, files: list[Path], info: dict, platform: str) ->
             entry.external_attr = 0o644 << 16
             archive.writestr(entry, info_bytes)
     else:
-        with tarfile.open(fileobj=buffer, mode="w:gz", format=tarfile.PAX_FORMAT, compresslevel=9) as archive:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=buffer, mtime=0) as packed, tarfile.open(fileobj=packed, mode="w", format=tarfile.PAX_FORMAT) as archive:
             for relative in files:
                 if relative.as_posix() == "app_info.json":
                     continue

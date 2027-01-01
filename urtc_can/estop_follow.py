@@ -136,9 +136,15 @@ def seq_newer(candidate: int, have_last: bool, last: int) -> bool:
 
 
 class Node:
-    """The state of one head that follows the stop. It starts latched."""
+    """The state of one head that follows the stop. It starts latched.
 
-    def __init__(self, alive_timeout_ms: int | None = None) -> None:
+    ``resync_on_new_epoch`` (off by default) is for a master that restarts and counts its sequence from zero again: a stop
+    (a trip, or a heartbeat that says tripped) carrying another epoch than the one known forgets the sequence and the last heartbeat.
+    It never releases anything: a release still needs a new heartbeat and a newer sequence of that epoch.
+    """
+
+    def __init__(self, alive_timeout_ms: int | None = None, resync_on_new_epoch: bool = False) -> None:
+        self.resync_on_new_epoch = resync_on_new_epoch
         self.own_timeout_ms, self.timeout_status = resolve_timeout(alive_timeout_ms)
         self.alive_timeout_ms = self.own_timeout_ms   # the value in use: never above the one of this head's configuration
         self.latched = True
@@ -164,6 +170,10 @@ class Node:
     def _alive(self, now_ms: int) -> bool:
         return self.have_alive and ((now_ms - self.last_alive_ms) & UINT32_MASK) <= self.alive_timeout_ms
 
+    def _resync(self, epoch: int) -> None:
+        if self.resync_on_new_epoch and self.have_epoch and epoch != self.epoch:
+            self.have_seq = self.have_alive = False
+
     def on_frame(self, now_ms: int, data: bytes) -> Effect:
         """Feed one frame received on 0x001 (any length): a malformed one is a stop."""
         stop = Effect(stop_reason=protocol.ERROR_REASON_ESTOP)
@@ -171,6 +181,8 @@ class Node:
         if frame is None:
             self.latched = True
             return stop
+        if frame.kind == KIND_TRIP or (frame.kind == KIND_ALIVE and frame.detail == ALIVE_TRIPPED):
+            self._resync(frame.epoch)
         if frame.kind == KIND_TRIP:
             self.latched = True
             self.have_epoch, self.epoch = True, frame.epoch

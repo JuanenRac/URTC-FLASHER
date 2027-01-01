@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "urtc_common_version": "0.3.8",
+  "urtc_common_version": "0.4.0",
   "files": {
     "changelog_section.py": {
       "from": "tools/changelog_section.py",
@@ -8,7 +8,7 @@
     },
     "make_update_package.py": {
       "from": "tools/make_update_package.py",
-      "sha256": "2a62fe5c7d28e96d911fc9565414f78f48745adce642c801af4338173118153f"
+      "sha256": "9982e3b6988515501bfc26de0dadf3eaa6f9a131aacb21b306ae5d248ffefcd0"
     }
   }
 }
