@@ -4,7 +4,7 @@
   "files": {
     "can_conformance_vectors.json": {
       "from": "conformance/can_vectors.json",
-      "sha256": "8f982c572ea380fa14c5f8457c0ada38ed3282a6d1a693dbde7c10d2588c50b9"
+      "sha256": "6ea4ecf81c4182f1c6b448d5f997e03fa9407b07e615bb0bbbec1606e7ae06f3"
     },
     "node_picker_vectors.json": {
       "from": "conformance/node_picker_vectors.json",
