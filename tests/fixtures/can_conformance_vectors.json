@@ -1657,6 +1657,30 @@
       }
     },
     {
+      "name": "IMPACT_EVENT response: different bytes",
+      "message": "IMPACT_EVENT",
+      "layout": "impact_event",
+      "fields": {
+        "event": 17
+      },
+      "frame": {
+        "id": "0x095",
+        "data": "11"
+      }
+    },
+    {
+      "name": "IMPACT_EVENT response: largest values",
+      "message": "IMPACT_EVENT",
+      "layout": "impact_event",
+      "fields": {
+        "event": 255
+      },
+      "frame": {
+        "id": "0x095",
+        "data": "FF"
+      }
+    },
+    {
       "name": "GLOBAL_STATUS request: all off",
       "message": "GLOBAL_STATUS",
       "layout": "global_status",
@@ -1695,6 +1719,44 @@
       }
     },
     {
+      "name": "GLOBAL_STATUS request: different bytes",
+      "message": "GLOBAL_STATUS",
+      "layout": "global_status",
+      "fields": {
+        "status_r": 17,
+        "status_g": 34,
+        "status_b": 51,
+        "display_mode": 15,
+        "ring_r": 85,
+        "ring_g": 102,
+        "ring_b": 119,
+        "ring_on": 0
+      },
+      "frame": {
+        "id": "0x100",
+        "data": "1122330F55667700"
+      }
+    },
+    {
+      "name": "GLOBAL_STATUS request: largest values",
+      "message": "GLOBAL_STATUS",
+      "layout": "global_status",
+      "fields": {
+        "status_r": 255,
+        "status_g": 255,
+        "status_b": 255,
+        "display_mode": 15,
+        "ring_r": 255,
+        "ring_g": 255,
+        "ring_b": 255,
+        "ring_on": 1
+      },
+      "frame": {
+        "id": "0x100",
+        "data": "FFFFFF0FFFFFFF01"
+      }
+    },
+    {
       "name": "QUERY_ACTIVE_TOOL request: empty query",
       "message": "QUERY_ACTIVE_TOOL",
       "layout": "query_active_tool",
@@ -1719,6 +1781,44 @@
       "frame": {
         "id": "0x111",
         "data": "000000000008"
+      }
+    },
+    {
+      "name": "ACTIVE_TOOL_RESP response: different bytes",
+      "message": "ACTIVE_TOOL_RESP",
+      "layout": "active_tool_resp",
+      "fields": {
+        "tool_id": 17,
+        "system_error": 0,
+        "can_error": 1,
+        "booting": 0,
+        "thermal_fault": 85,
+        "reset_cause": 102,
+        "error_reason": 119,
+        "clear_result": 8
+      },
+      "frame": {
+        "id": "0x111",
+        "data": "1100010055667708"
+      }
+    },
+    {
+      "name": "ACTIVE_TOOL_RESP response: largest values",
+      "message": "ACTIVE_TOOL_RESP",
+      "layout": "active_tool_resp",
+      "fields": {
+        "tool_id": 255,
+        "system_error": 1,
+        "can_error": 1,
+        "booting": 1,
+        "thermal_fault": 255,
+        "reset_cause": 255,
+        "error_reason": 255,
+        "clear_result": 255
+      },
+      "frame": {
+        "id": "0x111",
+        "data": "FF010101FFFFFFFF"
       }
     },
     {
@@ -1763,6 +1863,36 @@
       }
     },
     {
+      "name": "MOTION_CMD request: different bytes",
+      "message": "MOTION_CMD",
+      "layout": "motion_cmd",
+      "fields": {
+        "direction": 0,
+        "steps": 573785173,
+        "speed": 26231,
+        "profile": 8
+      },
+      "frame": {
+        "id": "0x120",
+        "data": "0022334455667708"
+      }
+    },
+    {
+      "name": "MOTION_CMD request: largest values",
+      "message": "MOTION_CMD",
+      "layout": "motion_cmd",
+      "fields": {
+        "direction": 1,
+        "steps": 4294967295,
+        "speed": 65535,
+        "profile": 255
+      },
+      "frame": {
+        "id": "0x120",
+        "data": "01FFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "SOLDER_SETPOINT request: 350 C",
       "message": "SOLDER_SETPOINT",
       "layout": "solder_setpoint",
@@ -1787,7 +1917,55 @@
       }
     },
     {
+      "name": "SOLDER_SETPOINT request: different bytes",
+      "message": "SOLDER_SETPOINT",
+      "layout": "solder_setpoint",
+      "fields": {
+        "setpoint_c": 372
+      },
+      "frame": {
+        "id": "0x130",
+        "data": "0174"
+      }
+    },
+    {
+      "name": "SOLDER_SETPOINT request: largest values",
+      "message": "SOLDER_SETPOINT",
+      "layout": "solder_setpoint",
+      "fields": {
+        "setpoint_c": 445
+      },
+      "frame": {
+        "id": "0x130",
+        "data": "01BD"
+      }
+    },
+    {
       "name": "SOLDER_FEEDER_RESET request: reset",
+      "message": "SOLDER_FEEDER_RESET",
+      "layout": "solder_feeder_reset",
+      "fields": {
+        "magic": "52535030"
+      },
+      "frame": {
+        "id": "0x131",
+        "data": "52535030"
+      }
+    },
+    {
+      "name": "SOLDER_FEEDER_RESET request: different bytes",
+      "message": "SOLDER_FEEDER_RESET",
+      "layout": "solder_feeder_reset",
+      "fields": {
+        "magic": "52535030"
+      },
+      "frame": {
+        "id": "0x131",
+        "data": "52535030"
+      }
+    },
+    {
+      "name": "SOLDER_FEEDER_RESET request: largest values",
       "message": "SOLDER_FEEDER_RESET",
       "layout": "solder_feeder_reset",
       "fields": {
@@ -1821,6 +1999,30 @@
       }
     },
     {
+      "name": "SOLDER_FEEDER_POS response: different bytes",
+      "message": "SOLDER_FEEDER_POS",
+      "layout": "solder_feeder_pos_response",
+      "fields": {
+        "position": 287454020
+      },
+      "frame": {
+        "id": "0x132",
+        "data": "11223344"
+      }
+    },
+    {
+      "name": "SOLDER_FEEDER_POS response: largest values",
+      "message": "SOLDER_FEEDER_POS",
+      "layout": "solder_feeder_pos_response",
+      "fields": {
+        "position": 2147483647
+      },
+      "frame": {
+        "id": "0x132",
+        "data": "7FFFFFFF"
+      }
+    },
+    {
       "name": "SOLDER_TELEMETRY response: 25 C",
       "message": "SOLDER_TELEMETRY",
       "layout": "solder_telemetry",
@@ -1830,6 +2032,30 @@
       "frame": {
         "id": "0x135",
         "data": "0019"
+      }
+    },
+    {
+      "name": "SOLDER_TELEMETRY response: different bytes",
+      "message": "SOLDER_TELEMETRY",
+      "layout": "solder_telemetry",
+      "fields": {
+        "temperature_c": 4386
+      },
+      "frame": {
+        "id": "0x135",
+        "data": "1122"
+      }
+    },
+    {
+      "name": "SOLDER_TELEMETRY response: largest values",
+      "message": "SOLDER_TELEMETRY",
+      "layout": "solder_telemetry",
+      "fields": {
+        "temperature_c": 65535
+      },
+      "frame": {
+        "id": "0x135",
+        "data": "FFFF"
       }
     },
     {
@@ -1846,6 +2072,32 @@
       }
     },
     {
+      "name": "DRILL_CMD request: different bytes",
+      "message": "DRILL_CMD",
+      "layout": "drill_cmd",
+      "fields": {
+        "speed": 17,
+        "direction": 0
+      },
+      "frame": {
+        "id": "0x140",
+        "data": "1100"
+      }
+    },
+    {
+      "name": "DRILL_CMD request: largest values",
+      "message": "DRILL_CMD",
+      "layout": "drill_cmd",
+      "fields": {
+        "speed": 255,
+        "direction": 1
+      },
+      "frame": {
+        "id": "0x140",
+        "data": "FF01"
+      }
+    },
+    {
       "name": "VACUUM_TELEMETRY response: object picked up",
       "message": "VACUUM_TELEMETRY",
       "layout": "vacuum_telemetry",
@@ -1856,6 +2108,32 @@
       "frame": {
         "id": "0x145",
         "data": "080001"
+      }
+    },
+    {
+      "name": "VACUUM_TELEMETRY response: different bytes",
+      "message": "VACUUM_TELEMETRY",
+      "layout": "vacuum_telemetry",
+      "fields": {
+        "adc": 290,
+        "detected": 1
+      },
+      "frame": {
+        "id": "0x145",
+        "data": "012201"
+      }
+    },
+    {
+      "name": "VACUUM_TELEMETRY response: largest values",
+      "message": "VACUUM_TELEMETRY",
+      "layout": "vacuum_telemetry",
+      "fields": {
+        "adc": 4095,
+        "detected": 1
+      },
+      "frame": {
+        "id": "0x145",
+        "data": "0FFF01"
       }
     },
     {
@@ -1872,6 +2150,32 @@
       }
     },
     {
+      "name": "DRILL_TELEMETRY response: different bytes",
+      "message": "DRILL_TELEMETRY",
+      "layout": "drill_telemetry",
+      "fields": {
+        "rpm": 4386,
+        "endstop": 1
+      },
+      "frame": {
+        "id": "0x147",
+        "data": "112201"
+      }
+    },
+    {
+      "name": "DRILL_TELEMETRY response: largest values",
+      "message": "DRILL_TELEMETRY",
+      "layout": "drill_telemetry",
+      "fields": {
+        "rpm": 65535,
+        "endstop": 1
+      },
+      "frame": {
+        "id": "0x147",
+        "data": "FFFF01"
+      }
+    },
+    {
       "name": "AOI_CMD request: strobe 100 ms",
       "message": "AOI_CMD",
       "layout": "aoi_cmd",
@@ -1885,6 +2189,32 @@
       }
     },
     {
+      "name": "AOI_CMD request: different bytes",
+      "message": "AOI_CMD",
+      "layout": "aoi_cmd",
+      "fields": {
+        "mode": 2,
+        "strobe_period_ms": 256
+      },
+      "frame": {
+        "id": "0x150",
+        "data": "020100"
+      }
+    },
+    {
+      "name": "AOI_CMD request: largest values",
+      "message": "AOI_CMD",
+      "layout": "aoi_cmd",
+      "fields": {
+        "mode": 2,
+        "strobe_period_ms": 500
+      },
+      "frame": {
+        "id": "0x150",
+        "data": "0201F4"
+      }
+    },
+    {
       "name": "AOI_TELEMETRY response: open",
       "message": "AOI_TELEMETRY",
       "layout": "aoi_telemetry",
@@ -1894,6 +2224,30 @@
       "frame": {
         "id": "0x155",
         "data": "00"
+      }
+    },
+    {
+      "name": "AOI_TELEMETRY response: different bytes",
+      "message": "AOI_TELEMETRY",
+      "layout": "aoi_telemetry",
+      "fields": {
+        "endstop": 1
+      },
+      "frame": {
+        "id": "0x155",
+        "data": "01"
+      }
+    },
+    {
+      "name": "AOI_TELEMETRY response: largest values",
+      "message": "AOI_TELEMETRY",
+      "layout": "aoi_telemetry",
+      "fields": {
+        "endstop": 1
+      },
+      "frame": {
+        "id": "0x155",
+        "data": "01"
       }
     },
     {
@@ -1923,7 +2277,57 @@
       }
     },
     {
+      "name": "LASER_CMD request: different bytes",
+      "message": "LASER_CMD",
+      "layout": "laser_cmd",
+      "fields": {
+        "power": 17,
+        "interlock": 0
+      },
+      "frame": {
+        "id": "0x160",
+        "data": "1100"
+      }
+    },
+    {
+      "name": "LASER_CMD request: largest values",
+      "message": "LASER_CMD",
+      "layout": "laser_cmd",
+      "fields": {
+        "power": 255,
+        "interlock": 1
+      },
+      "frame": {
+        "id": "0x160",
+        "data": "FF01"
+      }
+    },
+    {
       "name": "LASER_TELEMETRY response: triggered",
+      "message": "LASER_TELEMETRY",
+      "layout": "laser_telemetry",
+      "fields": {
+        "endstop": 1
+      },
+      "frame": {
+        "id": "0x165",
+        "data": "01"
+      }
+    },
+    {
+      "name": "LASER_TELEMETRY response: different bytes",
+      "message": "LASER_TELEMETRY",
+      "layout": "laser_telemetry",
+      "fields": {
+        "endstop": 1
+      },
+      "frame": {
+        "id": "0x165",
+        "data": "01"
+      }
+    },
+    {
+      "name": "LASER_TELEMETRY response: largest values",
       "message": "LASER_TELEMETRY",
       "layout": "laser_telemetry",
       "fields": {
@@ -1963,6 +2367,34 @@
       }
     },
     {
+      "name": "PRINTER_THERMAL_MOTION request: different bytes",
+      "message": "PRINTER_THERMAL_MOTION",
+      "layout": "printer_thermal_motion_request",
+      "fields": {
+        "nozzle_setpoint_c": 32,
+        "extruder_direction": 0,
+        "extruder_steps": 4478310
+      },
+      "frame": {
+        "id": "0x170",
+        "data": "002000445566"
+      }
+    },
+    {
+      "name": "PRINTER_THERMAL_MOTION request: largest values",
+      "message": "PRINTER_THERMAL_MOTION",
+      "layout": "printer_thermal_motion_request",
+      "fields": {
+        "nozzle_setpoint_c": 310,
+        "extruder_direction": 1,
+        "extruder_steps": 16777215
+      },
+      "frame": {
+        "id": "0x170",
+        "data": "013601FFFFFF"
+      }
+    },
+    {
       "name": "PRINTER_THERMAL_MOTION request heater_only: keep a 200 C setpoint alive without touching the extruder",
       "message": "PRINTER_THERMAL_MOTION",
       "layout": "printer_thermal_motion_request_heater_only",
@@ -1987,7 +2419,55 @@
       }
     },
     {
+      "name": "PRINTER_THERMAL_MOTION request heater_only: different bytes",
+      "message": "PRINTER_THERMAL_MOTION",
+      "layout": "printer_thermal_motion_request_heater_only",
+      "fields": {
+        "nozzle_setpoint_c": 32
+      },
+      "frame": {
+        "id": "0x170",
+        "data": "0020"
+      }
+    },
+    {
+      "name": "PRINTER_THERMAL_MOTION request heater_only: largest values",
+      "message": "PRINTER_THERMAL_MOTION",
+      "layout": "printer_thermal_motion_request_heater_only",
+      "fields": {
+        "nozzle_setpoint_c": 310
+      },
+      "frame": {
+        "id": "0x170",
+        "data": "0136"
+      }
+    },
+    {
       "name": "PRINTER_LAYERFAN_CMD request: full",
+      "message": "PRINTER_LAYERFAN_CMD",
+      "layout": "printer_layerfan_cmd",
+      "fields": {
+        "power": 255
+      },
+      "frame": {
+        "id": "0x173",
+        "data": "FF"
+      }
+    },
+    {
+      "name": "PRINTER_LAYERFAN_CMD request: different bytes",
+      "message": "PRINTER_LAYERFAN_CMD",
+      "layout": "printer_layerfan_cmd",
+      "fields": {
+        "power": 17
+      },
+      "frame": {
+        "id": "0x173",
+        "data": "11"
+      }
+    },
+    {
+      "name": "PRINTER_LAYERFAN_CMD request: largest values",
       "message": "PRINTER_LAYERFAN_CMD",
       "layout": "printer_layerfan_cmd",
       "fields": {
@@ -2011,6 +2491,30 @@
       }
     },
     {
+      "name": "PRINTER_HOTEND_TELEMETRY response: different bytes",
+      "message": "PRINTER_HOTEND_TELEMETRY",
+      "layout": "printer_hotend_telemetry",
+      "fields": {
+        "temperature_c": 4386
+      },
+      "frame": {
+        "id": "0x175",
+        "data": "1122"
+      }
+    },
+    {
+      "name": "PRINTER_HOTEND_TELEMETRY response: largest values",
+      "message": "PRINTER_HOTEND_TELEMETRY",
+      "layout": "printer_hotend_telemetry",
+      "fields": {
+        "temperature_c": 65535
+      },
+      "frame": {
+        "id": "0x175",
+        "data": "FFFF"
+      }
+    },
+    {
       "name": "PRINTER_LAYERFAN_RPM response: 4800 rpm",
       "message": "PRINTER_LAYERFAN_RPM",
       "layout": "printer_layerfan_rpm",
@@ -2023,7 +2527,55 @@
       }
     },
     {
+      "name": "PRINTER_LAYERFAN_RPM response: different bytes",
+      "message": "PRINTER_LAYERFAN_RPM",
+      "layout": "printer_layerfan_rpm",
+      "fields": {
+        "rpm": 4386
+      },
+      "frame": {
+        "id": "0x177",
+        "data": "1122"
+      }
+    },
+    {
+      "name": "PRINTER_LAYERFAN_RPM response: largest values",
+      "message": "PRINTER_LAYERFAN_RPM",
+      "layout": "printer_layerfan_rpm",
+      "fields": {
+        "rpm": 65535
+      },
+      "frame": {
+        "id": "0x177",
+        "data": "FFFF"
+      }
+    },
+    {
       "name": "PRINTER_HOTENDFAN_CMD request: full",
+      "message": "PRINTER_HOTENDFAN_CMD",
+      "layout": "printer_hotendfan_cmd",
+      "fields": {
+        "power": 255
+      },
+      "frame": {
+        "id": "0x178",
+        "data": "FF"
+      }
+    },
+    {
+      "name": "PRINTER_HOTENDFAN_CMD request: different bytes",
+      "message": "PRINTER_HOTENDFAN_CMD",
+      "layout": "printer_hotendfan_cmd",
+      "fields": {
+        "power": 17
+      },
+      "frame": {
+        "id": "0x178",
+        "data": "11"
+      }
+    },
+    {
+      "name": "PRINTER_HOTENDFAN_CMD request: largest values",
       "message": "PRINTER_HOTENDFAN_CMD",
       "layout": "printer_hotendfan_cmd",
       "fields": {
@@ -2047,6 +2599,30 @@
       }
     },
     {
+      "name": "PRINTER_HOTENDFAN_RPM response: different bytes",
+      "message": "PRINTER_HOTENDFAN_RPM",
+      "layout": "printer_hotendfan_rpm",
+      "fields": {
+        "rpm": 4386
+      },
+      "frame": {
+        "id": "0x179",
+        "data": "1122"
+      }
+    },
+    {
+      "name": "PRINTER_HOTENDFAN_RPM response: largest values",
+      "message": "PRINTER_HOTENDFAN_RPM",
+      "layout": "printer_hotendfan_rpm",
+      "fields": {
+        "rpm": 65535
+      },
+      "frame": {
+        "id": "0x179",
+        "data": "FFFF"
+      }
+    },
+    {
       "name": "EXPANSION_SPI_REQ request: three bytes",
       "message": "EXPANSION_SPI_REQ",
       "layout": "expansion_spi_req",
@@ -2056,6 +2632,30 @@
       "frame": {
         "id": "0x180",
         "data": "03010203"
+      }
+    },
+    {
+      "name": "EXPANSION_SPI_REQ request: different bytes",
+      "message": "EXPANSION_SPI_REQ",
+      "layout": "expansion_spi_req",
+      "fields": {
+        "data": "22334455667788"
+      },
+      "frame": {
+        "id": "0x180",
+        "data": "0722334455667788"
+      }
+    },
+    {
+      "name": "EXPANSION_SPI_REQ request: largest values",
+      "message": "EXPANSION_SPI_REQ",
+      "layout": "expansion_spi_req",
+      "fields": {
+        "data": "FFFFFFFFFFFFFF"
+      },
+      "frame": {
+        "id": "0x180",
+        "data": "07FFFFFFFFFFFFFF"
       }
     },
     {
@@ -2071,6 +2671,30 @@
       }
     },
     {
+      "name": "EXPANSION_SPI_RESP response: different bytes",
+      "message": "EXPANSION_SPI_RESP",
+      "layout": "expansion_spi_resp",
+      "fields": {
+        "data": "22334455667788"
+      },
+      "frame": {
+        "id": "0x181",
+        "data": "0722334455667788"
+      }
+    },
+    {
+      "name": "EXPANSION_SPI_RESP response: largest values",
+      "message": "EXPANSION_SPI_RESP",
+      "layout": "expansion_spi_resp",
+      "fields": {
+        "data": "FFFFFFFFFFFFFF"
+      },
+      "frame": {
+        "id": "0x181",
+        "data": "07FFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "EXPANSION_DIAG0_REQ request: empty query",
       "message": "EXPANSION_DIAG0_REQ",
       "layout": "expansion_diag0_req",
@@ -2082,6 +2706,30 @@
     },
     {
       "name": "EXPANSION_DIAG0_RESP response: high",
+      "message": "EXPANSION_DIAG0_RESP",
+      "layout": "expansion_diag0_resp",
+      "fields": {
+        "level": 1
+      },
+      "frame": {
+        "id": "0x183",
+        "data": "01"
+      }
+    },
+    {
+      "name": "EXPANSION_DIAG0_RESP response: different bytes",
+      "message": "EXPANSION_DIAG0_RESP",
+      "layout": "expansion_diag0_resp",
+      "fields": {
+        "level": 1
+      },
+      "frame": {
+        "id": "0x183",
+        "data": "01"
+      }
+    },
+    {
+      "name": "EXPANSION_DIAG0_RESP response: largest values",
       "message": "EXPANSION_DIAG0_RESP",
       "layout": "expansion_diag0_resp",
       "fields": {
@@ -2121,7 +2769,67 @@
       }
     },
     {
+      "name": "FRAM_STATE_RESP response: different bytes",
+      "message": "FRAM_STATE_RESP",
+      "layout": "fram_state_resp",
+      "fields": {
+        "valid": 1,
+        "tool_id": 34,
+        "had_error": 1,
+        "setpoint_c": 17493,
+        "speed": 102,
+        "dir_or_interlock": 1,
+        "fan": 8
+      },
+      "frame": {
+        "id": "0x191",
+        "data": "0122014455660108"
+      }
+    },
+    {
+      "name": "FRAM_STATE_RESP response: largest values",
+      "message": "FRAM_STATE_RESP",
+      "layout": "fram_state_resp",
+      "fields": {
+        "valid": 1,
+        "tool_id": 255,
+        "had_error": 1,
+        "setpoint_c": 65535,
+        "speed": 255,
+        "dir_or_interlock": 1,
+        "fan": 255
+      },
+      "frame": {
+        "id": "0x191",
+        "data": "01FF01FFFFFF01FF"
+      }
+    },
+    {
       "name": "ERASE_FRAM request: erase",
+      "message": "ERASE_FRAM",
+      "layout": "erase_fram",
+      "fields": {
+        "magic": "E3A5E0FF"
+      },
+      "frame": {
+        "id": "0x192",
+        "data": "E3A5E0FF"
+      }
+    },
+    {
+      "name": "ERASE_FRAM request: different bytes",
+      "message": "ERASE_FRAM",
+      "layout": "erase_fram",
+      "fields": {
+        "magic": "E3A5E0FF"
+      },
+      "frame": {
+        "id": "0x192",
+        "data": "E3A5E0FF"
+      }
+    },
+    {
+      "name": "ERASE_FRAM request: largest values",
       "message": "ERASE_FRAM",
       "layout": "erase_fram",
       "fields": {
@@ -2142,6 +2850,30 @@
       "frame": {
         "id": "0x1A0",
         "data": "04"
+      }
+    },
+    {
+      "name": "SET_EXPANSION_TYPE request: different bytes",
+      "message": "SET_EXPANSION_TYPE",
+      "layout": "set_expansion_type",
+      "fields": {
+        "board_type": 6
+      },
+      "frame": {
+        "id": "0x1A0",
+        "data": "06"
+      }
+    },
+    {
+      "name": "SET_EXPANSION_TYPE request: largest values",
+      "message": "SET_EXPANSION_TYPE",
+      "layout": "set_expansion_type",
+      "fields": {
+        "board_type": 6
+      },
+      "frame": {
+        "id": "0x1A0",
+        "data": "06"
       }
     },
     {
@@ -2167,6 +2899,30 @@
       }
     },
     {
+      "name": "EXPANSION_TYPE_RESP response: different bytes",
+      "message": "EXPANSION_TYPE_RESP",
+      "layout": "expansion_type_resp_response",
+      "fields": {
+        "board_type": 17
+      },
+      "frame": {
+        "id": "0x1A1",
+        "data": "11"
+      }
+    },
+    {
+      "name": "EXPANSION_TYPE_RESP response: largest values",
+      "message": "EXPANSION_TYPE_RESP",
+      "layout": "expansion_type_resp_response",
+      "fields": {
+        "board_type": 255
+      },
+      "frame": {
+        "id": "0x1A1",
+        "data": "FF"
+      }
+    },
+    {
       "name": "SET_FREE_TOOL request: thermal inspection",
       "message": "SET_FREE_TOOL",
       "layout": "set_free_tool",
@@ -2176,6 +2932,30 @@
       "frame": {
         "id": "0x1A2",
         "data": "17"
+      }
+    },
+    {
+      "name": "SET_FREE_TOOL request: different bytes",
+      "message": "SET_FREE_TOOL",
+      "layout": "set_free_tool",
+      "fields": {
+        "selection": 17
+      },
+      "frame": {
+        "id": "0x1A2",
+        "data": "11"
+      }
+    },
+    {
+      "name": "SET_FREE_TOOL request: largest values",
+      "message": "SET_FREE_TOOL",
+      "layout": "set_free_tool",
+      "fields": {
+        "selection": 25
+      },
+      "frame": {
+        "id": "0x1A2",
+        "data": "19"
       }
     },
     {
@@ -2202,6 +2982,32 @@
       }
     },
     {
+      "name": "FREE_TOOL_CONFIG_RESP response: different bytes",
+      "message": "FREE_TOOL_CONFIG_RESP",
+      "layout": "free_tool_config_resp_response",
+      "fields": {
+        "jumper_reading": 17,
+        "selection": 8
+      },
+      "frame": {
+        "id": "0x1A3",
+        "data": "1108"
+      }
+    },
+    {
+      "name": "FREE_TOOL_CONFIG_RESP response: largest values",
+      "message": "FREE_TOOL_CONFIG_RESP",
+      "layout": "free_tool_config_resp_response",
+      "fields": {
+        "jumper_reading": 31,
+        "selection": 25
+      },
+      "frame": {
+        "id": "0x1A3",
+        "data": "1F19"
+      }
+    },
+    {
       "name": "SET_DEVICE_SERIAL request: serial 7",
       "message": "SET_DEVICE_SERIAL",
       "layout": "set_device_serial",
@@ -2211,6 +3017,30 @@
       "frame": {
         "id": "0x1A4",
         "data": "07"
+      }
+    },
+    {
+      "name": "SET_DEVICE_SERIAL request: different bytes",
+      "message": "SET_DEVICE_SERIAL",
+      "layout": "set_device_serial",
+      "fields": {
+        "serial": 17
+      },
+      "frame": {
+        "id": "0x1A4",
+        "data": "11"
+      }
+    },
+    {
+      "name": "SET_DEVICE_SERIAL request: largest values",
+      "message": "SET_DEVICE_SERIAL",
+      "layout": "set_device_serial",
+      "fields": {
+        "serial": 255
+      },
+      "frame": {
+        "id": "0x1A4",
+        "data": "FF"
       }
     },
     {
@@ -2237,6 +3067,32 @@
       }
     },
     {
+      "name": "PERIPHERAL_INFO_RESP response: different bytes",
+      "message": "PERIPHERAL_INFO_RESP",
+      "layout": "peripheral_info_resp_response",
+      "fields": {
+        "peripheral_type": 17,
+        "serial": 34
+      },
+      "frame": {
+        "id": "0x1A5",
+        "data": "1122"
+      }
+    },
+    {
+      "name": "PERIPHERAL_INFO_RESP response: largest values",
+      "message": "PERIPHERAL_INFO_RESP",
+      "layout": "peripheral_info_resp_response",
+      "fields": {
+        "peripheral_type": 255,
+        "serial": 255
+      },
+      "frame": {
+        "id": "0x1A5",
+        "data": "FFFF"
+      }
+    },
+    {
       "name": "SET_MLX_VARIANT request: MLX90640",
       "message": "SET_MLX_VARIANT",
       "layout": "set_mlx_variant",
@@ -2246,6 +3102,30 @@
       "frame": {
         "id": "0x1A6",
         "data": "01"
+      }
+    },
+    {
+      "name": "SET_MLX_VARIANT request: different bytes",
+      "message": "SET_MLX_VARIANT",
+      "layout": "set_mlx_variant",
+      "fields": {
+        "variant": 3
+      },
+      "frame": {
+        "id": "0x1A6",
+        "data": "03"
+      }
+    },
+    {
+      "name": "SET_MLX_VARIANT request: largest values",
+      "message": "SET_MLX_VARIANT",
+      "layout": "set_mlx_variant",
+      "fields": {
+        "variant": 3
+      },
+      "frame": {
+        "id": "0x1A6",
+        "data": "03"
       }
     },
     {
@@ -2271,6 +3151,30 @@
       }
     },
     {
+      "name": "MLX_VARIANT_RESP response: different bytes",
+      "message": "MLX_VARIANT_RESP",
+      "layout": "mlx_variant_resp_response",
+      "fields": {
+        "variant": 17
+      },
+      "frame": {
+        "id": "0x1A7",
+        "data": "11"
+      }
+    },
+    {
+      "name": "MLX_VARIANT_RESP response: largest values",
+      "message": "MLX_VARIANT_RESP",
+      "layout": "mlx_variant_resp_response",
+      "fields": {
+        "variant": 255
+      },
+      "frame": {
+        "id": "0x1A7",
+        "data": "FF"
+      }
+    },
+    {
       "name": "BLACKBOX_QUERY request: first chunk",
       "message": "BLACKBOX_QUERY",
       "layout": "blackbox_query",
@@ -2283,6 +3187,30 @@
       }
     },
     {
+      "name": "BLACKBOX_QUERY request: different bytes",
+      "message": "BLACKBOX_QUERY",
+      "layout": "blackbox_query",
+      "fields": {
+        "chunk_index": 17
+      },
+      "frame": {
+        "id": "0x1A8",
+        "data": "11"
+      }
+    },
+    {
+      "name": "BLACKBOX_QUERY request: largest values",
+      "message": "BLACKBOX_QUERY",
+      "layout": "blackbox_query",
+      "fields": {
+        "chunk_index": 21
+      },
+      "frame": {
+        "id": "0x1A8",
+        "data": "15"
+      }
+    },
+    {
       "name": "BLACKBOX_CHUNK response: one of the four frames",
       "message": "BLACKBOX_CHUNK",
       "layout": "blackbox_chunk",
@@ -2292,6 +3220,30 @@
       "frame": {
         "id": "0x1A9",
         "data": "0102030405060708"
+      }
+    },
+    {
+      "name": "BLACKBOX_CHUNK response: different bytes",
+      "message": "BLACKBOX_CHUNK",
+      "layout": "blackbox_chunk",
+      "fields": {
+        "data": "1122334455667788"
+      },
+      "frame": {
+        "id": "0x1A9",
+        "data": "1122334455667788"
+      }
+    },
+    {
+      "name": "BLACKBOX_CHUNK response: largest values",
+      "message": "BLACKBOX_CHUNK",
+      "layout": "blackbox_chunk",
+      "fields": {
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "frame": {
+        "id": "0x1A9",
+        "data": "FFFFFFFFFFFFFFFF"
       }
     },
     {
@@ -2317,6 +3269,36 @@
       "frame": {
         "id": "0x1AB",
         "data": "000200000E100101"
+      }
+    },
+    {
+      "name": "THERMAL_STATS_RESP response: different bytes",
+      "message": "THERMAL_STATS_RESP",
+      "layout": "thermal_stats_resp",
+      "fields": {
+        "fault_count": 4386,
+        "heater_on_seconds": 860116326,
+        "last_fault": 119,
+        "persisted": 0
+      },
+      "frame": {
+        "id": "0x1AB",
+        "data": "1122334455667700"
+      }
+    },
+    {
+      "name": "THERMAL_STATS_RESP response: largest values",
+      "message": "THERMAL_STATS_RESP",
+      "layout": "thermal_stats_resp",
+      "fields": {
+        "fault_count": 65535,
+        "heater_on_seconds": 4294967295,
+        "last_fault": 255,
+        "persisted": 1
+      },
+      "frame": {
+        "id": "0x1AB",
+        "data": "FFFFFFFFFFFFFF01"
       }
     },
     {
@@ -2348,6 +3330,34 @@
       }
     },
     {
+      "name": "SET_MULTINODE request: different bytes",
+      "message": "SET_MULTINODE",
+      "layout": "set_multinode",
+      "fields": {
+        "magic": "4D4E4F44",
+        "enable": 1,
+        "instance": 102
+      },
+      "frame": {
+        "id": "0x1AC",
+        "data": "4D4E4F440166"
+      }
+    },
+    {
+      "name": "SET_MULTINODE request: largest values",
+      "message": "SET_MULTINODE",
+      "layout": "set_multinode",
+      "fields": {
+        "magic": "4D4E4F44",
+        "enable": 1,
+        "instance": 255
+      },
+      "frame": {
+        "id": "0x1AC",
+        "data": "4D4E4F4401FF"
+      }
+    },
+    {
       "name": "MULTINODE_CONFIG_RESP request: empty query",
       "message": "MULTINODE_CONFIG_RESP",
       "layout": "multinode_config_resp_request",
@@ -2370,6 +3380,36 @@
       "frame": {
         "id": "0x1AD",
         "data": "01000005"
+      }
+    },
+    {
+      "name": "MULTINODE_CONFIG_RESP response: different bytes",
+      "message": "MULTINODE_CONFIG_RESP",
+      "layout": "multinode_config_resp_response",
+      "fields": {
+        "stored": 1,
+        "running": 0,
+        "instance": 51,
+        "address": 4
+      },
+      "frame": {
+        "id": "0x1AD",
+        "data": "01003304"
+      }
+    },
+    {
+      "name": "MULTINODE_CONFIG_RESP response: largest values",
+      "message": "MULTINODE_CONFIG_RESP",
+      "layout": "multinode_config_resp_response",
+      "fields": {
+        "stored": 1,
+        "running": 1,
+        "instance": 255,
+        "address": 31
+      },
+      "frame": {
+        "id": "0x1AD",
+        "data": "0101FF1F"
       }
     },
     {
@@ -2399,6 +3439,32 @@
       }
     },
     {
+      "name": "SET_FEATURES request: different bytes",
+      "message": "SET_FEATURES",
+      "layout": "set_features_request",
+      "fields": {
+        "magic": "46454154",
+        "features": 85
+      },
+      "frame": {
+        "id": "0x1AE",
+        "data": "4645415455"
+      }
+    },
+    {
+      "name": "SET_FEATURES request: largest values",
+      "message": "SET_FEATURES",
+      "layout": "set_features_request",
+      "fields": {
+        "magic": "46454154",
+        "features": 255
+      },
+      "frame": {
+        "id": "0x1AE",
+        "data": "46454154FF"
+      }
+    },
+    {
       "name": "SET_FEATURES request extended: watchdog on, only the host feeds it",
       "message": "SET_FEATURES",
       "layout": "set_features_request_extended",
@@ -2410,6 +3476,34 @@
       "frame": {
         "id": "0x1AE",
         "data": "464541542001"
+      }
+    },
+    {
+      "name": "SET_FEATURES request extended: different bytes",
+      "message": "SET_FEATURES",
+      "layout": "set_features_request_extended",
+      "fields": {
+        "magic": "46454154",
+        "features": 85,
+        "features_ext": 102
+      },
+      "frame": {
+        "id": "0x1AE",
+        "data": "464541545566"
+      }
+    },
+    {
+      "name": "SET_FEATURES request extended: largest values",
+      "message": "SET_FEATURES",
+      "layout": "set_features_request_extended",
+      "fields": {
+        "magic": "46454154",
+        "features": 255,
+        "features_ext": 255
+      },
+      "frame": {
+        "id": "0x1AE",
+        "data": "46454154FFFF"
       }
     },
     {
@@ -2443,6 +3537,36 @@
       }
     },
     {
+      "name": "SET_FEATURES request estop_timeout: different bytes",
+      "message": "SET_FEATURES",
+      "layout": "set_features_request_estop_timeout",
+      "fields": {
+        "magic": "46454154",
+        "features": 85,
+        "features_ext": 102,
+        "estop_timeout_ms": 412
+      },
+      "frame": {
+        "id": "0x1AE",
+        "data": "464541545566019C"
+      }
+    },
+    {
+      "name": "SET_FEATURES request estop_timeout: largest values",
+      "message": "SET_FEATURES",
+      "layout": "set_features_request_estop_timeout",
+      "fields": {
+        "magic": "46454154",
+        "features": 255,
+        "features_ext": 255,
+        "estop_timeout_ms": 500
+      },
+      "frame": {
+        "id": "0x1AE",
+        "data": "46454154FFFF01F4"
+      }
+    },
+    {
       "name": "FEATURES_RESP request: empty query",
       "message": "FEATURES_RESP",
       "layout": "features_resp_request",
@@ -2454,6 +3578,30 @@
     },
     {
       "name": "FEATURES_RESP request extended: extended query",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_request_extended",
+      "fields": {
+        "format": "02"
+      },
+      "frame": {
+        "id": "0x1AF",
+        "data": "02"
+      }
+    },
+    {
+      "name": "FEATURES_RESP request extended: different bytes",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_request_extended",
+      "fields": {
+        "format": "02"
+      },
+      "frame": {
+        "id": "0x1AF",
+        "data": "02"
+      }
+    },
+    {
+      "name": "FEATURES_RESP request extended: largest values",
       "message": "FEATURES_RESP",
       "layout": "features_resp_request_extended",
       "fields": {
@@ -2477,7 +3625,55 @@
       }
     },
     {
+      "name": "FEATURES_RESP request estop_timeout: different bytes",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_request_estop_timeout",
+      "fields": {
+        "format": "03"
+      },
+      "frame": {
+        "id": "0x1AF",
+        "data": "03"
+      }
+    },
+    {
+      "name": "FEATURES_RESP request estop_timeout: largest values",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_request_estop_timeout",
+      "fields": {
+        "format": "03"
+      },
+      "frame": {
+        "id": "0x1AF",
+        "data": "03"
+      }
+    },
+    {
       "name": "FEATURES_RESP request estop_timeout_stored: ask the stored value",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_request_estop_timeout_stored",
+      "fields": {
+        "format": "04"
+      },
+      "frame": {
+        "id": "0x1AF",
+        "data": "04"
+      }
+    },
+    {
+      "name": "FEATURES_RESP request estop_timeout_stored: different bytes",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_request_estop_timeout_stored",
+      "fields": {
+        "format": "04"
+      },
+      "frame": {
+        "id": "0x1AF",
+        "data": "04"
+      }
+    },
+    {
+      "name": "FEATURES_RESP request estop_timeout_stored: largest values",
       "message": "FEATURES_RESP",
       "layout": "features_resp_request_estop_timeout_stored",
       "fields": {
@@ -2503,6 +3699,34 @@
       }
     },
     {
+      "name": "FEATURES_RESP response: different bytes",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_response",
+      "fields": {
+        "stored": 17,
+        "running": 34,
+        "supported": 51
+      },
+      "frame": {
+        "id": "0x1AF",
+        "data": "112233"
+      }
+    },
+    {
+      "name": "FEATURES_RESP response: largest values",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_response",
+      "fields": {
+        "stored": 255,
+        "running": 255,
+        "supported": 255
+      },
+      "frame": {
+        "id": "0x1AF",
+        "data": "FFFFFF"
+      }
+    },
+    {
       "name": "FEATURES_RESP response extended: watchdog and host-only stored, not yet running",
       "message": "FEATURES_RESP",
       "layout": "features_resp_response_extended",
@@ -2517,6 +3741,40 @@
       "frame": {
         "id": "0x1AF",
         "data": "2000FF010001"
+      }
+    },
+    {
+      "name": "FEATURES_RESP response extended: different bytes",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_response_extended",
+      "fields": {
+        "stored": 17,
+        "running": 34,
+        "supported": 51,
+        "stored_ext": 68,
+        "running_ext": 85,
+        "supported_ext": 102
+      },
+      "frame": {
+        "id": "0x1AF",
+        "data": "112233445566"
+      }
+    },
+    {
+      "name": "FEATURES_RESP response extended: largest values",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_response_extended",
+      "fields": {
+        "stored": 255,
+        "running": 255,
+        "supported": 255,
+        "stored_ext": 255,
+        "running_ext": 255,
+        "supported_ext": 255
+      },
+      "frame": {
+        "id": "0x1AF",
+        "data": "FFFFFFFFFFFF"
       }
     },
     {
@@ -2538,6 +3796,42 @@
       }
     },
     {
+      "name": "FEATURES_RESP response estop_timeout: different bytes",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_response_estop_timeout",
+      "fields": {
+        "stored": 17,
+        "running": 34,
+        "supported": 51,
+        "stored_ext": 68,
+        "running_ext": 85,
+        "supported_ext": 102,
+        "estop_timeout_ms": 30472
+      },
+      "frame": {
+        "id": "0x1AF",
+        "data": "1122334455667708"
+      }
+    },
+    {
+      "name": "FEATURES_RESP response estop_timeout: largest values",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_response_estop_timeout",
+      "fields": {
+        "stored": 255,
+        "running": 255,
+        "supported": 255,
+        "stored_ext": 255,
+        "running_ext": 255,
+        "supported_ext": 255,
+        "estop_timeout_ms": 65535
+      },
+      "frame": {
+        "id": "0x1AF",
+        "data": "FFFFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "ELECTROMAGNET_CMD request: energise",
       "message": "ELECTROMAGNET_CMD",
       "layout": "electromagnet_cmd",
@@ -2550,7 +3844,55 @@
       }
     },
     {
+      "name": "ELECTROMAGNET_CMD request: different bytes",
+      "message": "ELECTROMAGNET_CMD",
+      "layout": "electromagnet_cmd",
+      "fields": {
+        "coil": 1
+      },
+      "frame": {
+        "id": "0x1B0",
+        "data": "01"
+      }
+    },
+    {
+      "name": "ELECTROMAGNET_CMD request: largest values",
+      "message": "ELECTROMAGNET_CMD",
+      "layout": "electromagnet_cmd",
+      "fields": {
+        "coil": 1
+      },
+      "frame": {
+        "id": "0x1B0",
+        "data": "01"
+      }
+    },
+    {
       "name": "CLEAR_ERROR request: clear",
+      "message": "CLEAR_ERROR",
+      "layout": "clear_error",
+      "fields": {
+        "magic": "434C4552"
+      },
+      "frame": {
+        "id": "0x1B2",
+        "data": "434C4552"
+      }
+    },
+    {
+      "name": "CLEAR_ERROR request: different bytes",
+      "message": "CLEAR_ERROR",
+      "layout": "clear_error",
+      "fields": {
+        "magic": "434C4552"
+      },
+      "frame": {
+        "id": "0x1B2",
+        "data": "434C4552"
+      }
+    },
+    {
+      "name": "CLEAR_ERROR request: largest values",
       "message": "CLEAR_ERROR",
       "layout": "clear_error",
       "fields": {
@@ -2577,6 +3919,42 @@
       "frame": {
         "id": "0x1B8",
         "data": "0000001007410CE4"
+      }
+    },
+    {
+      "name": "HEALTH_PROFILE response: different bytes",
+      "message": "HEALTH_PROFILE",
+      "layout": "health_profile",
+      "fields": {
+        "tec": 17,
+        "rec": 34,
+        "bus_off_count": 51,
+        "hsi_trim": 68,
+        "loop_max_ms": 85,
+        "mcu_temp_plus_40": 102,
+        "vdda_mv": 30472
+      },
+      "frame": {
+        "id": "0x1B8",
+        "data": "1122334455667708"
+      }
+    },
+    {
+      "name": "HEALTH_PROFILE response: largest values",
+      "message": "HEALTH_PROFILE",
+      "layout": "health_profile",
+      "fields": {
+        "tec": 255,
+        "rec": 255,
+        "bus_off_count": 255,
+        "hsi_trim": 255,
+        "loop_max_ms": 255,
+        "mcu_temp_plus_40": 255,
+        "vdda_mv": 65535
+      },
+      "frame": {
+        "id": "0x1B8",
+        "data": "FFFFFFFFFFFFFFFF"
       }
     },
     {
@@ -2610,6 +3988,36 @@
       }
     },
     {
+      "name": "PID_CONFIG request: different bytes",
+      "message": "PID_CONFIG",
+      "layout": "pid_config",
+      "fields": {
+        "kp_x100": 4386,
+        "ki_x100": 13124,
+        "kd_x100": 21862,
+        "action": 3
+      },
+      "frame": {
+        "id": "0x1B9",
+        "data": "11223344556603"
+      }
+    },
+    {
+      "name": "PID_CONFIG request: largest values",
+      "message": "PID_CONFIG",
+      "layout": "pid_config",
+      "fields": {
+        "kp_x100": 65535,
+        "ki_x100": 65535,
+        "kd_x100": 65535,
+        "action": 3
+      },
+      "frame": {
+        "id": "0x1B9",
+        "data": "FFFFFFFFFFFF03"
+      }
+    },
+    {
       "name": "PID_STATE_RESP request: empty query",
       "message": "PID_STATE_RESP",
       "layout": "pid_state_resp_request",
@@ -2636,6 +4044,38 @@
       }
     },
     {
+      "name": "PID_STATE_RESP response: different bytes",
+      "message": "PID_STATE_RESP",
+      "layout": "pid_state_resp_response",
+      "fields": {
+        "kp_x100": 4386,
+        "ki_x100": 13124,
+        "kd_x100": 21862,
+        "state": 119,
+        "duty_percent": 8
+      },
+      "frame": {
+        "id": "0x1BA",
+        "data": "1122334455667708"
+      }
+    },
+    {
+      "name": "PID_STATE_RESP response: largest values",
+      "message": "PID_STATE_RESP",
+      "layout": "pid_state_resp_response",
+      "fields": {
+        "kp_x100": 65535,
+        "ki_x100": 65535,
+        "kd_x100": 65535,
+        "state": 255,
+        "duty_percent": 100
+      },
+      "frame": {
+        "id": "0x1BA",
+        "data": "FFFFFFFFFFFFFF64"
+      }
+    },
+    {
       "name": "HEALTH_INFO response: board running 0.4.4 for one hour after a power-on, on a 1 Mbit/s bus",
       "message": "HEALTH_INFO",
       "layout": "health_info",
@@ -2654,7 +4094,67 @@
       }
     },
     {
+      "name": "HEALTH_INFO response: different bytes",
+      "message": "HEALTH_INFO",
+      "layout": "health_info",
+      "fields": {
+        "protocol_version": 17,
+        "reset_cause": 34,
+        "fw_minor": 51,
+        "fw_patch": 68,
+        "fw_build": 85,
+        "bus_rate_code": 102,
+        "uptime_s": 30472
+      },
+      "frame": {
+        "id": "0x1BB",
+        "data": "1122334455667708"
+      }
+    },
+    {
+      "name": "HEALTH_INFO response: largest values",
+      "message": "HEALTH_INFO",
+      "layout": "health_info",
+      "fields": {
+        "protocol_version": 255,
+        "reset_cause": 255,
+        "fw_minor": 255,
+        "fw_patch": 255,
+        "fw_build": 255,
+        "bus_rate_code": 255,
+        "uptime_s": 65535
+      },
+      "frame": {
+        "id": "0x1BB",
+        "data": "FFFFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "CRASH_DUMP_QUERY request: read the capture",
+      "message": "CRASH_DUMP_QUERY",
+      "layout": "crash_dump_query",
+      "fields": {
+        "operation": 0
+      },
+      "frame": {
+        "id": "0x1BC",
+        "data": "00"
+      }
+    },
+    {
+      "name": "CRASH_DUMP_QUERY request: different bytes",
+      "message": "CRASH_DUMP_QUERY",
+      "layout": "crash_dump_query",
+      "fields": {
+        "operation": 0
+      },
+      "frame": {
+        "id": "0x1BC",
+        "data": "00"
+      }
+    },
+    {
+      "name": "CRASH_DUMP_QUERY request: largest values",
       "message": "CRASH_DUMP_QUERY",
       "layout": "crash_dump_query",
       "fields": {
@@ -2678,6 +4178,30 @@
       }
     },
     {
+      "name": "CRASH_DUMP_RESP response: different bytes",
+      "message": "CRASH_DUMP_RESP",
+      "layout": "crash_dump_resp",
+      "fields": {
+        "data": "1122334455667788"
+      },
+      "frame": {
+        "id": "0x1BD",
+        "data": "1122334455667788"
+      }
+    },
+    {
+      "name": "CRASH_DUMP_RESP response: largest values",
+      "message": "CRASH_DUMP_RESP",
+      "layout": "crash_dump_resp",
+      "fields": {
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "frame": {
+        "id": "0x1BD",
+        "data": "FFFFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "SPOT_WELD_CMD request: 100 ms pulse",
       "message": "SPOT_WELD_CMD",
       "layout": "spot_weld_cmd",
@@ -2691,6 +4215,32 @@
       }
     },
     {
+      "name": "SPOT_WELD_CMD request: different bytes",
+      "message": "SPOT_WELD_CMD",
+      "layout": "spot_weld_cmd",
+      "fields": {
+        "fire": 1,
+        "duration_ms": 756
+      },
+      "frame": {
+        "id": "0x1C0",
+        "data": "0102F4"
+      }
+    },
+    {
+      "name": "SPOT_WELD_CMD request: largest values",
+      "message": "SPOT_WELD_CMD",
+      "layout": "spot_weld_cmd",
+      "fields": {
+        "fire": 1,
+        "duration_ms": 2000
+      },
+      "frame": {
+        "id": "0x1C0",
+        "data": "0107D0"
+      }
+    },
+    {
       "name": "UV_CURING_CMD request: half",
       "message": "UV_CURING_CMD",
       "layout": "uv_curing_cmd",
@@ -2700,6 +4250,30 @@
       "frame": {
         "id": "0x1D0",
         "data": "80"
+      }
+    },
+    {
+      "name": "UV_CURING_CMD request: different bytes",
+      "message": "UV_CURING_CMD",
+      "layout": "uv_curing_cmd",
+      "fields": {
+        "duty": 17
+      },
+      "frame": {
+        "id": "0x1D0",
+        "data": "11"
+      }
+    },
+    {
+      "name": "UV_CURING_CMD request: largest values",
+      "message": "UV_CURING_CMD",
+      "layout": "uv_curing_cmd",
+      "fields": {
+        "duty": 255
+      },
+      "frame": {
+        "id": "0x1D0",
+        "data": "FF"
       }
     },
     {
@@ -2716,6 +4290,32 @@
       }
     },
     {
+      "name": "HOTAIR_CMD request: different bytes",
+      "message": "HOTAIR_CMD",
+      "layout": "hotair_cmd",
+      "fields": {
+        "setpoint_c": 372,
+        "blower_duty": 51
+      },
+      "frame": {
+        "id": "0x1E0",
+        "data": "017433"
+      }
+    },
+    {
+      "name": "HOTAIR_CMD request: largest values",
+      "message": "HOTAIR_CMD",
+      "layout": "hotair_cmd",
+      "fields": {
+        "setpoint_c": 445,
+        "blower_duty": 255
+      },
+      "frame": {
+        "id": "0x1E0",
+        "data": "01BDFF"
+      }
+    },
+    {
       "name": "CRIMPING_CMD request: forward 500 steps",
       "message": "CRIMPING_CMD",
       "layout": "crimping_cmd",
@@ -2726,6 +4326,32 @@
       "frame": {
         "id": "0x1F0",
         "data": "01000001F4"
+      }
+    },
+    {
+      "name": "CRIMPING_CMD request: different bytes",
+      "message": "CRIMPING_CMD",
+      "layout": "crimping_cmd",
+      "fields": {
+        "direction": 0,
+        "steps": 573785173
+      },
+      "frame": {
+        "id": "0x1F0",
+        "data": "0022334455"
+      }
+    },
+    {
+      "name": "CRIMPING_CMD request: largest values",
+      "message": "CRIMPING_CMD",
+      "layout": "crimping_cmd",
+      "fields": {
+        "direction": 1,
+        "steps": 4294967295
+      },
+      "frame": {
+        "id": "0x1F0",
+        "data": "01FFFFFFFF"
       }
     },
     {
@@ -2742,7 +4368,57 @@
       }
     },
     {
+      "name": "ULTRASONIC_WELD_CMD request: different bytes",
+      "message": "ULTRASONIC_WELD_CMD",
+      "layout": "ultrasonic_weld_cmd",
+      "fields": {
+        "fire": 1,
+        "duration_ms": 756
+      },
+      "frame": {
+        "id": "0x200",
+        "data": "0102F4"
+      }
+    },
+    {
+      "name": "ULTRASONIC_WELD_CMD request: largest values",
+      "message": "ULTRASONIC_WELD_CMD",
+      "layout": "ultrasonic_weld_cmd",
+      "fields": {
+        "fire": 1,
+        "duration_ms": 2000
+      },
+      "frame": {
+        "id": "0x200",
+        "data": "0107D0"
+      }
+    },
+    {
       "name": "SLAVE_ENTER_BOOTLOADER request: enter",
+      "message": "SLAVE_ENTER_BOOTLOADER",
+      "layout": "slave_enter_bootloader",
+      "fields": {
+        "magic": "B0071D5A"
+      },
+      "frame": {
+        "id": "0x210",
+        "data": "B0071D5A"
+      }
+    },
+    {
+      "name": "SLAVE_ENTER_BOOTLOADER request: different bytes",
+      "message": "SLAVE_ENTER_BOOTLOADER",
+      "layout": "slave_enter_bootloader",
+      "fields": {
+        "magic": "B0071D5A"
+      },
+      "frame": {
+        "id": "0x210",
+        "data": "B0071D5A"
+      }
+    },
+    {
+      "name": "SLAVE_ENTER_BOOTLOADER request: largest values",
       "message": "SLAVE_ENTER_BOOTLOADER",
       "layout": "slave_enter_bootloader",
       "fields": {
@@ -2767,6 +4443,32 @@
       }
     },
     {
+      "name": "SLAVE_START_UPDATE request: different bytes",
+      "message": "SLAVE_START_UPDATE",
+      "layout": "slave_start_update",
+      "fields": {
+        "total_size": 287454020,
+        "hardware_id": 1432778504
+      },
+      "frame": {
+        "id": "0x211",
+        "data": "1122334455667708"
+      }
+    },
+    {
+      "name": "SLAVE_START_UPDATE request: largest values",
+      "message": "SLAVE_START_UPDATE",
+      "layout": "slave_start_update",
+      "fields": {
+        "total_size": 4294967295,
+        "hardware_id": 4294967295
+      },
+      "frame": {
+        "id": "0x211",
+        "data": "FFFFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "SLAVE_DIGEST_CHUNK request: first of four",
       "message": "SLAVE_DIGEST_CHUNK",
       "layout": "slave_digest_chunk",
@@ -2776,6 +4478,30 @@
       "frame": {
         "id": "0x212",
         "data": "0001020304050607"
+      }
+    },
+    {
+      "name": "SLAVE_DIGEST_CHUNK request: different bytes",
+      "message": "SLAVE_DIGEST_CHUNK",
+      "layout": "slave_digest_chunk",
+      "fields": {
+        "digest_part": "1122334455667788"
+      },
+      "frame": {
+        "id": "0x212",
+        "data": "1122334455667788"
+      }
+    },
+    {
+      "name": "SLAVE_DIGEST_CHUNK request: largest values",
+      "message": "SLAVE_DIGEST_CHUNK",
+      "layout": "slave_digest_chunk",
+      "fields": {
+        "digest_part": "FFFFFFFFFFFFFFFF"
+      },
+      "frame": {
+        "id": "0x212",
+        "data": "FFFFFFFFFFFFFFFF"
       }
     },
     {
@@ -2791,6 +4517,30 @@
       }
     },
     {
+      "name": "SLAVE_DATA request: different bytes",
+      "message": "SLAVE_DATA",
+      "layout": "slave_data",
+      "fields": {
+        "data": "11223344556677"
+      },
+      "frame": {
+        "id": "0x213",
+        "data": "11223344556677"
+      }
+    },
+    {
+      "name": "SLAVE_DATA request: largest values",
+      "message": "SLAVE_DATA",
+      "layout": "slave_data",
+      "fields": {
+        "data": "FFFFFFFFFFFFFF"
+      },
+      "frame": {
+        "id": "0x213",
+        "data": "FFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "SLAVE_END_UPDATE request: 0.2.0",
       "message": "SLAVE_END_UPDATE",
       "layout": "slave_end_update",
@@ -2802,6 +4552,34 @@
       "frame": {
         "id": "0x214",
         "data": "1234567800000002"
+      }
+    },
+    {
+      "name": "SLAVE_END_UPDATE request: different bytes",
+      "message": "SLAVE_END_UPDATE",
+      "layout": "slave_end_update",
+      "fields": {
+        "crc32": 287454020,
+        "version_major": 21862,
+        "version_minor_field": 30472
+      },
+      "frame": {
+        "id": "0x214",
+        "data": "1122334455667708"
+      }
+    },
+    {
+      "name": "SLAVE_END_UPDATE request: largest values",
+      "message": "SLAVE_END_UPDATE",
+      "layout": "slave_end_update",
+      "fields": {
+        "crc32": 4294967295,
+        "version_major": 65535,
+        "version_minor_field": 65535
+      },
+      "frame": {
+        "id": "0x214",
+        "data": "FFFFFFFFFFFFFFFF"
       }
     },
     {
@@ -2827,6 +4605,30 @@
       }
     },
     {
+      "name": "SLAVE_STATUS response: different bytes",
+      "message": "SLAVE_STATUS",
+      "layout": "slave_status_response",
+      "fields": {
+        "status": 17
+      },
+      "frame": {
+        "id": "0x215",
+        "data": "11"
+      }
+    },
+    {
+      "name": "SLAVE_STATUS response: largest values",
+      "message": "SLAVE_STATUS",
+      "layout": "slave_status_response",
+      "fields": {
+        "status": 255
+      },
+      "frame": {
+        "id": "0x215",
+        "data": "FF"
+      }
+    },
+    {
       "name": "SLAVE_PROGRESS request: empty query",
       "message": "SLAVE_PROGRESS",
       "layout": "slave_progress_request",
@@ -2846,6 +4648,30 @@
       "frame": {
         "id": "0x216",
         "data": "32"
+      }
+    },
+    {
+      "name": "SLAVE_PROGRESS response: different bytes",
+      "message": "SLAVE_PROGRESS",
+      "layout": "slave_progress_response",
+      "fields": {
+        "progress": 17
+      },
+      "frame": {
+        "id": "0x216",
+        "data": "11"
+      }
+    },
+    {
+      "name": "SLAVE_PROGRESS response: largest values",
+      "message": "SLAVE_PROGRESS",
+      "layout": "slave_progress_response",
+      "fields": {
+        "progress": 255
+      },
+      "frame": {
+        "id": "0x216",
+        "data": "FF"
       }
     },
     {
@@ -2871,6 +4697,36 @@
       "frame": {
         "id": "0x217",
         "data": "010303CB01000000"
+      }
+    },
+    {
+      "name": "SLAVE_VERSION_RESP_1 response: different bytes",
+      "message": "SLAVE_VERSION_RESP_1",
+      "layout": "slave_version_resp_1_response",
+      "fields": {
+        "responder": 17,
+        "hardware_id": 573785173,
+        "version_major": 26231,
+        "version_minor_high": 8
+      },
+      "frame": {
+        "id": "0x217",
+        "data": "1122334455667708"
+      }
+    },
+    {
+      "name": "SLAVE_VERSION_RESP_1 response: largest values",
+      "message": "SLAVE_VERSION_RESP_1",
+      "layout": "slave_version_resp_1_response",
+      "fields": {
+        "responder": 255,
+        "hardware_id": 4294967295,
+        "version_major": 65535,
+        "version_minor_high": 255
+      },
+      "frame": {
+        "id": "0x217",
+        "data": "FFFFFFFFFFFFFFFF"
       }
     },
     {
@@ -2903,6 +4759,38 @@
       }
     },
     {
+      "name": "SLAVE_VERSION_RESP_2 response: different bytes",
+      "message": "SLAVE_VERSION_RESP_2",
+      "layout": "slave_version_resp_2",
+      "fields": {
+        "version_minor_low": 17,
+        "bootloader_major": 34,
+        "app_patch": 51,
+        "bootloader_minor": 68,
+        "bootloader_patch": 85
+      },
+      "frame": {
+        "id": "0x218",
+        "data": "1122334455"
+      }
+    },
+    {
+      "name": "SLAVE_VERSION_RESP_2 response: largest values",
+      "message": "SLAVE_VERSION_RESP_2",
+      "layout": "slave_version_resp_2",
+      "fields": {
+        "version_minor_low": 255,
+        "bootloader_major": 255,
+        "app_patch": 255,
+        "bootloader_minor": 255,
+        "bootloader_patch": 255
+      },
+      "frame": {
+        "id": "0x218",
+        "data": "FFFFFFFFFF"
+      }
+    },
+    {
       "name": "SLAVE_VERIFY_FAIL_REASON request: empty query",
       "message": "SLAVE_VERIFY_FAIL_REASON",
       "layout": "slave_verify_fail_reason_request",
@@ -2925,6 +4813,30 @@
       }
     },
     {
+      "name": "SLAVE_VERIFY_FAIL_REASON response: different bytes",
+      "message": "SLAVE_VERIFY_FAIL_REASON",
+      "layout": "slave_verify_fail_reason_response",
+      "fields": {
+        "reason": 17
+      },
+      "frame": {
+        "id": "0x219",
+        "data": "11"
+      }
+    },
+    {
+      "name": "SLAVE_VERIFY_FAIL_REASON response: largest values",
+      "message": "SLAVE_VERIFY_FAIL_REASON",
+      "layout": "slave_verify_fail_reason_response",
+      "fields": {
+        "reason": 255
+      },
+      "frame": {
+        "id": "0x219",
+        "data": "FF"
+      }
+    },
+    {
       "name": "SLAVE_RECORD_CHUNK request: first chunk",
       "message": "SLAVE_RECORD_CHUNK",
       "layout": "slave_record_chunk",
@@ -2935,6 +4847,32 @@
       "frame": {
         "id": "0x21A",
         "data": "0000000000000000"
+      }
+    },
+    {
+      "name": "SLAVE_RECORD_CHUNK request: different bytes",
+      "message": "SLAVE_RECORD_CHUNK",
+      "layout": "slave_record_chunk",
+      "fields": {
+        "index": 6,
+        "data": "22334455667788"
+      },
+      "frame": {
+        "id": "0x21A",
+        "data": "0622334455667788"
+      }
+    },
+    {
+      "name": "SLAVE_RECORD_CHUNK request: largest values",
+      "message": "SLAVE_RECORD_CHUNK",
+      "layout": "slave_record_chunk",
+      "fields": {
+        "index": 10,
+        "data": "FFFFFFFFFFFFFF"
+      },
+      "frame": {
+        "id": "0x21A",
+        "data": "0AFFFFFFFFFFFFFF"
       }
     },
     {
@@ -2951,6 +4889,32 @@
       }
     },
     {
+      "name": "SLAVE_REG_WRITE request: different bytes",
+      "message": "SLAVE_REG_WRITE",
+      "layout": "slave_reg_write",
+      "fields": {
+        "register": 17,
+        "payload": "22334455667788"
+      },
+      "frame": {
+        "id": "0x220",
+        "data": "1122334455667788"
+      }
+    },
+    {
+      "name": "SLAVE_REG_WRITE request: largest values",
+      "message": "SLAVE_REG_WRITE",
+      "layout": "slave_reg_write",
+      "fields": {
+        "register": 255,
+        "payload": "FFFFFFFFFFFFFF"
+      },
+      "frame": {
+        "id": "0x220",
+        "data": "FFFFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "SLAVE_REG_READ request: read two bytes of register 0x22",
       "message": "SLAVE_REG_READ",
       "layout": "slave_reg_read_request",
@@ -2964,6 +4928,32 @@
       }
     },
     {
+      "name": "SLAVE_REG_READ request: different bytes",
+      "message": "SLAVE_REG_READ",
+      "layout": "slave_reg_read_request",
+      "fields": {
+        "register": 17,
+        "length": 3
+      },
+      "frame": {
+        "id": "0x221",
+        "data": "1103"
+      }
+    },
+    {
+      "name": "SLAVE_REG_READ request: largest values",
+      "message": "SLAVE_REG_READ",
+      "layout": "slave_reg_read_request",
+      "fields": {
+        "register": 255,
+        "length": 8
+      },
+      "frame": {
+        "id": "0x221",
+        "data": "FF08"
+      }
+    },
+    {
       "name": "SLAVE_REG_READ response: two bytes",
       "message": "SLAVE_REG_READ",
       "layout": "slave_reg_read_response",
@@ -2973,6 +4963,30 @@
       "frame": {
         "id": "0x221",
         "data": "1234"
+      }
+    },
+    {
+      "name": "SLAVE_REG_READ response: different bytes",
+      "message": "SLAVE_REG_READ",
+      "layout": "slave_reg_read_response",
+      "fields": {
+        "data": "11223344556677"
+      },
+      "frame": {
+        "id": "0x221",
+        "data": "11223344556677"
+      }
+    },
+    {
+      "name": "SLAVE_REG_READ response: largest values",
+      "message": "SLAVE_REG_READ",
+      "layout": "slave_reg_read_response",
+      "fields": {
+        "data": "FFFFFFFFFFFFFF"
+      },
+      "frame": {
+        "id": "0x221",
+        "data": "FFFFFFFFFFFFFF"
       }
     },
     {
@@ -3003,6 +5017,34 @@
       }
     },
     {
+      "name": "SLAVE_APP_PATCH response: different bytes",
+      "message": "SLAVE_APP_PATCH",
+      "layout": "slave_app_patch",
+      "fields": {
+        "register": 17,
+        "patch": 34,
+        "minor_low": 51
+      },
+      "frame": {
+        "id": "0x222",
+        "data": "112233"
+      }
+    },
+    {
+      "name": "SLAVE_APP_PATCH response: largest values",
+      "message": "SLAVE_APP_PATCH",
+      "layout": "slave_app_patch",
+      "fields": {
+        "register": 255,
+        "patch": 127,
+        "minor_low": 255
+      },
+      "frame": {
+        "id": "0x222",
+        "data": "FF7FFF"
+      }
+    },
+    {
       "name": "PASTE_JETTING_CONFIG request: channel 1 at 1 kHz",
       "message": "PASTE_JETTING_CONFIG",
       "layout": "paste_jetting_config",
@@ -3013,6 +5055,32 @@
       "frame": {
         "id": "0x230",
         "data": "0103E8"
+      }
+    },
+    {
+      "name": "PASTE_JETTING_CONFIG request: different bytes",
+      "message": "PASTE_JETTING_CONFIG",
+      "layout": "paste_jetting_config",
+      "fields": {
+        "channel": 1,
+        "frequency_hz": 8755
+      },
+      "frame": {
+        "id": "0x230",
+        "data": "012233"
+      }
+    },
+    {
+      "name": "PASTE_JETTING_CONFIG request: largest values",
+      "message": "PASTE_JETTING_CONFIG",
+      "layout": "paste_jetting_config",
+      "fields": {
+        "channel": 3,
+        "frequency_hz": 65535
+      },
+      "frame": {
+        "id": "0x230",
+        "data": "03FFFF"
       }
     },
     {
@@ -3030,6 +5098,34 @@
       }
     },
     {
+      "name": "PASTE_JETTING_PULSE request: different bytes",
+      "message": "PASTE_JETTING_PULSE",
+      "layout": "paste_jetting_pulse",
+      "fields": {
+        "channel": 1,
+        "duty_percent": 34,
+        "duration_ms": 51
+      },
+      "frame": {
+        "id": "0x231",
+        "data": "012233"
+      }
+    },
+    {
+      "name": "PASTE_JETTING_PULSE request: largest values",
+      "message": "PASTE_JETTING_PULSE",
+      "layout": "paste_jetting_pulse",
+      "fields": {
+        "channel": 3,
+        "duty_percent": 100,
+        "duration_ms": 255
+      },
+      "frame": {
+        "id": "0x231",
+        "data": "0364FF"
+      }
+    },
+    {
       "name": "ADS1115_CONFIG request: config register",
       "message": "ADS1115_CONFIG",
       "layout": "ads1115_config",
@@ -3039,6 +5135,30 @@
       "frame": {
         "id": "0x240",
         "data": "8583"
+      }
+    },
+    {
+      "name": "ADS1115_CONFIG request: different bytes",
+      "message": "ADS1115_CONFIG",
+      "layout": "ads1115_config",
+      "fields": {
+        "config": 4386
+      },
+      "frame": {
+        "id": "0x240",
+        "data": "1122"
+      }
+    },
+    {
+      "name": "ADS1115_CONFIG request: largest values",
+      "message": "ADS1115_CONFIG",
+      "layout": "ads1115_config",
+      "fields": {
+        "config": 65535
+      },
+      "frame": {
+        "id": "0x240",
+        "data": "FFFF"
       }
     },
     {
@@ -3074,6 +5194,30 @@
       }
     },
     {
+      "name": "ADS1115_RESULT response: different bytes",
+      "message": "ADS1115_RESULT",
+      "layout": "ads1115_result_response",
+      "fields": {
+        "raw": 4386
+      },
+      "frame": {
+        "id": "0x242",
+        "data": "1122"
+      }
+    },
+    {
+      "name": "ADS1115_RESULT response: largest values",
+      "message": "ADS1115_RESULT",
+      "layout": "ads1115_result_response",
+      "fields": {
+        "raw": 32767
+      },
+      "frame": {
+        "id": "0x242",
+        "data": "7FFF"
+      }
+    },
+    {
       "name": "FLYING_PROBE_BASIC response: mid scale",
       "message": "FLYING_PROBE_BASIC",
       "layout": "flying_probe_basic",
@@ -3083,6 +5227,30 @@
       "frame": {
         "id": "0x243",
         "data": "0800"
+      }
+    },
+    {
+      "name": "FLYING_PROBE_BASIC response: different bytes",
+      "message": "FLYING_PROBE_BASIC",
+      "layout": "flying_probe_basic",
+      "fields": {
+        "adc": 290
+      },
+      "frame": {
+        "id": "0x243",
+        "data": "0122"
+      }
+    },
+    {
+      "name": "FLYING_PROBE_BASIC response: largest values",
+      "message": "FLYING_PROBE_BASIC",
+      "layout": "flying_probe_basic",
+      "fields": {
+        "adc": 4095
+      },
+      "frame": {
+        "id": "0x243",
+        "data": "0FFF"
       }
     },
     {
@@ -3118,6 +5286,30 @@
       }
     },
     {
+      "name": "THERMAL_STATUS response: different bytes",
+      "message": "THERMAL_STATUS",
+      "layout": "thermal_status_response",
+      "fields": {
+        "status": 17
+      },
+      "frame": {
+        "id": "0x251",
+        "data": "11"
+      }
+    },
+    {
+      "name": "THERMAL_STATUS response: largest values",
+      "message": "THERMAL_STATUS",
+      "layout": "thermal_status_response",
+      "fields": {
+        "status": 255
+      },
+      "frame": {
+        "id": "0x251",
+        "data": "FF"
+      }
+    },
+    {
       "name": "THERMAL_RAW_CHUNK_REQ request: chunk 5",
       "message": "THERMAL_RAW_CHUNK_REQ",
       "layout": "thermal_raw_chunk_req",
@@ -3127,6 +5319,30 @@
       "frame": {
         "id": "0x252",
         "data": "05"
+      }
+    },
+    {
+      "name": "THERMAL_RAW_CHUNK_REQ request: different bytes",
+      "message": "THERMAL_RAW_CHUNK_REQ",
+      "layout": "thermal_raw_chunk_req",
+      "fields": {
+        "chunk": 17
+      },
+      "frame": {
+        "id": "0x252",
+        "data": "11"
+      }
+    },
+    {
+      "name": "THERMAL_RAW_CHUNK_REQ request: largest values",
+      "message": "THERMAL_RAW_CHUNK_REQ",
+      "layout": "thermal_raw_chunk_req",
+      "fields": {
+        "chunk": 47
+      },
+      "frame": {
+        "id": "0x252",
+        "data": "2F"
       }
     },
     {
@@ -3142,6 +5358,30 @@
       }
     },
     {
+      "name": "THERMAL_RAW_CHUNK response: different bytes",
+      "message": "THERMAL_RAW_CHUNK",
+      "layout": "thermal_raw_chunk",
+      "fields": {
+        "data": "1122334455667788"
+      },
+      "frame": {
+        "id": "0x253",
+        "data": "1122334455667788"
+      }
+    },
+    {
+      "name": "THERMAL_RAW_CHUNK response: largest values",
+      "message": "THERMAL_RAW_CHUNK",
+      "layout": "thermal_raw_chunk",
+      "fields": {
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "frame": {
+        "id": "0x253",
+        "data": "FFFFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "THERMAL_CAL_CHUNK_REQ request: chunk 0",
       "message": "THERMAL_CAL_CHUNK_REQ",
       "layout": "thermal_cal_chunk_req",
@@ -3151,6 +5391,30 @@
       "frame": {
         "id": "0x254",
         "data": "00"
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK_REQ request: different bytes",
+      "message": "THERMAL_CAL_CHUNK_REQ",
+      "layout": "thermal_cal_chunk_req",
+      "fields": {
+        "chunk": 17
+      },
+      "frame": {
+        "id": "0x254",
+        "data": "11"
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK_REQ request: largest values",
+      "message": "THERMAL_CAL_CHUNK_REQ",
+      "layout": "thermal_cal_chunk_req",
+      "fields": {
+        "chunk": 47
+      },
+      "frame": {
+        "id": "0x254",
+        "data": "2F"
       }
     },
     {
@@ -3167,6 +5431,32 @@
       }
     },
     {
+      "name": "THERMAL_CAL_CHUNK_REQ request check: different bytes",
+      "message": "THERMAL_CAL_CHUNK_REQ",
+      "layout": "thermal_cal_chunk_req_request_check",
+      "fields": {
+        "chunk": 17,
+        "check": 1
+      },
+      "frame": {
+        "id": "0x254",
+        "data": "1101"
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK_REQ request check: largest values",
+      "message": "THERMAL_CAL_CHUNK_REQ",
+      "layout": "thermal_cal_chunk_req_request_check",
+      "fields": {
+        "chunk": 47,
+        "check": 1
+      },
+      "frame": {
+        "id": "0x254",
+        "data": "2F01"
+      }
+    },
+    {
       "name": "THERMAL_CAL_CHUNK response: 2550 and 2600 centi-degrees",
       "message": "THERMAL_CAL_CHUNK",
       "layout": "thermal_cal_chunk",
@@ -3176,6 +5466,30 @@
       "frame": {
         "id": "0x255",
         "data": "09F60A2809F60A28"
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK response: different bytes",
+      "message": "THERMAL_CAL_CHUNK",
+      "layout": "thermal_cal_chunk",
+      "fields": {
+        "data": "1122334455667788"
+      },
+      "frame": {
+        "id": "0x255",
+        "data": "1122334455667788"
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK response: largest values",
+      "message": "THERMAL_CAL_CHUNK",
+      "layout": "thermal_cal_chunk",
+      "fields": {
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "frame": {
+        "id": "0x255",
+        "data": "FFFFFFFFFFFFFFFF"
       }
     },
     {
@@ -3190,6 +5504,34 @@
       "frame": {
         "id": "0x255",
         "data": "05011234"
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK response check: different bytes",
+      "message": "THERMAL_CAL_CHUNK",
+      "layout": "thermal_cal_chunk_response_check",
+      "fields": {
+        "chunk": 17,
+        "format": 1,
+        "crc": 13124
+      },
+      "frame": {
+        "id": "0x255",
+        "data": "11013344"
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK response check: largest values",
+      "message": "THERMAL_CAL_CHUNK",
+      "layout": "thermal_cal_chunk_response_check",
+      "fields": {
+        "chunk": 47,
+        "format": 1,
+        "crc": 65535
+      },
+      "frame": {
+        "id": "0x255",
+        "data": "2F01FFFF"
       }
     },
     {
@@ -3221,6 +5563,34 @@
       }
     },
     {
+      "name": "VERSION_PATCH_RESPONSE response: different bytes",
+      "message": "VERSION_PATCH_RESPONSE",
+      "layout": "version_patch_response",
+      "fields": {
+        "responder": 17,
+        "patch": 34,
+        "flags": 51
+      },
+      "frame": {
+        "id": "0x7E9",
+        "data": "112233"
+      }
+    },
+    {
+      "name": "VERSION_PATCH_RESPONSE response: largest values",
+      "message": "VERSION_PATCH_RESPONSE",
+      "layout": "version_patch_response",
+      "fields": {
+        "responder": 255,
+        "patch": 255,
+        "flags": 255
+      },
+      "frame": {
+        "id": "0x7E9",
+        "data": "FFFFFF"
+      }
+    },
+    {
       "name": "BOOTLOADER_SELECT request probe: ask whether anyone is there",
       "message": "BOOTLOADER_SELECT",
       "layout": "bootloader_select_request_probe",
@@ -3232,6 +5602,34 @@
       "frame": {
         "id": "0x7EA",
         "data": "010000000000"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT request probe: different bytes",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_probe",
+      "fields": {
+        "operation": "01",
+        "nbits": 1,
+        "prefix": 860116326
+      },
+      "frame": {
+        "id": "0x7EA",
+        "data": "010133445566"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT request probe: largest values",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_probe",
+      "fields": {
+        "operation": "01",
+        "nbits": 32,
+        "prefix": 4294967295
+      },
+      "frame": {
+        "id": "0x7EA",
+        "data": "0120FFFFFFFF"
       }
     },
     {
@@ -3249,7 +5647,59 @@
       }
     },
     {
+      "name": "BOOTLOADER_SELECT request select: different bytes",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_select",
+      "fields": {
+        "operation": "02",
+        "serial": 573785173,
+        "seq": 102
+      },
+      "frame": {
+        "id": "0x7EA",
+        "data": "022233445566"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT request select: largest values",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_select",
+      "fields": {
+        "operation": "02",
+        "serial": 4294967295,
+        "seq": 255
+      },
+      "frame": {
+        "id": "0x7EA",
+        "data": "02FFFFFFFFFF"
+      }
+    },
+    {
       "name": "BOOTLOADER_SELECT request release: release",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_release",
+      "fields": {
+        "operation": "03"
+      },
+      "frame": {
+        "id": "0x7EA",
+        "data": "03"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT request release: different bytes",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_release",
+      "fields": {
+        "operation": "03"
+      },
+      "frame": {
+        "id": "0x7EA",
+        "data": "03"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT request release: largest values",
       "message": "BOOTLOADER_SELECT",
       "layout": "bootloader_select_request_release",
       "fields": {
@@ -3274,6 +5724,32 @@
       }
     },
     {
+      "name": "BOOTLOADER_SELECT request uid: different bytes",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_uid",
+      "fields": {
+        "operation": "04",
+        "part": 1
+      },
+      "frame": {
+        "id": "0x7EA",
+        "data": "0401"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT request uid: largest values",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_uid",
+      "fields": {
+        "operation": "04",
+        "part": 2
+      },
+      "frame": {
+        "id": "0x7EA",
+        "data": "0402"
+      }
+    },
+    {
       "name": "BOOTLOADER_SELECT request rotation_status: ask for the key status",
       "message": "BOOTLOADER_SELECT",
       "layout": "bootloader_select_request_rotation_status",
@@ -3286,7 +5762,57 @@
       }
     },
     {
+      "name": "BOOTLOADER_SELECT request rotation_status: different bytes",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_rotation_status",
+      "fields": {
+        "operation": "05"
+      },
+      "frame": {
+        "id": "0x7EA",
+        "data": "05"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT request rotation_status: largest values",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_rotation_status",
+      "fields": {
+        "operation": "05"
+      },
+      "frame": {
+        "id": "0x7EA",
+        "data": "05"
+      }
+    },
+    {
       "name": "BOOTLOADER_SELECT_RESPONSE response probe: someone matches",
+      "message": "BOOTLOADER_SELECT_RESPONSE",
+      "layout": "bootloader_select_response_response_probe",
+      "fields": {
+        "operation": "01",
+        "mark": "A5"
+      },
+      "frame": {
+        "id": "0x7EB",
+        "data": "01A5"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT_RESPONSE response probe: different bytes",
+      "message": "BOOTLOADER_SELECT_RESPONSE",
+      "layout": "bootloader_select_response_response_probe",
+      "fields": {
+        "operation": "01",
+        "mark": "A5"
+      },
+      "frame": {
+        "id": "0x7EB",
+        "data": "01A5"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT_RESPONSE response probe: largest values",
       "message": "BOOTLOADER_SELECT_RESPONSE",
       "layout": "bootloader_select_response_response_probe",
       "fields": {
@@ -3313,6 +5839,34 @@
       }
     },
     {
+      "name": "BOOTLOADER_SELECT_RESPONSE response select: different bytes",
+      "message": "BOOTLOADER_SELECT_RESPONSE",
+      "layout": "bootloader_select_response_response_select",
+      "fields": {
+        "operation": "02",
+        "serial": 573785173,
+        "seq": 102
+      },
+      "frame": {
+        "id": "0x7EB",
+        "data": "022233445566"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT_RESPONSE response select: largest values",
+      "message": "BOOTLOADER_SELECT_RESPONSE",
+      "layout": "bootloader_select_response_response_select",
+      "fields": {
+        "operation": "02",
+        "serial": 4294967295,
+        "seq": 255
+      },
+      "frame": {
+        "id": "0x7EB",
+        "data": "02FFFFFFFFFF"
+      }
+    },
+    {
       "name": "BOOTLOADER_SELECT_RESPONSE response uid: word 0",
       "message": "BOOTLOADER_SELECT_RESPONSE",
       "layout": "bootloader_select_response_response_uid",
@@ -3324,6 +5878,34 @@
       "frame": {
         "id": "0x7EB",
         "data": "040011111111"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT_RESPONSE response uid: different bytes",
+      "message": "BOOTLOADER_SELECT_RESPONSE",
+      "layout": "bootloader_select_response_response_uid",
+      "fields": {
+        "operation": "04",
+        "part": 1,
+        "word": 860116326
+      },
+      "frame": {
+        "id": "0x7EB",
+        "data": "040133445566"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT_RESPONSE response uid: largest values",
+      "message": "BOOTLOADER_SELECT_RESPONSE",
+      "layout": "bootloader_select_response_response_uid",
+      "fields": {
+        "operation": "04",
+        "part": 2,
+        "word": 4294967295
+      },
+      "frame": {
+        "id": "0x7EB",
+        "data": "0402FFFFFFFF"
       }
     },
     {
@@ -3342,6 +5924,36 @@
       }
     },
     {
+      "name": "BOOTLOADER_SELECT_RESPONSE response rotation_status: different bytes",
+      "message": "BOOTLOADER_SELECT_RESPONSE",
+      "layout": "bootloader_select_response_response_rotation_status",
+      "fields": {
+        "operation": "05",
+        "key_count": 34,
+        "flags": 51,
+        "seconds_left": 1146447479
+      },
+      "frame": {
+        "id": "0x7EB",
+        "data": "05223344556677"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT_RESPONSE response rotation_status: largest values",
+      "message": "BOOTLOADER_SELECT_RESPONSE",
+      "layout": "bootloader_select_response_response_rotation_status",
+      "fields": {
+        "operation": "05",
+        "key_count": 255,
+        "flags": 255,
+        "seconds_left": 4294967295
+      },
+      "frame": {
+        "id": "0x7EB",
+        "data": "05FFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "BOOTLOADER_SIGNATURE_CHUNK request: first chunk",
       "message": "BOOTLOADER_SIGNATURE_CHUNK",
       "layout": "bootloader_signature_chunk",
@@ -3355,6 +5967,32 @@
       }
     },
     {
+      "name": "BOOTLOADER_SIGNATURE_CHUNK request: different bytes",
+      "message": "BOOTLOADER_SIGNATURE_CHUNK",
+      "layout": "bootloader_signature_chunk",
+      "fields": {
+        "index": 6,
+        "data": "22334455667788"
+      },
+      "frame": {
+        "id": "0x7EC",
+        "data": "0622334455667788"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SIGNATURE_CHUNK request: largest values",
+      "message": "BOOTLOADER_SIGNATURE_CHUNK",
+      "layout": "bootloader_signature_chunk",
+      "fields": {
+        "index": 10,
+        "data": "FFFFFFFFFFFFFF"
+      },
+      "frame": {
+        "id": "0x7EC",
+        "data": "0AFFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "BOOTLOADER_KEY_ID response: a key identifier",
       "message": "BOOTLOADER_KEY_ID",
       "layout": "bootloader_key_id",
@@ -3364,6 +6002,30 @@
       "frame": {
         "id": "0x7ED",
         "data": "0102030405060708"
+      }
+    },
+    {
+      "name": "BOOTLOADER_KEY_ID response: different bytes",
+      "message": "BOOTLOADER_KEY_ID",
+      "layout": "bootloader_key_id",
+      "fields": {
+        "key_id": "1122334455667788"
+      },
+      "frame": {
+        "id": "0x7ED",
+        "data": "1122334455667788"
+      }
+    },
+    {
+      "name": "BOOTLOADER_KEY_ID response: largest values",
+      "message": "BOOTLOADER_KEY_ID",
+      "layout": "bootloader_key_id",
+      "fields": {
+        "key_id": "FFFFFFFFFFFFFFFF"
+      },
+      "frame": {
+        "id": "0x7ED",
+        "data": "FFFFFFFFFFFFFFFF"
       }
     },
     {
@@ -3380,6 +6042,32 @@
       }
     },
     {
+      "name": "BOOTLOADER_SERIAL_CHUNK request: different bytes",
+      "message": "BOOTLOADER_SERIAL_CHUNK",
+      "layout": "bootloader_serial_chunk",
+      "fields": {
+        "index": 5,
+        "data": "22334455667788"
+      },
+      "frame": {
+        "id": "0x7EE",
+        "data": "0522334455667788"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SERIAL_CHUNK request: largest values",
+      "message": "BOOTLOADER_SERIAL_CHUNK",
+      "layout": "bootloader_serial_chunk",
+      "fields": {
+        "index": 11,
+        "data": "FFFFFFFFFFFFFF"
+      },
+      "frame": {
+        "id": "0x7EE",
+        "data": "0BFFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "BOOTLOADER_SERIAL_RESULT response: written",
       "message": "BOOTLOADER_SERIAL_RESULT",
       "layout": "bootloader_serial_result",
@@ -3393,7 +6081,57 @@
       }
     },
     {
+      "name": "BOOTLOADER_SERIAL_RESULT response: different bytes",
+      "message": "BOOTLOADER_SERIAL_RESULT",
+      "layout": "bootloader_serial_result",
+      "fields": {
+        "status": 17,
+        "serial": 573785173
+      },
+      "frame": {
+        "id": "0x7EF",
+        "data": "1122334455"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SERIAL_RESULT response: largest values",
+      "message": "BOOTLOADER_SERIAL_RESULT",
+      "layout": "bootloader_serial_result",
+      "fields": {
+        "status": 255,
+        "serial": 4294967295
+      },
+      "frame": {
+        "id": "0x7EF",
+        "data": "FFFFFFFFFF"
+      }
+    },
+    {
       "name": "ENTER_BOOTLOADER request: enter",
+      "message": "ENTER_BOOTLOADER",
+      "layout": "enter_bootloader",
+      "fields": {
+        "magic": "B0071D5A"
+      },
+      "frame": {
+        "id": "0x7F0",
+        "data": "B0071D5A"
+      }
+    },
+    {
+      "name": "ENTER_BOOTLOADER request: different bytes",
+      "message": "ENTER_BOOTLOADER",
+      "layout": "enter_bootloader",
+      "fields": {
+        "magic": "B0071D5A"
+      },
+      "frame": {
+        "id": "0x7F0",
+        "data": "B0071D5A"
+      }
+    },
+    {
+      "name": "ENTER_BOOTLOADER request: largest values",
       "message": "ENTER_BOOTLOADER",
       "layout": "enter_bootloader",
       "fields": {
@@ -3418,6 +6156,32 @@
       }
     },
     {
+      "name": "START_UPDATE request: different bytes",
+      "message": "START_UPDATE",
+      "layout": "start_update",
+      "fields": {
+        "total_size": 287454020,
+        "hardware_id": 1432778504
+      },
+      "frame": {
+        "id": "0x7F1",
+        "data": "1122334455667708"
+      }
+    },
+    {
+      "name": "START_UPDATE request: largest values",
+      "message": "START_UPDATE",
+      "layout": "start_update",
+      "fields": {
+        "total_size": 4294967295,
+        "hardware_id": 4294967295
+      },
+      "frame": {
+        "id": "0x7F1",
+        "data": "FFFFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "DATA request: eight bytes",
       "message": "DATA",
       "layout": "data",
@@ -3430,6 +6194,30 @@
       }
     },
     {
+      "name": "DATA request: different bytes",
+      "message": "DATA",
+      "layout": "data",
+      "fields": {
+        "data": "11223344556677"
+      },
+      "frame": {
+        "id": "0x7F2",
+        "data": "11223344556677"
+      }
+    },
+    {
+      "name": "DATA request: largest values",
+      "message": "DATA",
+      "layout": "data",
+      "fields": {
+        "data": "FFFFFFFFFFFFFF"
+      },
+      "frame": {
+        "id": "0x7F2",
+        "data": "FFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "PAGE_ACK response: page 3",
       "message": "PAGE_ACK",
       "layout": "page_ack",
@@ -3439,6 +6227,30 @@
       "frame": {
         "id": "0x7F3",
         "data": "00000003"
+      }
+    },
+    {
+      "name": "PAGE_ACK response: different bytes",
+      "message": "PAGE_ACK",
+      "layout": "page_ack",
+      "fields": {
+        "page_index": 287454020
+      },
+      "frame": {
+        "id": "0x7F3",
+        "data": "11223344"
+      }
+    },
+    {
+      "name": "PAGE_ACK response: largest values",
+      "message": "PAGE_ACK",
+      "layout": "page_ack",
+      "fields": {
+        "page_index": 4294967295
+      },
+      "frame": {
+        "id": "0x7F3",
+        "data": "FFFFFFFF"
       }
     },
     {
@@ -3470,6 +6282,34 @@
       }
     },
     {
+      "name": "END_UPDATE request: different bytes",
+      "message": "END_UPDATE",
+      "layout": "end_update",
+      "fields": {
+        "crc32": 287454020,
+        "version_major": 21862,
+        "version_minor_field": 30472
+      },
+      "frame": {
+        "id": "0x7F4",
+        "data": "1122334455667708"
+      }
+    },
+    {
+      "name": "END_UPDATE request: largest values",
+      "message": "END_UPDATE",
+      "layout": "end_update",
+      "fields": {
+        "crc32": 4294967295,
+        "version_major": 65535,
+        "version_minor_field": 65535
+      },
+      "frame": {
+        "id": "0x7F4",
+        "data": "FFFFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "STATUS response: receiving",
       "message": "STATUS",
       "layout": "status",
@@ -3495,6 +6335,32 @@
       }
     },
     {
+      "name": "STATUS response: different bytes",
+      "message": "STATUS",
+      "layout": "status",
+      "fields": {
+        "status": 17,
+        "reason": 34
+      },
+      "frame": {
+        "id": "0x7F5",
+        "data": "1122"
+      }
+    },
+    {
+      "name": "STATUS response: largest values",
+      "message": "STATUS",
+      "layout": "status",
+      "fields": {
+        "status": 255,
+        "reason": 255
+      },
+      "frame": {
+        "id": "0x7F5",
+        "data": "FFFF"
+      }
+    },
+    {
       "name": "HEARTBEAT response: receiving at 40 percent",
       "message": "HEARTBEAT",
       "layout": "heartbeat",
@@ -3508,6 +6374,32 @@
       }
     },
     {
+      "name": "HEARTBEAT response: different bytes",
+      "message": "HEARTBEAT",
+      "layout": "heartbeat",
+      "fields": {
+        "status": 17,
+        "progress": 34
+      },
+      "frame": {
+        "id": "0x7F6",
+        "data": "1122"
+      }
+    },
+    {
+      "name": "HEARTBEAT response: largest values",
+      "message": "HEARTBEAT",
+      "layout": "heartbeat",
+      "fields": {
+        "status": 255,
+        "progress": 255
+      },
+      "frame": {
+        "id": "0x7F6",
+        "data": "FFFF"
+      }
+    },
+    {
       "name": "HMAC_CHUNK request: first of four",
       "message": "HMAC_CHUNK",
       "layout": "hmac_chunk",
@@ -3517,6 +6409,30 @@
       "frame": {
         "id": "0x7F7",
         "data": "0001020304050607"
+      }
+    },
+    {
+      "name": "HMAC_CHUNK request: different bytes",
+      "message": "HMAC_CHUNK",
+      "layout": "hmac_chunk",
+      "fields": {
+        "hmac_part": "1122334455667788"
+      },
+      "frame": {
+        "id": "0x7F7",
+        "data": "1122334455667788"
+      }
+    },
+    {
+      "name": "HMAC_CHUNK request: largest values",
+      "message": "HMAC_CHUNK",
+      "layout": "hmac_chunk",
+      "fields": {
+        "hmac_part": "FFFFFFFFFFFFFFFF"
+      },
+      "frame": {
+        "id": "0x7F7",
+        "data": "FFFFFFFFFFFFFFFF"
       }
     },
     {
@@ -3545,6 +6461,36 @@
       }
     },
     {
+      "name": "VERSION_RESPONSE response: different bytes",
+      "message": "VERSION_RESPONSE",
+      "layout": "version_response",
+      "fields": {
+        "responder": 17,
+        "hardware_id": 573785173,
+        "version_major": 26231,
+        "version_minor": 8
+      },
+      "frame": {
+        "id": "0x7F9",
+        "data": "1122334455667708"
+      }
+    },
+    {
+      "name": "VERSION_RESPONSE response: largest values",
+      "message": "VERSION_RESPONSE",
+      "layout": "version_response",
+      "fields": {
+        "responder": 255,
+        "hardware_id": 4294967295,
+        "version_major": 65535,
+        "version_minor": 255
+      },
+      "frame": {
+        "id": "0x7F9",
+        "data": "FFFFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "BOOTLOADER_VERSION_RESPONSE response: 0.3.9",
       "message": "BOOTLOADER_VERSION_RESPONSE",
       "layout": "bootloader_version_response",
@@ -3556,6 +6502,34 @@
       "frame": {
         "id": "0x7FA",
         "data": "000309"
+      }
+    },
+    {
+      "name": "BOOTLOADER_VERSION_RESPONSE response: different bytes",
+      "message": "BOOTLOADER_VERSION_RESPONSE",
+      "layout": "bootloader_version_response",
+      "fields": {
+        "major": 17,
+        "minor": 34,
+        "patch": 51
+      },
+      "frame": {
+        "id": "0x7FA",
+        "data": "112233"
+      }
+    },
+    {
+      "name": "BOOTLOADER_VERSION_RESPONSE response: largest values",
+      "message": "BOOTLOADER_VERSION_RESPONSE",
+      "layout": "bootloader_version_response",
+      "fields": {
+        "major": 255,
+        "minor": 255,
+        "patch": 255
+      },
+      "frame": {
+        "id": "0x7FA",
+        "data": "FFFFFF"
       }
     },
     {
@@ -3582,7 +6556,57 @@
       }
     },
     {
+      "name": "ERROR_COUNTERS_RESPONSE response: different bytes",
+      "message": "ERROR_COUNTERS_RESPONSE",
+      "layout": "error_counters_response",
+      "fields": {
+        "tec": 17,
+        "rec": 34
+      },
+      "frame": {
+        "id": "0x7FC",
+        "data": "1122"
+      }
+    },
+    {
+      "name": "ERROR_COUNTERS_RESPONSE response: largest values",
+      "message": "ERROR_COUNTERS_RESPONSE",
+      "layout": "error_counters_response",
+      "fields": {
+        "tec": 255,
+        "rec": 255
+      },
+      "frame": {
+        "id": "0x7FC",
+        "data": "FFFF"
+      }
+    },
+    {
       "name": "AUTHORIZE_DOWNGRADE request: authorise",
+      "message": "AUTHORIZE_DOWNGRADE",
+      "layout": "authorize_downgrade",
+      "fields": {
+        "magic": "D09E12AD"
+      },
+      "frame": {
+        "id": "0x7FD",
+        "data": "D09E12AD"
+      }
+    },
+    {
+      "name": "AUTHORIZE_DOWNGRADE request: different bytes",
+      "message": "AUTHORIZE_DOWNGRADE",
+      "layout": "authorize_downgrade",
+      "fields": {
+        "magic": "D09E12AD"
+      },
+      "frame": {
+        "id": "0x7FD",
+        "data": "D09E12AD"
+      }
+    },
+    {
+      "name": "AUTHORIZE_DOWNGRADE request: largest values",
       "message": "AUTHORIZE_DOWNGRADE",
       "layout": "authorize_downgrade",
       "fields": {
@@ -3604,6 +6628,32 @@
       "frame": {
         "id": "0x7FD",
         "data": "0000000000112233"
+      }
+    },
+    {
+      "name": "AUTHORIZE_DOWNGRADE request order_chunk: different bytes",
+      "message": "AUTHORIZE_DOWNGRADE",
+      "layout": "authorize_downgrade_request_order_chunk",
+      "fields": {
+        "index": 6,
+        "part": "22334455667788"
+      },
+      "frame": {
+        "id": "0x7FD",
+        "data": "0622334455667788"
+      }
+    },
+    {
+      "name": "AUTHORIZE_DOWNGRADE request order_chunk: largest values",
+      "message": "AUTHORIZE_DOWNGRADE",
+      "layout": "authorize_downgrade_request_order_chunk",
+      "fields": {
+        "index": 10,
+        "part": "FFFFFFFFFFFFFF"
+      },
+      "frame": {
+        "id": "0x7FD",
+        "data": "0AFFFFFFFFFFFFFF"
       }
     },
     {
@@ -3629,6 +6679,30 @@
       }
     },
     {
+      "name": "READBACK response size: different bytes",
+      "message": "READBACK",
+      "layout": "readback_response_size",
+      "fields": {
+        "total_size": 287454020
+      },
+      "frame": {
+        "id": "0x7FE",
+        "data": "11223344"
+      }
+    },
+    {
+      "name": "READBACK response size: largest values",
+      "message": "READBACK",
+      "layout": "readback_response_size",
+      "fields": {
+        "total_size": 4294967295
+      },
+      "frame": {
+        "id": "0x7FE",
+        "data": "FFFFFFFF"
+      }
+    },
+    {
       "name": "READBACK response data: eight bytes",
       "message": "READBACK",
       "layout": "readback_response_data",
@@ -3638,6 +6712,30 @@
       "frame": {
         "id": "0x7FE",
         "data": "0102030405060708"
+      }
+    },
+    {
+      "name": "READBACK response data: different bytes",
+      "message": "READBACK",
+      "layout": "readback_response_data",
+      "fields": {
+        "data": "11223344556677"
+      },
+      "frame": {
+        "id": "0x7FE",
+        "data": "11223344556677"
+      }
+    },
+    {
+      "name": "READBACK response data: largest values",
+      "message": "READBACK",
+      "layout": "readback_response_data",
+      "fields": {
+        "data": "FFFFFFFFFFFFFF"
+      },
+      "frame": {
+        "id": "0x7FE",
+        "data": "FFFFFFFFFFFFFF"
       }
     },
     {
@@ -3653,6 +6751,30 @@
       }
     },
     {
+      "name": "READBACK_PAGE_ACK request: different bytes",
+      "message": "READBACK_PAGE_ACK",
+      "layout": "readback_page_ack",
+      "fields": {
+        "page_index": 287454020
+      },
+      "frame": {
+        "id": "0x7FF",
+        "data": "11223344"
+      }
+    },
+    {
+      "name": "READBACK_PAGE_ACK request: largest values",
+      "message": "READBACK_PAGE_ACK",
+      "layout": "readback_page_ack",
+      "fields": {
+        "page_index": 4294967295
+      },
+      "frame": {
+        "id": "0x7FF",
+        "data": "FFFFFFFF"
+      }
+    },
+    {
       "name": "RACK_SET_PREHEAT request: soldering iron to 250 C",
       "message": "RACK_SET_PREHEAT",
       "layout": "rack_set_preheat",
@@ -3664,6 +6786,36 @@
       "frame": {
         "id": "0x260",
         "data": "0000FA0400000000"
+      }
+    },
+    {
+      "name": "RACK_SET_PREHEAT request: different bytes",
+      "message": "RACK_SET_PREHEAT",
+      "layout": "rack_set_preheat",
+      "fields": {
+        "tool": 17,
+        "target_c": 8755,
+        "sequence": 68,
+        "padding": "00000000"
+      },
+      "frame": {
+        "id": "0x260",
+        "data": "1122334400000000"
+      }
+    },
+    {
+      "name": "RACK_SET_PREHEAT request: largest values",
+      "message": "RACK_SET_PREHEAT",
+      "layout": "rack_set_preheat",
+      "fields": {
+        "tool": 255,
+        "target_c": 65535,
+        "sequence": 255,
+        "padding": "00000000"
+      },
+      "frame": {
+        "id": "0x260",
+        "data": "FFFFFFFF00000000"
       }
     },
     {
@@ -3721,6 +6873,34 @@
         "id": "0x261",
         "data": "40FF08"
       }
+    },
+    {
+      "name": "RACK_REPLY response: different bytes",
+      "message": "RACK_REPLY",
+      "layout": "rack_reply",
+      "fields": {
+        "command": 17,
+        "tool": 34,
+        "reason": 1
+      },
+      "frame": {
+        "id": "0x261",
+        "data": "112201"
+      }
+    },
+    {
+      "name": "RACK_REPLY response: largest values",
+      "message": "RACK_REPLY",
+      "layout": "rack_reply",
+      "fields": {
+        "command": 255,
+        "tool": 255,
+        "reason": 9
+      },
+      "frame": {
+        "id": "0x261",
+        "data": "FFFF09"
+      }
     }
   ],
   "frames_decode": [
@@ -3734,6 +6914,30 @@
       },
       "fields": {
         "event": 1
+      }
+    },
+    {
+      "name": "IMPACT_EVENT response: different bytes",
+      "message": "IMPACT_EVENT",
+      "layout": "impact_event",
+      "frame": {
+        "id": "0x095",
+        "data": "11"
+      },
+      "fields": {
+        "event": 17
+      }
+    },
+    {
+      "name": "IMPACT_EVENT response: largest values",
+      "message": "IMPACT_EVENT",
+      "layout": "impact_event",
+      "frame": {
+        "id": "0x095",
+        "data": "FF"
+      },
+      "fields": {
+        "event": 255
       }
     },
     {
@@ -3796,6 +7000,44 @@
       }
     },
     {
+      "name": "GLOBAL_STATUS request: different bytes",
+      "message": "GLOBAL_STATUS",
+      "layout": "global_status",
+      "frame": {
+        "id": "0x100",
+        "data": "1122330F55667700"
+      },
+      "fields": {
+        "status_r": 17,
+        "status_g": 34,
+        "status_b": 51,
+        "display_mode": 15,
+        "ring_r": 85,
+        "ring_g": 102,
+        "ring_b": 119,
+        "ring_on": 0
+      }
+    },
+    {
+      "name": "GLOBAL_STATUS request: largest values",
+      "message": "GLOBAL_STATUS",
+      "layout": "global_status",
+      "frame": {
+        "id": "0x100",
+        "data": "FFFFFF0FFFFFFF01"
+      },
+      "fields": {
+        "status_r": 255,
+        "status_g": 255,
+        "status_b": 255,
+        "display_mode": 15,
+        "ring_r": 255,
+        "ring_g": 255,
+        "ring_b": 255,
+        "ring_on": 1
+      }
+    },
+    {
       "name": "GLOBAL_STATUS request: 7 bytes is too short",
       "message": "GLOBAL_STATUS",
       "layout": "global_status",
@@ -3832,6 +7074,44 @@
         "reset_cause": 8,
         "error_reason": null,
         "clear_result": null
+      }
+    },
+    {
+      "name": "ACTIVE_TOOL_RESP response: different bytes",
+      "message": "ACTIVE_TOOL_RESP",
+      "layout": "active_tool_resp",
+      "frame": {
+        "id": "0x111",
+        "data": "1100010055667708"
+      },
+      "fields": {
+        "tool_id": 17,
+        "system_error": 0,
+        "can_error": 1,
+        "booting": 0,
+        "thermal_fault": 85,
+        "reset_cause": 102,
+        "error_reason": 119,
+        "clear_result": 8
+      }
+    },
+    {
+      "name": "ACTIVE_TOOL_RESP response: largest values",
+      "message": "ACTIVE_TOOL_RESP",
+      "layout": "active_tool_resp",
+      "frame": {
+        "id": "0x111",
+        "data": "FF010101FFFFFFFF"
+      },
+      "fields": {
+        "tool_id": 255,
+        "system_error": 1,
+        "can_error": 1,
+        "booting": 1,
+        "thermal_fault": 255,
+        "reset_cause": 255,
+        "error_reason": 255,
+        "clear_result": 255
       }
     },
     {
@@ -3928,6 +7208,36 @@
       }
     },
     {
+      "name": "MOTION_CMD request: different bytes",
+      "message": "MOTION_CMD",
+      "layout": "motion_cmd",
+      "frame": {
+        "id": "0x120",
+        "data": "0022334455667708"
+      },
+      "fields": {
+        "direction": 0,
+        "steps": 573785173,
+        "speed": 26231,
+        "profile": 8
+      }
+    },
+    {
+      "name": "MOTION_CMD request: largest values",
+      "message": "MOTION_CMD",
+      "layout": "motion_cmd",
+      "frame": {
+        "id": "0x120",
+        "data": "01FFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "direction": 1,
+        "steps": 4294967295,
+        "speed": 65535,
+        "profile": 255
+      }
+    },
+    {
       "name": "MOTION_CMD request: 4 bytes is too short",
       "message": "MOTION_CMD",
       "layout": "motion_cmd",
@@ -3962,6 +7272,30 @@
       }
     },
     {
+      "name": "SOLDER_SETPOINT request: different bytes",
+      "message": "SOLDER_SETPOINT",
+      "layout": "solder_setpoint",
+      "frame": {
+        "id": "0x130",
+        "data": "0174"
+      },
+      "fields": {
+        "setpoint_c": 372
+      }
+    },
+    {
+      "name": "SOLDER_SETPOINT request: largest values",
+      "message": "SOLDER_SETPOINT",
+      "layout": "solder_setpoint",
+      "frame": {
+        "id": "0x130",
+        "data": "01BD"
+      },
+      "fields": {
+        "setpoint_c": 445
+      }
+    },
+    {
       "name": "SOLDER_SETPOINT request: 1 bytes is too short",
       "message": "SOLDER_SETPOINT",
       "layout": "solder_setpoint",
@@ -3984,6 +7318,30 @@
     },
     {
       "name": "SOLDER_FEEDER_RESET request: reset",
+      "message": "SOLDER_FEEDER_RESET",
+      "layout": "solder_feeder_reset",
+      "frame": {
+        "id": "0x131",
+        "data": "52535030"
+      },
+      "fields": {
+        "magic": "52535030"
+      }
+    },
+    {
+      "name": "SOLDER_FEEDER_RESET request: different bytes",
+      "message": "SOLDER_FEEDER_RESET",
+      "layout": "solder_feeder_reset",
+      "frame": {
+        "id": "0x131",
+        "data": "52535030"
+      },
+      "fields": {
+        "magic": "52535030"
+      }
+    },
+    {
+      "name": "SOLDER_FEEDER_RESET request: largest values",
       "message": "SOLDER_FEEDER_RESET",
       "layout": "solder_feeder_reset",
       "frame": {
@@ -4038,6 +7396,30 @@
       }
     },
     {
+      "name": "SOLDER_FEEDER_POS response: different bytes",
+      "message": "SOLDER_FEEDER_POS",
+      "layout": "solder_feeder_pos_response",
+      "frame": {
+        "id": "0x132",
+        "data": "11223344"
+      },
+      "fields": {
+        "position": 287454020
+      }
+    },
+    {
+      "name": "SOLDER_FEEDER_POS response: largest values",
+      "message": "SOLDER_FEEDER_POS",
+      "layout": "solder_feeder_pos_response",
+      "frame": {
+        "id": "0x132",
+        "data": "7FFFFFFF"
+      },
+      "fields": {
+        "position": 2147483647
+      }
+    },
+    {
       "name": "SOLDER_FEEDER_POS response: 3 bytes is too short",
       "message": "SOLDER_FEEDER_POS",
       "layout": "solder_feeder_pos_response",
@@ -4071,6 +7453,30 @@
       }
     },
     {
+      "name": "SOLDER_TELEMETRY response: different bytes",
+      "message": "SOLDER_TELEMETRY",
+      "layout": "solder_telemetry",
+      "frame": {
+        "id": "0x135",
+        "data": "1122"
+      },
+      "fields": {
+        "temperature_c": 4386
+      }
+    },
+    {
+      "name": "SOLDER_TELEMETRY response: largest values",
+      "message": "SOLDER_TELEMETRY",
+      "layout": "solder_telemetry",
+      "frame": {
+        "id": "0x135",
+        "data": "FFFF"
+      },
+      "fields": {
+        "temperature_c": 65535
+      }
+    },
+    {
       "name": "SOLDER_TELEMETRY response: 1 bytes is too short",
       "message": "SOLDER_TELEMETRY",
       "layout": "solder_telemetry",
@@ -4101,6 +7507,32 @@
       },
       "fields": {
         "speed": 128,
+        "direction": 1
+      }
+    },
+    {
+      "name": "DRILL_CMD request: different bytes",
+      "message": "DRILL_CMD",
+      "layout": "drill_cmd",
+      "frame": {
+        "id": "0x140",
+        "data": "1100"
+      },
+      "fields": {
+        "speed": 17,
+        "direction": 0
+      }
+    },
+    {
+      "name": "DRILL_CMD request: largest values",
+      "message": "DRILL_CMD",
+      "layout": "drill_cmd",
+      "frame": {
+        "id": "0x140",
+        "data": "FF01"
+      },
+      "fields": {
+        "speed": 255,
         "direction": 1
       }
     },
@@ -4139,6 +7571,32 @@
       }
     },
     {
+      "name": "VACUUM_TELEMETRY response: different bytes",
+      "message": "VACUUM_TELEMETRY",
+      "layout": "vacuum_telemetry",
+      "frame": {
+        "id": "0x145",
+        "data": "012201"
+      },
+      "fields": {
+        "adc": 290,
+        "detected": 1
+      }
+    },
+    {
+      "name": "VACUUM_TELEMETRY response: largest values",
+      "message": "VACUUM_TELEMETRY",
+      "layout": "vacuum_telemetry",
+      "frame": {
+        "id": "0x145",
+        "data": "0FFF01"
+      },
+      "fields": {
+        "adc": 4095,
+        "detected": 1
+      }
+    },
+    {
       "name": "VACUUM_TELEMETRY response: 2 bytes is too short",
       "message": "VACUUM_TELEMETRY",
       "layout": "vacuum_telemetry",
@@ -4170,6 +7628,32 @@
       "fields": {
         "rpm": 3000,
         "endstop": 0
+      }
+    },
+    {
+      "name": "DRILL_TELEMETRY response: different bytes",
+      "message": "DRILL_TELEMETRY",
+      "layout": "drill_telemetry",
+      "frame": {
+        "id": "0x147",
+        "data": "112201"
+      },
+      "fields": {
+        "rpm": 4386,
+        "endstop": 1
+      }
+    },
+    {
+      "name": "DRILL_TELEMETRY response: largest values",
+      "message": "DRILL_TELEMETRY",
+      "layout": "drill_telemetry",
+      "frame": {
+        "id": "0x147",
+        "data": "FFFF01"
+      },
+      "fields": {
+        "rpm": 65535,
+        "endstop": 1
       }
     },
     {
@@ -4207,6 +7691,32 @@
       }
     },
     {
+      "name": "AOI_CMD request: different bytes",
+      "message": "AOI_CMD",
+      "layout": "aoi_cmd",
+      "frame": {
+        "id": "0x150",
+        "data": "020100"
+      },
+      "fields": {
+        "mode": 2,
+        "strobe_period_ms": 256
+      }
+    },
+    {
+      "name": "AOI_CMD request: largest values",
+      "message": "AOI_CMD",
+      "layout": "aoi_cmd",
+      "frame": {
+        "id": "0x150",
+        "data": "0201F4"
+      },
+      "fields": {
+        "mode": 2,
+        "strobe_period_ms": 500
+      }
+    },
+    {
       "name": "AOI_CMD request: 2 bytes is too short",
       "message": "AOI_CMD",
       "layout": "aoi_cmd",
@@ -4237,6 +7747,30 @@
       },
       "fields": {
         "endstop": 0
+      }
+    },
+    {
+      "name": "AOI_TELEMETRY response: different bytes",
+      "message": "AOI_TELEMETRY",
+      "layout": "aoi_telemetry",
+      "frame": {
+        "id": "0x155",
+        "data": "01"
+      },
+      "fields": {
+        "endstop": 1
+      }
+    },
+    {
+      "name": "AOI_TELEMETRY response: largest values",
+      "message": "AOI_TELEMETRY",
+      "layout": "aoi_telemetry",
+      "frame": {
+        "id": "0x155",
+        "data": "01"
+      },
+      "fields": {
+        "endstop": 1
       }
     },
     {
@@ -4287,6 +7821,32 @@
       }
     },
     {
+      "name": "LASER_CMD request: different bytes",
+      "message": "LASER_CMD",
+      "layout": "laser_cmd",
+      "frame": {
+        "id": "0x160",
+        "data": "1100"
+      },
+      "fields": {
+        "power": 17,
+        "interlock": 0
+      }
+    },
+    {
+      "name": "LASER_CMD request: largest values",
+      "message": "LASER_CMD",
+      "layout": "laser_cmd",
+      "frame": {
+        "id": "0x160",
+        "data": "FF01"
+      },
+      "fields": {
+        "power": 255,
+        "interlock": 1
+      }
+    },
+    {
       "name": "LASER_CMD request: 1 bytes is too short",
       "message": "LASER_CMD",
       "layout": "laser_cmd",
@@ -4309,6 +7869,30 @@
     },
     {
       "name": "LASER_TELEMETRY response: triggered",
+      "message": "LASER_TELEMETRY",
+      "layout": "laser_telemetry",
+      "frame": {
+        "id": "0x165",
+        "data": "01"
+      },
+      "fields": {
+        "endstop": 1
+      }
+    },
+    {
+      "name": "LASER_TELEMETRY response: different bytes",
+      "message": "LASER_TELEMETRY",
+      "layout": "laser_telemetry",
+      "frame": {
+        "id": "0x165",
+        "data": "01"
+      },
+      "fields": {
+        "endstop": 1
+      }
+    },
+    {
+      "name": "LASER_TELEMETRY response: largest values",
       "message": "LASER_TELEMETRY",
       "layout": "laser_telemetry",
       "frame": {
@@ -4369,6 +7953,34 @@
       }
     },
     {
+      "name": "PRINTER_THERMAL_MOTION request: different bytes",
+      "message": "PRINTER_THERMAL_MOTION",
+      "layout": "printer_thermal_motion_request",
+      "frame": {
+        "id": "0x170",
+        "data": "002000445566"
+      },
+      "fields": {
+        "nozzle_setpoint_c": 32,
+        "extruder_direction": 0,
+        "extruder_steps": 4478310
+      }
+    },
+    {
+      "name": "PRINTER_THERMAL_MOTION request: largest values",
+      "message": "PRINTER_THERMAL_MOTION",
+      "layout": "printer_thermal_motion_request",
+      "frame": {
+        "id": "0x170",
+        "data": "013601FFFFFF"
+      },
+      "fields": {
+        "nozzle_setpoint_c": 310,
+        "extruder_direction": 1,
+        "extruder_steps": 16777215
+      }
+    },
+    {
       "name": "PRINTER_THERMAL_MOTION request: 5 bytes is too short",
       "message": "PRINTER_THERMAL_MOTION",
       "layout": "printer_thermal_motion_request",
@@ -4414,6 +8026,30 @@
       }
     },
     {
+      "name": "PRINTER_THERMAL_MOTION request heater_only: different bytes",
+      "message": "PRINTER_THERMAL_MOTION",
+      "layout": "printer_thermal_motion_request_heater_only",
+      "frame": {
+        "id": "0x170",
+        "data": "0020"
+      },
+      "fields": {
+        "nozzle_setpoint_c": 32
+      }
+    },
+    {
+      "name": "PRINTER_THERMAL_MOTION request heater_only: largest values",
+      "message": "PRINTER_THERMAL_MOTION",
+      "layout": "printer_thermal_motion_request_heater_only",
+      "frame": {
+        "id": "0x170",
+        "data": "0136"
+      },
+      "fields": {
+        "nozzle_setpoint_c": 310
+      }
+    },
+    {
       "name": "PRINTER_THERMAL_MOTION request: 1 bytes is too short",
       "message": "PRINTER_THERMAL_MOTION",
       "layout": "printer_thermal_motion_request_heater_only",
@@ -4436,6 +8072,30 @@
     },
     {
       "name": "PRINTER_LAYERFAN_CMD request: full",
+      "message": "PRINTER_LAYERFAN_CMD",
+      "layout": "printer_layerfan_cmd",
+      "frame": {
+        "id": "0x173",
+        "data": "FF"
+      },
+      "fields": {
+        "power": 255
+      }
+    },
+    {
+      "name": "PRINTER_LAYERFAN_CMD request: different bytes",
+      "message": "PRINTER_LAYERFAN_CMD",
+      "layout": "printer_layerfan_cmd",
+      "frame": {
+        "id": "0x173",
+        "data": "11"
+      },
+      "fields": {
+        "power": 17
+      }
+    },
+    {
+      "name": "PRINTER_LAYERFAN_CMD request: largest values",
       "message": "PRINTER_LAYERFAN_CMD",
       "layout": "printer_layerfan_cmd",
       "frame": {
@@ -4480,6 +8140,30 @@
       }
     },
     {
+      "name": "PRINTER_HOTEND_TELEMETRY response: different bytes",
+      "message": "PRINTER_HOTEND_TELEMETRY",
+      "layout": "printer_hotend_telemetry",
+      "frame": {
+        "id": "0x175",
+        "data": "1122"
+      },
+      "fields": {
+        "temperature_c": 4386
+      }
+    },
+    {
+      "name": "PRINTER_HOTEND_TELEMETRY response: largest values",
+      "message": "PRINTER_HOTEND_TELEMETRY",
+      "layout": "printer_hotend_telemetry",
+      "frame": {
+        "id": "0x175",
+        "data": "FFFF"
+      },
+      "fields": {
+        "temperature_c": 65535
+      }
+    },
+    {
       "name": "PRINTER_HOTEND_TELEMETRY response: 1 bytes is too short",
       "message": "PRINTER_HOTEND_TELEMETRY",
       "layout": "printer_hotend_telemetry",
@@ -4513,6 +8197,30 @@
       }
     },
     {
+      "name": "PRINTER_LAYERFAN_RPM response: different bytes",
+      "message": "PRINTER_LAYERFAN_RPM",
+      "layout": "printer_layerfan_rpm",
+      "frame": {
+        "id": "0x177",
+        "data": "1122"
+      },
+      "fields": {
+        "rpm": 4386
+      }
+    },
+    {
+      "name": "PRINTER_LAYERFAN_RPM response: largest values",
+      "message": "PRINTER_LAYERFAN_RPM",
+      "layout": "printer_layerfan_rpm",
+      "frame": {
+        "id": "0x177",
+        "data": "FFFF"
+      },
+      "fields": {
+        "rpm": 65535
+      }
+    },
+    {
       "name": "PRINTER_LAYERFAN_RPM response: 1 bytes is too short",
       "message": "PRINTER_LAYERFAN_RPM",
       "layout": "printer_layerfan_rpm",
@@ -4535,6 +8243,30 @@
     },
     {
       "name": "PRINTER_HOTENDFAN_CMD request: full",
+      "message": "PRINTER_HOTENDFAN_CMD",
+      "layout": "printer_hotendfan_cmd",
+      "frame": {
+        "id": "0x178",
+        "data": "FF"
+      },
+      "fields": {
+        "power": 255
+      }
+    },
+    {
+      "name": "PRINTER_HOTENDFAN_CMD request: different bytes",
+      "message": "PRINTER_HOTENDFAN_CMD",
+      "layout": "printer_hotendfan_cmd",
+      "frame": {
+        "id": "0x178",
+        "data": "11"
+      },
+      "fields": {
+        "power": 17
+      }
+    },
+    {
+      "name": "PRINTER_HOTENDFAN_CMD request: largest values",
       "message": "PRINTER_HOTENDFAN_CMD",
       "layout": "printer_hotendfan_cmd",
       "frame": {
@@ -4579,6 +8311,30 @@
       }
     },
     {
+      "name": "PRINTER_HOTENDFAN_RPM response: different bytes",
+      "message": "PRINTER_HOTENDFAN_RPM",
+      "layout": "printer_hotendfan_rpm",
+      "frame": {
+        "id": "0x179",
+        "data": "1122"
+      },
+      "fields": {
+        "rpm": 4386
+      }
+    },
+    {
+      "name": "PRINTER_HOTENDFAN_RPM response: largest values",
+      "message": "PRINTER_HOTENDFAN_RPM",
+      "layout": "printer_hotendfan_rpm",
+      "frame": {
+        "id": "0x179",
+        "data": "FFFF"
+      },
+      "fields": {
+        "rpm": 65535
+      }
+    },
+    {
       "name": "PRINTER_HOTENDFAN_RPM response: 1 bytes is too short",
       "message": "PRINTER_HOTENDFAN_RPM",
       "layout": "printer_hotendfan_rpm",
@@ -4613,6 +8369,32 @@
       }
     },
     {
+      "name": "EXPANSION_SPI_REQ request: different bytes",
+      "message": "EXPANSION_SPI_REQ",
+      "layout": "expansion_spi_req",
+      "frame": {
+        "id": "0x180",
+        "data": "0722334455667788"
+      },
+      "fields": {
+        "count": 7,
+        "data": "22334455667788"
+      }
+    },
+    {
+      "name": "EXPANSION_SPI_REQ request: largest values",
+      "message": "EXPANSION_SPI_REQ",
+      "layout": "expansion_spi_req",
+      "frame": {
+        "id": "0x180",
+        "data": "07FFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "count": 7,
+        "data": "FFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "EXPANSION_SPI_REQ request: 1 bytes is too short",
       "message": "EXPANSION_SPI_REQ",
       "layout": "expansion_spi_req",
@@ -4633,6 +8415,32 @@
       "fields": {
         "count": 3,
         "data": "A1B2C3"
+      }
+    },
+    {
+      "name": "EXPANSION_SPI_RESP response: different bytes",
+      "message": "EXPANSION_SPI_RESP",
+      "layout": "expansion_spi_resp",
+      "frame": {
+        "id": "0x181",
+        "data": "0722334455667788"
+      },
+      "fields": {
+        "count": 7,
+        "data": "22334455667788"
+      }
+    },
+    {
+      "name": "EXPANSION_SPI_RESP response: largest values",
+      "message": "EXPANSION_SPI_RESP",
+      "layout": "expansion_spi_resp",
+      "frame": {
+        "id": "0x181",
+        "data": "07FFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "count": 7,
+        "data": "FFFFFFFFFFFFFF"
       }
     },
     {
@@ -4657,6 +8465,30 @@
     },
     {
       "name": "EXPANSION_DIAG0_RESP response: high",
+      "message": "EXPANSION_DIAG0_RESP",
+      "layout": "expansion_diag0_resp",
+      "frame": {
+        "id": "0x183",
+        "data": "01"
+      },
+      "fields": {
+        "level": 1
+      }
+    },
+    {
+      "name": "EXPANSION_DIAG0_RESP response: different bytes",
+      "message": "EXPANSION_DIAG0_RESP",
+      "layout": "expansion_diag0_resp",
+      "frame": {
+        "id": "0x183",
+        "data": "01"
+      },
+      "fields": {
+        "level": 1
+      }
+    },
+    {
+      "name": "EXPANSION_DIAG0_RESP response: largest values",
       "message": "EXPANSION_DIAG0_RESP",
       "layout": "expansion_diag0_resp",
       "frame": {
@@ -4717,6 +8549,42 @@
       }
     },
     {
+      "name": "FRAM_STATE_RESP response: different bytes",
+      "message": "FRAM_STATE_RESP",
+      "layout": "fram_state_resp",
+      "frame": {
+        "id": "0x191",
+        "data": "0122014455660108"
+      },
+      "fields": {
+        "valid": 1,
+        "tool_id": 34,
+        "had_error": 1,
+        "setpoint_c": 17493,
+        "speed": 102,
+        "dir_or_interlock": 1,
+        "fan": 8
+      }
+    },
+    {
+      "name": "FRAM_STATE_RESP response: largest values",
+      "message": "FRAM_STATE_RESP",
+      "layout": "fram_state_resp",
+      "frame": {
+        "id": "0x191",
+        "data": "01FF01FFFFFF01FF"
+      },
+      "fields": {
+        "valid": 1,
+        "tool_id": 255,
+        "had_error": 1,
+        "setpoint_c": 65535,
+        "speed": 255,
+        "dir_or_interlock": 1,
+        "fan": 255
+      }
+    },
+    {
       "name": "FRAM_STATE_RESP response: 7 bytes is too short",
       "message": "FRAM_STATE_RESP",
       "layout": "fram_state_resp",
@@ -4728,6 +8596,30 @@
     },
     {
       "name": "ERASE_FRAM request: erase",
+      "message": "ERASE_FRAM",
+      "layout": "erase_fram",
+      "frame": {
+        "id": "0x192",
+        "data": "E3A5E0FF"
+      },
+      "fields": {
+        "magic": "E3A5E0FF"
+      }
+    },
+    {
+      "name": "ERASE_FRAM request: different bytes",
+      "message": "ERASE_FRAM",
+      "layout": "erase_fram",
+      "frame": {
+        "id": "0x192",
+        "data": "E3A5E0FF"
+      },
+      "fields": {
+        "magic": "E3A5E0FF"
+      }
+    },
+    {
+      "name": "ERASE_FRAM request: largest values",
       "message": "ERASE_FRAM",
       "layout": "erase_fram",
       "frame": {
@@ -4772,6 +8664,30 @@
       }
     },
     {
+      "name": "SET_EXPANSION_TYPE request: different bytes",
+      "message": "SET_EXPANSION_TYPE",
+      "layout": "set_expansion_type",
+      "frame": {
+        "id": "0x1A0",
+        "data": "06"
+      },
+      "fields": {
+        "board_type": 6
+      }
+    },
+    {
+      "name": "SET_EXPANSION_TYPE request: largest values",
+      "message": "SET_EXPANSION_TYPE",
+      "layout": "set_expansion_type",
+      "frame": {
+        "id": "0x1A0",
+        "data": "06"
+      },
+      "fields": {
+        "board_type": 6
+      }
+    },
+    {
       "name": "SET_EXPANSION_TYPE request: 0 bytes is too short",
       "message": "SET_EXPANSION_TYPE",
       "layout": "set_expansion_type",
@@ -4801,6 +8717,30 @@
       },
       "fields": {
         "board_type": 0
+      }
+    },
+    {
+      "name": "EXPANSION_TYPE_RESP response: different bytes",
+      "message": "EXPANSION_TYPE_RESP",
+      "layout": "expansion_type_resp_response",
+      "frame": {
+        "id": "0x1A1",
+        "data": "11"
+      },
+      "fields": {
+        "board_type": 17
+      }
+    },
+    {
+      "name": "EXPANSION_TYPE_RESP response: largest values",
+      "message": "EXPANSION_TYPE_RESP",
+      "layout": "expansion_type_resp_response",
+      "frame": {
+        "id": "0x1A1",
+        "data": "FF"
+      },
+      "fields": {
+        "board_type": 255
       }
     },
     {
@@ -4837,6 +8777,30 @@
       }
     },
     {
+      "name": "SET_FREE_TOOL request: different bytes",
+      "message": "SET_FREE_TOOL",
+      "layout": "set_free_tool",
+      "frame": {
+        "id": "0x1A2",
+        "data": "11"
+      },
+      "fields": {
+        "selection": 17
+      }
+    },
+    {
+      "name": "SET_FREE_TOOL request: largest values",
+      "message": "SET_FREE_TOOL",
+      "layout": "set_free_tool",
+      "frame": {
+        "id": "0x1A2",
+        "data": "19"
+      },
+      "fields": {
+        "selection": 25
+      }
+    },
+    {
       "name": "SET_FREE_TOOL request: 0 bytes is too short",
       "message": "SET_FREE_TOOL",
       "layout": "set_free_tool",
@@ -4867,6 +8831,32 @@
       "fields": {
         "jumper_reading": 31,
         "selection": 4
+      }
+    },
+    {
+      "name": "FREE_TOOL_CONFIG_RESP response: different bytes",
+      "message": "FREE_TOOL_CONFIG_RESP",
+      "layout": "free_tool_config_resp_response",
+      "frame": {
+        "id": "0x1A3",
+        "data": "1108"
+      },
+      "fields": {
+        "jumper_reading": 17,
+        "selection": 8
+      }
+    },
+    {
+      "name": "FREE_TOOL_CONFIG_RESP response: largest values",
+      "message": "FREE_TOOL_CONFIG_RESP",
+      "layout": "free_tool_config_resp_response",
+      "frame": {
+        "id": "0x1A3",
+        "data": "1F19"
+      },
+      "fields": {
+        "jumper_reading": 31,
+        "selection": 25
       }
     },
     {
@@ -4903,6 +8893,30 @@
       }
     },
     {
+      "name": "SET_DEVICE_SERIAL request: different bytes",
+      "message": "SET_DEVICE_SERIAL",
+      "layout": "set_device_serial",
+      "frame": {
+        "id": "0x1A4",
+        "data": "11"
+      },
+      "fields": {
+        "serial": 17
+      }
+    },
+    {
+      "name": "SET_DEVICE_SERIAL request: largest values",
+      "message": "SET_DEVICE_SERIAL",
+      "layout": "set_device_serial",
+      "frame": {
+        "id": "0x1A4",
+        "data": "FF"
+      },
+      "fields": {
+        "serial": 255
+      }
+    },
+    {
       "name": "SET_DEVICE_SERIAL request: 0 bytes is too short",
       "message": "SET_DEVICE_SERIAL",
       "layout": "set_device_serial",
@@ -4933,6 +8947,32 @@
       "fields": {
         "peripheral_type": 3,
         "serial": 7
+      }
+    },
+    {
+      "name": "PERIPHERAL_INFO_RESP response: different bytes",
+      "message": "PERIPHERAL_INFO_RESP",
+      "layout": "peripheral_info_resp_response",
+      "frame": {
+        "id": "0x1A5",
+        "data": "1122"
+      },
+      "fields": {
+        "peripheral_type": 17,
+        "serial": 34
+      }
+    },
+    {
+      "name": "PERIPHERAL_INFO_RESP response: largest values",
+      "message": "PERIPHERAL_INFO_RESP",
+      "layout": "peripheral_info_resp_response",
+      "frame": {
+        "id": "0x1A5",
+        "data": "FFFF"
+      },
+      "fields": {
+        "peripheral_type": 255,
+        "serial": 255
       }
     },
     {
@@ -4969,6 +9009,30 @@
       }
     },
     {
+      "name": "SET_MLX_VARIANT request: different bytes",
+      "message": "SET_MLX_VARIANT",
+      "layout": "set_mlx_variant",
+      "frame": {
+        "id": "0x1A6",
+        "data": "03"
+      },
+      "fields": {
+        "variant": 3
+      }
+    },
+    {
+      "name": "SET_MLX_VARIANT request: largest values",
+      "message": "SET_MLX_VARIANT",
+      "layout": "set_mlx_variant",
+      "frame": {
+        "id": "0x1A6",
+        "data": "03"
+      },
+      "fields": {
+        "variant": 3
+      }
+    },
+    {
       "name": "SET_MLX_VARIANT request: 0 bytes is too short",
       "message": "SET_MLX_VARIANT",
       "layout": "set_mlx_variant",
@@ -4998,6 +9062,30 @@
       },
       "fields": {
         "variant": 2
+      }
+    },
+    {
+      "name": "MLX_VARIANT_RESP response: different bytes",
+      "message": "MLX_VARIANT_RESP",
+      "layout": "mlx_variant_resp_response",
+      "frame": {
+        "id": "0x1A7",
+        "data": "11"
+      },
+      "fields": {
+        "variant": 17
+      }
+    },
+    {
+      "name": "MLX_VARIANT_RESP response: largest values",
+      "message": "MLX_VARIANT_RESP",
+      "layout": "mlx_variant_resp_response",
+      "frame": {
+        "id": "0x1A7",
+        "data": "FF"
+      },
+      "fields": {
+        "variant": 255
       }
     },
     {
@@ -5034,6 +9122,30 @@
       }
     },
     {
+      "name": "BLACKBOX_QUERY request: different bytes",
+      "message": "BLACKBOX_QUERY",
+      "layout": "blackbox_query",
+      "frame": {
+        "id": "0x1A8",
+        "data": "11"
+      },
+      "fields": {
+        "chunk_index": 17
+      }
+    },
+    {
+      "name": "BLACKBOX_QUERY request: largest values",
+      "message": "BLACKBOX_QUERY",
+      "layout": "blackbox_query",
+      "frame": {
+        "id": "0x1A8",
+        "data": "15"
+      },
+      "fields": {
+        "chunk_index": 21
+      }
+    },
+    {
       "name": "BLACKBOX_QUERY request: 0 bytes is too short",
       "message": "BLACKBOX_QUERY",
       "layout": "blackbox_query",
@@ -5053,6 +9165,30 @@
       },
       "fields": {
         "data": "0102030405060708"
+      }
+    },
+    {
+      "name": "BLACKBOX_CHUNK response: different bytes",
+      "message": "BLACKBOX_CHUNK",
+      "layout": "blackbox_chunk",
+      "frame": {
+        "id": "0x1A9",
+        "data": "1122334455667788"
+      },
+      "fields": {
+        "data": "1122334455667788"
+      }
+    },
+    {
+      "name": "BLACKBOX_CHUNK response: largest values",
+      "message": "BLACKBOX_CHUNK",
+      "layout": "blackbox_chunk",
+      "frame": {
+        "id": "0x1A9",
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "data": "FFFFFFFFFFFFFFFF"
       }
     },
     {
@@ -5087,6 +9223,36 @@
         "fault_count": 2,
         "heater_on_seconds": 3600,
         "last_fault": 1,
+        "persisted": 1
+      }
+    },
+    {
+      "name": "THERMAL_STATS_RESP response: different bytes",
+      "message": "THERMAL_STATS_RESP",
+      "layout": "thermal_stats_resp",
+      "frame": {
+        "id": "0x1AB",
+        "data": "1122334455667700"
+      },
+      "fields": {
+        "fault_count": 4386,
+        "heater_on_seconds": 860116326,
+        "last_fault": 119,
+        "persisted": 0
+      }
+    },
+    {
+      "name": "THERMAL_STATS_RESP response: largest values",
+      "message": "THERMAL_STATS_RESP",
+      "layout": "thermal_stats_resp",
+      "frame": {
+        "id": "0x1AB",
+        "data": "FFFFFFFFFFFFFF01"
+      },
+      "fields": {
+        "fault_count": 65535,
+        "heater_on_seconds": 4294967295,
+        "last_fault": 255,
         "persisted": 1
       }
     },
@@ -5126,6 +9292,34 @@
         "magic": "4D4E4F44",
         "enable": 0,
         "instance": 0
+      }
+    },
+    {
+      "name": "SET_MULTINODE request: different bytes",
+      "message": "SET_MULTINODE",
+      "layout": "set_multinode",
+      "frame": {
+        "id": "0x1AC",
+        "data": "4D4E4F440166"
+      },
+      "fields": {
+        "magic": "4D4E4F44",
+        "enable": 1,
+        "instance": 102
+      }
+    },
+    {
+      "name": "SET_MULTINODE request: largest values",
+      "message": "SET_MULTINODE",
+      "layout": "set_multinode",
+      "frame": {
+        "id": "0x1AC",
+        "data": "4D4E4F4401FF"
+      },
+      "fields": {
+        "magic": "4D4E4F44",
+        "enable": 1,
+        "instance": 255
       }
     },
     {
@@ -5172,6 +9366,36 @@
         "running": 0,
         "instance": 0,
         "address": 5
+      }
+    },
+    {
+      "name": "MULTINODE_CONFIG_RESP response: different bytes",
+      "message": "MULTINODE_CONFIG_RESP",
+      "layout": "multinode_config_resp_response",
+      "frame": {
+        "id": "0x1AD",
+        "data": "01003304"
+      },
+      "fields": {
+        "stored": 1,
+        "running": 0,
+        "instance": 51,
+        "address": 4
+      }
+    },
+    {
+      "name": "MULTINODE_CONFIG_RESP response: largest values",
+      "message": "MULTINODE_CONFIG_RESP",
+      "layout": "multinode_config_resp_response",
+      "frame": {
+        "id": "0x1AD",
+        "data": "0101FF1F"
+      },
+      "fields": {
+        "stored": 1,
+        "running": 1,
+        "instance": 255,
+        "address": 31
       }
     },
     {
@@ -5222,6 +9446,32 @@
       }
     },
     {
+      "name": "SET_FEATURES request: different bytes",
+      "message": "SET_FEATURES",
+      "layout": "set_features_request",
+      "frame": {
+        "id": "0x1AE",
+        "data": "4645415455"
+      },
+      "fields": {
+        "magic": "46454154",
+        "features": 85
+      }
+    },
+    {
+      "name": "SET_FEATURES request: largest values",
+      "message": "SET_FEATURES",
+      "layout": "set_features_request",
+      "frame": {
+        "id": "0x1AE",
+        "data": "46454154FF"
+      },
+      "fields": {
+        "magic": "46454154",
+        "features": 255
+      }
+    },
+    {
       "name": "SET_FEATURES request: 4 bytes is too short",
       "message": "SET_FEATURES",
       "layout": "set_features_request",
@@ -5254,6 +9504,34 @@
         "magic": "46454154",
         "features": 32,
         "features_ext": 1
+      }
+    },
+    {
+      "name": "SET_FEATURES request extended: different bytes",
+      "message": "SET_FEATURES",
+      "layout": "set_features_request_extended",
+      "frame": {
+        "id": "0x1AE",
+        "data": "464541545566"
+      },
+      "fields": {
+        "magic": "46454154",
+        "features": 85,
+        "features_ext": 102
+      }
+    },
+    {
+      "name": "SET_FEATURES request extended: largest values",
+      "message": "SET_FEATURES",
+      "layout": "set_features_request_extended",
+      "frame": {
+        "id": "0x1AE",
+        "data": "46454154FFFF"
+      },
+      "fields": {
+        "magic": "46454154",
+        "features": 255,
+        "features_ext": 255
       }
     },
     {
@@ -5308,6 +9586,36 @@
       }
     },
     {
+      "name": "SET_FEATURES request estop_timeout: different bytes",
+      "message": "SET_FEATURES",
+      "layout": "set_features_request_estop_timeout",
+      "frame": {
+        "id": "0x1AE",
+        "data": "464541545566019C"
+      },
+      "fields": {
+        "magic": "46454154",
+        "features": 85,
+        "features_ext": 102,
+        "estop_timeout_ms": 412
+      }
+    },
+    {
+      "name": "SET_FEATURES request estop_timeout: largest values",
+      "message": "SET_FEATURES",
+      "layout": "set_features_request_estop_timeout",
+      "frame": {
+        "id": "0x1AE",
+        "data": "46454154FFFF01F4"
+      },
+      "fields": {
+        "magic": "46454154",
+        "features": 255,
+        "features_ext": 255,
+        "estop_timeout_ms": 500
+      }
+    },
+    {
       "name": "SET_FEATURES request: 7 bytes is too short",
       "message": "SET_FEATURES",
       "layout": "set_features_request_estop_timeout",
@@ -5329,6 +9637,30 @@
     },
     {
       "name": "FEATURES_RESP request extended: extended query",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_request_extended",
+      "frame": {
+        "id": "0x1AF",
+        "data": "02"
+      },
+      "fields": {
+        "format": "02"
+      }
+    },
+    {
+      "name": "FEATURES_RESP request extended: different bytes",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_request_extended",
+      "frame": {
+        "id": "0x1AF",
+        "data": "02"
+      },
+      "fields": {
+        "format": "02"
+      }
+    },
+    {
+      "name": "FEATURES_RESP request extended: largest values",
       "message": "FEATURES_RESP",
       "layout": "features_resp_request_extended",
       "frame": {
@@ -5373,6 +9705,30 @@
       }
     },
     {
+      "name": "FEATURES_RESP request estop_timeout: different bytes",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_request_estop_timeout",
+      "frame": {
+        "id": "0x1AF",
+        "data": "03"
+      },
+      "fields": {
+        "format": "03"
+      }
+    },
+    {
+      "name": "FEATURES_RESP request estop_timeout: largest values",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_request_estop_timeout",
+      "frame": {
+        "id": "0x1AF",
+        "data": "03"
+      },
+      "fields": {
+        "format": "03"
+      }
+    },
+    {
       "name": "FEATURES_RESP request: 0 bytes is too short",
       "message": "FEATURES_RESP",
       "layout": "features_resp_request_estop_timeout",
@@ -5395,6 +9751,30 @@
     },
     {
       "name": "FEATURES_RESP request estop_timeout_stored: ask the stored value",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_request_estop_timeout_stored",
+      "frame": {
+        "id": "0x1AF",
+        "data": "04"
+      },
+      "fields": {
+        "format": "04"
+      }
+    },
+    {
+      "name": "FEATURES_RESP request estop_timeout_stored: different bytes",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_request_estop_timeout_stored",
+      "frame": {
+        "id": "0x1AF",
+        "data": "04"
+      },
+      "fields": {
+        "format": "04"
+      }
+    },
+    {
+      "name": "FEATURES_RESP request estop_timeout_stored: largest values",
       "message": "FEATURES_RESP",
       "layout": "features_resp_request_estop_timeout_stored",
       "frame": {
@@ -5441,6 +9821,34 @@
       }
     },
     {
+      "name": "FEATURES_RESP response: different bytes",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_response",
+      "frame": {
+        "id": "0x1AF",
+        "data": "112233"
+      },
+      "fields": {
+        "stored": 17,
+        "running": 34,
+        "supported": 51
+      }
+    },
+    {
+      "name": "FEATURES_RESP response: largest values",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_response",
+      "frame": {
+        "id": "0x1AF",
+        "data": "FFFFFF"
+      },
+      "fields": {
+        "stored": 255,
+        "running": 255,
+        "supported": 255
+      }
+    },
+    {
       "name": "FEATURES_RESP response: 2 bytes is too short",
       "message": "FEATURES_RESP",
       "layout": "features_resp_response",
@@ -5476,6 +9884,40 @@
         "stored_ext": 1,
         "running_ext": 0,
         "supported_ext": 1
+      }
+    },
+    {
+      "name": "FEATURES_RESP response extended: different bytes",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_response_extended",
+      "frame": {
+        "id": "0x1AF",
+        "data": "112233445566"
+      },
+      "fields": {
+        "stored": 17,
+        "running": 34,
+        "supported": 51,
+        "stored_ext": 68,
+        "running_ext": 85,
+        "supported_ext": 102
+      }
+    },
+    {
+      "name": "FEATURES_RESP response extended: largest values",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_response_extended",
+      "frame": {
+        "id": "0x1AF",
+        "data": "FFFFFFFFFFFF"
+      },
+      "fields": {
+        "stored": 255,
+        "running": 255,
+        "supported": 255,
+        "stored_ext": 255,
+        "running_ext": 255,
+        "supported_ext": 255
       }
     },
     {
@@ -5518,6 +9960,42 @@
       }
     },
     {
+      "name": "FEATURES_RESP response estop_timeout: different bytes",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_response_estop_timeout",
+      "frame": {
+        "id": "0x1AF",
+        "data": "1122334455667708"
+      },
+      "fields": {
+        "stored": 17,
+        "running": 34,
+        "supported": 51,
+        "stored_ext": 68,
+        "running_ext": 85,
+        "supported_ext": 102,
+        "estop_timeout_ms": 30472
+      }
+    },
+    {
+      "name": "FEATURES_RESP response estop_timeout: largest values",
+      "message": "FEATURES_RESP",
+      "layout": "features_resp_response_estop_timeout",
+      "frame": {
+        "id": "0x1AF",
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "stored": 255,
+        "running": 255,
+        "supported": 255,
+        "stored_ext": 255,
+        "running_ext": 255,
+        "supported_ext": 255,
+        "estop_timeout_ms": 65535
+      }
+    },
+    {
       "name": "FEATURES_RESP response: 7 bytes is too short",
       "message": "FEATURES_RESP",
       "layout": "features_resp_response_estop_timeout",
@@ -5529,6 +10007,30 @@
     },
     {
       "name": "ELECTROMAGNET_CMD request: energise",
+      "message": "ELECTROMAGNET_CMD",
+      "layout": "electromagnet_cmd",
+      "frame": {
+        "id": "0x1B0",
+        "data": "01"
+      },
+      "fields": {
+        "coil": 1
+      }
+    },
+    {
+      "name": "ELECTROMAGNET_CMD request: different bytes",
+      "message": "ELECTROMAGNET_CMD",
+      "layout": "electromagnet_cmd",
+      "frame": {
+        "id": "0x1B0",
+        "data": "01"
+      },
+      "fields": {
+        "coil": 1
+      }
+    },
+    {
+      "name": "ELECTROMAGNET_CMD request: largest values",
       "message": "ELECTROMAGNET_CMD",
       "layout": "electromagnet_cmd",
       "frame": {
@@ -5562,6 +10064,30 @@
     },
     {
       "name": "CLEAR_ERROR request: clear",
+      "message": "CLEAR_ERROR",
+      "layout": "clear_error",
+      "frame": {
+        "id": "0x1B2",
+        "data": "434C4552"
+      },
+      "fields": {
+        "magic": "434C4552"
+      }
+    },
+    {
+      "name": "CLEAR_ERROR request: different bytes",
+      "message": "CLEAR_ERROR",
+      "layout": "clear_error",
+      "frame": {
+        "id": "0x1B2",
+        "data": "434C4552"
+      },
+      "fields": {
+        "magic": "434C4552"
+      }
+    },
+    {
+      "name": "CLEAR_ERROR request: largest values",
       "message": "CLEAR_ERROR",
       "layout": "clear_error",
       "frame": {
@@ -5612,6 +10138,42 @@
       }
     },
     {
+      "name": "HEALTH_PROFILE response: different bytes",
+      "message": "HEALTH_PROFILE",
+      "layout": "health_profile",
+      "frame": {
+        "id": "0x1B8",
+        "data": "1122334455667708"
+      },
+      "fields": {
+        "tec": 17,
+        "rec": 34,
+        "bus_off_count": 51,
+        "hsi_trim": 68,
+        "loop_max_ms": 85,
+        "mcu_temp_plus_40": 102,
+        "vdda_mv": 30472
+      }
+    },
+    {
+      "name": "HEALTH_PROFILE response: largest values",
+      "message": "HEALTH_PROFILE",
+      "layout": "health_profile",
+      "frame": {
+        "id": "0x1B8",
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "tec": 255,
+        "rec": 255,
+        "bus_off_count": 255,
+        "hsi_trim": 255,
+        "loop_max_ms": 255,
+        "mcu_temp_plus_40": 255,
+        "vdda_mv": 65535
+      }
+    },
+    {
       "name": "HEALTH_PROFILE response: 7 bytes is too short",
       "message": "HEALTH_PROFILE",
       "layout": "health_profile",
@@ -5649,6 +10211,36 @@
         "ki_x100": 0,
         "kd_x100": 0,
         "action": 1
+      }
+    },
+    {
+      "name": "PID_CONFIG request: different bytes",
+      "message": "PID_CONFIG",
+      "layout": "pid_config",
+      "frame": {
+        "id": "0x1B9",
+        "data": "11223344556603"
+      },
+      "fields": {
+        "kp_x100": 4386,
+        "ki_x100": 13124,
+        "kd_x100": 21862,
+        "action": 3
+      }
+    },
+    {
+      "name": "PID_CONFIG request: largest values",
+      "message": "PID_CONFIG",
+      "layout": "pid_config",
+      "frame": {
+        "id": "0x1B9",
+        "data": "FFFFFFFFFFFF03"
+      },
+      "fields": {
+        "kp_x100": 65535,
+        "ki_x100": 65535,
+        "kd_x100": 65535,
+        "action": 3
       }
     },
     {
@@ -5699,6 +10291,38 @@
       }
     },
     {
+      "name": "PID_STATE_RESP response: different bytes",
+      "message": "PID_STATE_RESP",
+      "layout": "pid_state_resp_response",
+      "frame": {
+        "id": "0x1BA",
+        "data": "1122334455667708"
+      },
+      "fields": {
+        "kp_x100": 4386,
+        "ki_x100": 13124,
+        "kd_x100": 21862,
+        "state": 119,
+        "duty_percent": 8
+      }
+    },
+    {
+      "name": "PID_STATE_RESP response: largest values",
+      "message": "PID_STATE_RESP",
+      "layout": "pid_state_resp_response",
+      "frame": {
+        "id": "0x1BA",
+        "data": "FFFFFFFFFFFFFF64"
+      },
+      "fields": {
+        "kp_x100": 65535,
+        "ki_x100": 65535,
+        "kd_x100": 65535,
+        "state": 255,
+        "duty_percent": 100
+      }
+    },
+    {
       "name": "PID_STATE_RESP response: 7 bytes is too short",
       "message": "PID_STATE_RESP",
       "layout": "pid_state_resp_response",
@@ -5727,6 +10351,42 @@
       }
     },
     {
+      "name": "HEALTH_INFO response: different bytes",
+      "message": "HEALTH_INFO",
+      "layout": "health_info",
+      "frame": {
+        "id": "0x1BB",
+        "data": "1122334455667708"
+      },
+      "fields": {
+        "protocol_version": 17,
+        "reset_cause": 34,
+        "fw_minor": 51,
+        "fw_patch": 68,
+        "fw_build": 85,
+        "bus_rate_code": 102,
+        "uptime_s": 30472
+      }
+    },
+    {
+      "name": "HEALTH_INFO response: largest values",
+      "message": "HEALTH_INFO",
+      "layout": "health_info",
+      "frame": {
+        "id": "0x1BB",
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "protocol_version": 255,
+        "reset_cause": 255,
+        "fw_minor": 255,
+        "fw_patch": 255,
+        "fw_build": 255,
+        "bus_rate_code": 255,
+        "uptime_s": 65535
+      }
+    },
+    {
       "name": "HEALTH_INFO response: 7 bytes is too short",
       "message": "HEALTH_INFO",
       "layout": "health_info",
@@ -5738,6 +10398,30 @@
     },
     {
       "name": "CRASH_DUMP_QUERY request: read the capture",
+      "message": "CRASH_DUMP_QUERY",
+      "layout": "crash_dump_query",
+      "frame": {
+        "id": "0x1BC",
+        "data": "00"
+      },
+      "fields": {
+        "operation": 0
+      }
+    },
+    {
+      "name": "CRASH_DUMP_QUERY request: different bytes",
+      "message": "CRASH_DUMP_QUERY",
+      "layout": "crash_dump_query",
+      "frame": {
+        "id": "0x1BC",
+        "data": "00"
+      },
+      "fields": {
+        "operation": 0
+      }
+    },
+    {
+      "name": "CRASH_DUMP_QUERY request: largest values",
       "message": "CRASH_DUMP_QUERY",
       "layout": "crash_dump_query",
       "frame": {
@@ -5771,6 +10455,30 @@
       }
     },
     {
+      "name": "CRASH_DUMP_RESP response: different bytes",
+      "message": "CRASH_DUMP_RESP",
+      "layout": "crash_dump_resp",
+      "frame": {
+        "id": "0x1BD",
+        "data": "1122334455667788"
+      },
+      "fields": {
+        "data": "1122334455667788"
+      }
+    },
+    {
+      "name": "CRASH_DUMP_RESP response: largest values",
+      "message": "CRASH_DUMP_RESP",
+      "layout": "crash_dump_resp",
+      "frame": {
+        "id": "0x1BD",
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "data": "FFFFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "CRASH_DUMP_RESP response: 7 bytes is too short",
       "message": "CRASH_DUMP_RESP",
       "layout": "crash_dump_resp",
@@ -5791,6 +10499,32 @@
       "fields": {
         "fire": 1,
         "duration_ms": 100
+      }
+    },
+    {
+      "name": "SPOT_WELD_CMD request: different bytes",
+      "message": "SPOT_WELD_CMD",
+      "layout": "spot_weld_cmd",
+      "frame": {
+        "id": "0x1C0",
+        "data": "0102F4"
+      },
+      "fields": {
+        "fire": 1,
+        "duration_ms": 756
+      }
+    },
+    {
+      "name": "SPOT_WELD_CMD request: largest values",
+      "message": "SPOT_WELD_CMD",
+      "layout": "spot_weld_cmd",
+      "frame": {
+        "id": "0x1C0",
+        "data": "0107D0"
+      },
+      "fields": {
+        "fire": 1,
+        "duration_ms": 2000
       }
     },
     {
@@ -5824,6 +10558,30 @@
       },
       "fields": {
         "duty": 128
+      }
+    },
+    {
+      "name": "UV_CURING_CMD request: different bytes",
+      "message": "UV_CURING_CMD",
+      "layout": "uv_curing_cmd",
+      "frame": {
+        "id": "0x1D0",
+        "data": "11"
+      },
+      "fields": {
+        "duty": 17
+      }
+    },
+    {
+      "name": "UV_CURING_CMD request: largest values",
+      "message": "UV_CURING_CMD",
+      "layout": "uv_curing_cmd",
+      "frame": {
+        "id": "0x1D0",
+        "data": "FF"
+      },
+      "fields": {
+        "duty": 255
       }
     },
     {
@@ -5861,6 +10619,32 @@
       }
     },
     {
+      "name": "HOTAIR_CMD request: different bytes",
+      "message": "HOTAIR_CMD",
+      "layout": "hotair_cmd",
+      "frame": {
+        "id": "0x1E0",
+        "data": "017433"
+      },
+      "fields": {
+        "setpoint_c": 372,
+        "blower_duty": 51
+      }
+    },
+    {
+      "name": "HOTAIR_CMD request: largest values",
+      "message": "HOTAIR_CMD",
+      "layout": "hotair_cmd",
+      "frame": {
+        "id": "0x1E0",
+        "data": "01BDFF"
+      },
+      "fields": {
+        "setpoint_c": 445,
+        "blower_duty": 255
+      }
+    },
+    {
       "name": "HOTAIR_CMD request: 2 bytes is too short",
       "message": "HOTAIR_CMD",
       "layout": "hotair_cmd",
@@ -5892,6 +10676,32 @@
       "fields": {
         "direction": 1,
         "steps": 500
+      }
+    },
+    {
+      "name": "CRIMPING_CMD request: different bytes",
+      "message": "CRIMPING_CMD",
+      "layout": "crimping_cmd",
+      "frame": {
+        "id": "0x1F0",
+        "data": "0022334455"
+      },
+      "fields": {
+        "direction": 0,
+        "steps": 573785173
+      }
+    },
+    {
+      "name": "CRIMPING_CMD request: largest values",
+      "message": "CRIMPING_CMD",
+      "layout": "crimping_cmd",
+      "frame": {
+        "id": "0x1F0",
+        "data": "01FFFFFFFF"
+      },
+      "fields": {
+        "direction": 1,
+        "steps": 4294967295
       }
     },
     {
@@ -5929,6 +10739,32 @@
       }
     },
     {
+      "name": "ULTRASONIC_WELD_CMD request: different bytes",
+      "message": "ULTRASONIC_WELD_CMD",
+      "layout": "ultrasonic_weld_cmd",
+      "frame": {
+        "id": "0x200",
+        "data": "0102F4"
+      },
+      "fields": {
+        "fire": 1,
+        "duration_ms": 756
+      }
+    },
+    {
+      "name": "ULTRASONIC_WELD_CMD request: largest values",
+      "message": "ULTRASONIC_WELD_CMD",
+      "layout": "ultrasonic_weld_cmd",
+      "frame": {
+        "id": "0x200",
+        "data": "0107D0"
+      },
+      "fields": {
+        "fire": 1,
+        "duration_ms": 2000
+      }
+    },
+    {
       "name": "ULTRASONIC_WELD_CMD request: 2 bytes is too short",
       "message": "ULTRASONIC_WELD_CMD",
       "layout": "ultrasonic_weld_cmd",
@@ -5951,6 +10787,30 @@
     },
     {
       "name": "SLAVE_ENTER_BOOTLOADER request: enter",
+      "message": "SLAVE_ENTER_BOOTLOADER",
+      "layout": "slave_enter_bootloader",
+      "frame": {
+        "id": "0x210",
+        "data": "B0071D5A"
+      },
+      "fields": {
+        "magic": "B0071D5A"
+      }
+    },
+    {
+      "name": "SLAVE_ENTER_BOOTLOADER request: different bytes",
+      "message": "SLAVE_ENTER_BOOTLOADER",
+      "layout": "slave_enter_bootloader",
+      "frame": {
+        "id": "0x210",
+        "data": "B0071D5A"
+      },
+      "fields": {
+        "magic": "B0071D5A"
+      }
+    },
+    {
+      "name": "SLAVE_ENTER_BOOTLOADER request: largest values",
       "message": "SLAVE_ENTER_BOOTLOADER",
       "layout": "slave_enter_bootloader",
       "frame": {
@@ -5996,6 +10856,32 @@
       }
     },
     {
+      "name": "SLAVE_START_UPDATE request: different bytes",
+      "message": "SLAVE_START_UPDATE",
+      "layout": "slave_start_update",
+      "frame": {
+        "id": "0x211",
+        "data": "1122334455667708"
+      },
+      "fields": {
+        "total_size": 287454020,
+        "hardware_id": 1432778504
+      }
+    },
+    {
+      "name": "SLAVE_START_UPDATE request: largest values",
+      "message": "SLAVE_START_UPDATE",
+      "layout": "slave_start_update",
+      "frame": {
+        "id": "0x211",
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "total_size": 4294967295,
+        "hardware_id": 4294967295
+      }
+    },
+    {
       "name": "SLAVE_START_UPDATE request: 7 bytes is too short",
       "message": "SLAVE_START_UPDATE",
       "layout": "slave_start_update",
@@ -6015,6 +10901,30 @@
       },
       "fields": {
         "digest_part": "0001020304050607"
+      }
+    },
+    {
+      "name": "SLAVE_DIGEST_CHUNK request: different bytes",
+      "message": "SLAVE_DIGEST_CHUNK",
+      "layout": "slave_digest_chunk",
+      "frame": {
+        "id": "0x212",
+        "data": "1122334455667788"
+      },
+      "fields": {
+        "digest_part": "1122334455667788"
+      }
+    },
+    {
+      "name": "SLAVE_DIGEST_CHUNK request: largest values",
+      "message": "SLAVE_DIGEST_CHUNK",
+      "layout": "slave_digest_chunk",
+      "frame": {
+        "id": "0x212",
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "digest_part": "FFFFFFFFFFFFFFFF"
       }
     },
     {
@@ -6040,6 +10950,30 @@
       }
     },
     {
+      "name": "SLAVE_DATA request: different bytes",
+      "message": "SLAVE_DATA",
+      "layout": "slave_data",
+      "frame": {
+        "id": "0x213",
+        "data": "11223344556677"
+      },
+      "fields": {
+        "data": "11223344556677"
+      }
+    },
+    {
+      "name": "SLAVE_DATA request: largest values",
+      "message": "SLAVE_DATA",
+      "layout": "slave_data",
+      "frame": {
+        "id": "0x213",
+        "data": "FFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "data": "FFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "SLAVE_DATA request: 0 bytes is too short",
       "message": "SLAVE_DATA",
       "layout": "slave_data",
@@ -6061,6 +10995,34 @@
         "crc32": 305419896,
         "version_major": 0,
         "version_minor_field": 2
+      }
+    },
+    {
+      "name": "SLAVE_END_UPDATE request: different bytes",
+      "message": "SLAVE_END_UPDATE",
+      "layout": "slave_end_update",
+      "frame": {
+        "id": "0x214",
+        "data": "1122334455667708"
+      },
+      "fields": {
+        "crc32": 287454020,
+        "version_major": 21862,
+        "version_minor_field": 30472
+      }
+    },
+    {
+      "name": "SLAVE_END_UPDATE request: largest values",
+      "message": "SLAVE_END_UPDATE",
+      "layout": "slave_end_update",
+      "frame": {
+        "id": "0x214",
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "crc32": 4294967295,
+        "version_major": 65535,
+        "version_minor_field": 65535
       }
     },
     {
@@ -6093,6 +11055,30 @@
       },
       "fields": {
         "status": 3
+      }
+    },
+    {
+      "name": "SLAVE_STATUS response: different bytes",
+      "message": "SLAVE_STATUS",
+      "layout": "slave_status_response",
+      "frame": {
+        "id": "0x215",
+        "data": "11"
+      },
+      "fields": {
+        "status": 17
+      }
+    },
+    {
+      "name": "SLAVE_STATUS response: largest values",
+      "message": "SLAVE_STATUS",
+      "layout": "slave_status_response",
+      "frame": {
+        "id": "0x215",
+        "data": "FF"
+      },
+      "fields": {
+        "status": 255
       }
     },
     {
@@ -6136,6 +11122,30 @@
       },
       "fields": {
         "progress": 50
+      }
+    },
+    {
+      "name": "SLAVE_PROGRESS response: different bytes",
+      "message": "SLAVE_PROGRESS",
+      "layout": "slave_progress_response",
+      "frame": {
+        "id": "0x216",
+        "data": "11"
+      },
+      "fields": {
+        "progress": 17
+      }
+    },
+    {
+      "name": "SLAVE_PROGRESS response: largest values",
+      "message": "SLAVE_PROGRESS",
+      "layout": "slave_progress_response",
+      "frame": {
+        "id": "0x216",
+        "data": "FF"
+      },
+      "fields": {
+        "progress": 255
       }
     },
     {
@@ -6185,6 +11195,36 @@
       }
     },
     {
+      "name": "SLAVE_VERSION_RESP_1 response: different bytes",
+      "message": "SLAVE_VERSION_RESP_1",
+      "layout": "slave_version_resp_1_response",
+      "frame": {
+        "id": "0x217",
+        "data": "1122334455667708"
+      },
+      "fields": {
+        "responder": 17,
+        "hardware_id": 573785173,
+        "version_major": 26231,
+        "version_minor_high": 8
+      }
+    },
+    {
+      "name": "SLAVE_VERSION_RESP_1 response: largest values",
+      "message": "SLAVE_VERSION_RESP_1",
+      "layout": "slave_version_resp_1_response",
+      "frame": {
+        "id": "0x217",
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "responder": 255,
+        "hardware_id": 4294967295,
+        "version_major": 65535,
+        "version_minor_high": 255
+      }
+    },
+    {
       "name": "SLAVE_VERSION_RESP_1 response: 7 bytes is too short",
       "message": "SLAVE_VERSION_RESP_1",
       "layout": "slave_version_resp_1_response",
@@ -6227,6 +11267,38 @@
       }
     },
     {
+      "name": "SLAVE_VERSION_RESP_2 response: different bytes",
+      "message": "SLAVE_VERSION_RESP_2",
+      "layout": "slave_version_resp_2",
+      "frame": {
+        "id": "0x218",
+        "data": "1122334455"
+      },
+      "fields": {
+        "version_minor_low": 17,
+        "bootloader_major": 34,
+        "app_patch": 51,
+        "bootloader_minor": 68,
+        "bootloader_patch": 85
+      }
+    },
+    {
+      "name": "SLAVE_VERSION_RESP_2 response: largest values",
+      "message": "SLAVE_VERSION_RESP_2",
+      "layout": "slave_version_resp_2",
+      "frame": {
+        "id": "0x218",
+        "data": "FFFFFFFFFF"
+      },
+      "fields": {
+        "version_minor_low": 255,
+        "bootloader_major": 255,
+        "app_patch": 255,
+        "bootloader_minor": 255,
+        "bootloader_patch": 255
+      }
+    },
+    {
       "name": "SLAVE_VERSION_RESP_2 response: 1 bytes is too short",
       "message": "SLAVE_VERSION_RESP_2",
       "layout": "slave_version_resp_2",
@@ -6256,6 +11328,30 @@
       },
       "fields": {
         "reason": 2
+      }
+    },
+    {
+      "name": "SLAVE_VERIFY_FAIL_REASON response: different bytes",
+      "message": "SLAVE_VERIFY_FAIL_REASON",
+      "layout": "slave_verify_fail_reason_response",
+      "frame": {
+        "id": "0x219",
+        "data": "11"
+      },
+      "fields": {
+        "reason": 17
+      }
+    },
+    {
+      "name": "SLAVE_VERIFY_FAIL_REASON response: largest values",
+      "message": "SLAVE_VERIFY_FAIL_REASON",
+      "layout": "slave_verify_fail_reason_response",
+      "frame": {
+        "id": "0x219",
+        "data": "FF"
+      },
+      "fields": {
+        "reason": 255
       }
     },
     {
@@ -6293,6 +11389,32 @@
       }
     },
     {
+      "name": "SLAVE_RECORD_CHUNK request: different bytes",
+      "message": "SLAVE_RECORD_CHUNK",
+      "layout": "slave_record_chunk",
+      "frame": {
+        "id": "0x21A",
+        "data": "0622334455667788"
+      },
+      "fields": {
+        "index": 6,
+        "data": "22334455667788"
+      }
+    },
+    {
+      "name": "SLAVE_RECORD_CHUNK request: largest values",
+      "message": "SLAVE_RECORD_CHUNK",
+      "layout": "slave_record_chunk",
+      "frame": {
+        "id": "0x21A",
+        "data": "0AFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "index": 10,
+        "data": "FFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "SLAVE_RECORD_CHUNK request: 7 bytes is too short",
       "message": "SLAVE_RECORD_CHUNK",
       "layout": "slave_record_chunk",
@@ -6316,6 +11438,32 @@
       }
     },
     {
+      "name": "SLAVE_REG_WRITE request: different bytes",
+      "message": "SLAVE_REG_WRITE",
+      "layout": "slave_reg_write",
+      "frame": {
+        "id": "0x220",
+        "data": "1122334455667788"
+      },
+      "fields": {
+        "register": 17,
+        "payload": "22334455667788"
+      }
+    },
+    {
+      "name": "SLAVE_REG_WRITE request: largest values",
+      "message": "SLAVE_REG_WRITE",
+      "layout": "slave_reg_write",
+      "frame": {
+        "id": "0x220",
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "register": 255,
+        "payload": "FFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "SLAVE_REG_WRITE request: 1 bytes is too short",
       "message": "SLAVE_REG_WRITE",
       "layout": "slave_reg_write",
@@ -6336,6 +11484,32 @@
       "fields": {
         "register": 34,
         "length": 2
+      }
+    },
+    {
+      "name": "SLAVE_REG_READ request: different bytes",
+      "message": "SLAVE_REG_READ",
+      "layout": "slave_reg_read_request",
+      "frame": {
+        "id": "0x221",
+        "data": "1103"
+      },
+      "fields": {
+        "register": 17,
+        "length": 3
+      }
+    },
+    {
+      "name": "SLAVE_REG_READ request: largest values",
+      "message": "SLAVE_REG_READ",
+      "layout": "slave_reg_read_request",
+      "frame": {
+        "id": "0x221",
+        "data": "FF08"
+      },
+      "fields": {
+        "register": 255,
+        "length": 8
       }
     },
     {
@@ -6369,6 +11543,30 @@
       },
       "fields": {
         "data": "1234"
+      }
+    },
+    {
+      "name": "SLAVE_REG_READ response: different bytes",
+      "message": "SLAVE_REG_READ",
+      "layout": "slave_reg_read_response",
+      "frame": {
+        "id": "0x221",
+        "data": "11223344556677"
+      },
+      "fields": {
+        "data": "11223344556677"
+      }
+    },
+    {
+      "name": "SLAVE_REG_READ response: largest values",
+      "message": "SLAVE_REG_READ",
+      "layout": "slave_reg_read_response",
+      "frame": {
+        "id": "0x221",
+        "data": "FFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "data": "FFFFFFFFFFFFFF"
       }
     },
     {
@@ -6410,6 +11608,34 @@
       }
     },
     {
+      "name": "SLAVE_APP_PATCH response: different bytes",
+      "message": "SLAVE_APP_PATCH",
+      "layout": "slave_app_patch",
+      "frame": {
+        "id": "0x222",
+        "data": "112233"
+      },
+      "fields": {
+        "register": 17,
+        "patch": 34,
+        "minor_low": 51
+      }
+    },
+    {
+      "name": "SLAVE_APP_PATCH response: largest values",
+      "message": "SLAVE_APP_PATCH",
+      "layout": "slave_app_patch",
+      "frame": {
+        "id": "0x222",
+        "data": "FF7FFF"
+      },
+      "fields": {
+        "register": 255,
+        "patch": 127,
+        "minor_low": 255
+      }
+    },
+    {
       "name": "SLAVE_APP_PATCH response: 1 bytes is too short",
       "message": "SLAVE_APP_PATCH",
       "layout": "slave_app_patch",
@@ -6430,6 +11656,32 @@
       "fields": {
         "channel": 1,
         "frequency_hz": 1000
+      }
+    },
+    {
+      "name": "PASTE_JETTING_CONFIG request: different bytes",
+      "message": "PASTE_JETTING_CONFIG",
+      "layout": "paste_jetting_config",
+      "frame": {
+        "id": "0x230",
+        "data": "012233"
+      },
+      "fields": {
+        "channel": 1,
+        "frequency_hz": 8755
+      }
+    },
+    {
+      "name": "PASTE_JETTING_CONFIG request: largest values",
+      "message": "PASTE_JETTING_CONFIG",
+      "layout": "paste_jetting_config",
+      "frame": {
+        "id": "0x230",
+        "data": "03FFFF"
+      },
+      "fields": {
+        "channel": 3,
+        "frequency_hz": 65535
       }
     },
     {
@@ -6468,6 +11720,34 @@
       }
     },
     {
+      "name": "PASTE_JETTING_PULSE request: different bytes",
+      "message": "PASTE_JETTING_PULSE",
+      "layout": "paste_jetting_pulse",
+      "frame": {
+        "id": "0x231",
+        "data": "012233"
+      },
+      "fields": {
+        "channel": 1,
+        "duty_percent": 34,
+        "duration_ms": 51
+      }
+    },
+    {
+      "name": "PASTE_JETTING_PULSE request: largest values",
+      "message": "PASTE_JETTING_PULSE",
+      "layout": "paste_jetting_pulse",
+      "frame": {
+        "id": "0x231",
+        "data": "0364FF"
+      },
+      "fields": {
+        "channel": 3,
+        "duty_percent": 100,
+        "duration_ms": 255
+      }
+    },
+    {
       "name": "PASTE_JETTING_PULSE request: 2 bytes is too short",
       "message": "PASTE_JETTING_PULSE",
       "layout": "paste_jetting_pulse",
@@ -6498,6 +11778,30 @@
       },
       "fields": {
         "config": 34179
+      }
+    },
+    {
+      "name": "ADS1115_CONFIG request: different bytes",
+      "message": "ADS1115_CONFIG",
+      "layout": "ads1115_config",
+      "frame": {
+        "id": "0x240",
+        "data": "1122"
+      },
+      "fields": {
+        "config": 4386
+      }
+    },
+    {
+      "name": "ADS1115_CONFIG request: largest values",
+      "message": "ADS1115_CONFIG",
+      "layout": "ads1115_config",
+      "frame": {
+        "id": "0x240",
+        "data": "FFFF"
+      },
+      "fields": {
+        "config": 65535
       }
     },
     {
@@ -6554,6 +11858,30 @@
       }
     },
     {
+      "name": "ADS1115_RESULT response: different bytes",
+      "message": "ADS1115_RESULT",
+      "layout": "ads1115_result_response",
+      "frame": {
+        "id": "0x242",
+        "data": "1122"
+      },
+      "fields": {
+        "raw": 4386
+      }
+    },
+    {
+      "name": "ADS1115_RESULT response: largest values",
+      "message": "ADS1115_RESULT",
+      "layout": "ads1115_result_response",
+      "frame": {
+        "id": "0x242",
+        "data": "7FFF"
+      },
+      "fields": {
+        "raw": 32767
+      }
+    },
+    {
       "name": "ADS1115_RESULT response: 1 bytes is too short",
       "message": "ADS1115_RESULT",
       "layout": "ads1115_result_response",
@@ -6584,6 +11912,30 @@
       },
       "fields": {
         "adc": 2048
+      }
+    },
+    {
+      "name": "FLYING_PROBE_BASIC response: different bytes",
+      "message": "FLYING_PROBE_BASIC",
+      "layout": "flying_probe_basic",
+      "frame": {
+        "id": "0x243",
+        "data": "0122"
+      },
+      "fields": {
+        "adc": 290
+      }
+    },
+    {
+      "name": "FLYING_PROBE_BASIC response: largest values",
+      "message": "FLYING_PROBE_BASIC",
+      "layout": "flying_probe_basic",
+      "frame": {
+        "id": "0x243",
+        "data": "0FFF"
+      },
+      "fields": {
+        "adc": 4095
       }
     },
     {
@@ -6640,6 +11992,30 @@
       }
     },
     {
+      "name": "THERMAL_STATUS response: different bytes",
+      "message": "THERMAL_STATUS",
+      "layout": "thermal_status_response",
+      "frame": {
+        "id": "0x251",
+        "data": "11"
+      },
+      "fields": {
+        "status": 17
+      }
+    },
+    {
+      "name": "THERMAL_STATUS response: largest values",
+      "message": "THERMAL_STATUS",
+      "layout": "thermal_status_response",
+      "frame": {
+        "id": "0x251",
+        "data": "FF"
+      },
+      "fields": {
+        "status": 255
+      }
+    },
+    {
       "name": "THERMAL_STATUS response: 0 bytes is too short",
       "message": "THERMAL_STATUS",
       "layout": "thermal_status_response",
@@ -6670,6 +12046,30 @@
       },
       "fields": {
         "chunk": 5
+      }
+    },
+    {
+      "name": "THERMAL_RAW_CHUNK_REQ request: different bytes",
+      "message": "THERMAL_RAW_CHUNK_REQ",
+      "layout": "thermal_raw_chunk_req",
+      "frame": {
+        "id": "0x252",
+        "data": "11"
+      },
+      "fields": {
+        "chunk": 17
+      }
+    },
+    {
+      "name": "THERMAL_RAW_CHUNK_REQ request: largest values",
+      "message": "THERMAL_RAW_CHUNK_REQ",
+      "layout": "thermal_raw_chunk_req",
+      "frame": {
+        "id": "0x252",
+        "data": "2F"
+      },
+      "fields": {
+        "chunk": 47
       }
     },
     {
@@ -6706,6 +12106,30 @@
       }
     },
     {
+      "name": "THERMAL_RAW_CHUNK response: different bytes",
+      "message": "THERMAL_RAW_CHUNK",
+      "layout": "thermal_raw_chunk",
+      "frame": {
+        "id": "0x253",
+        "data": "1122334455667788"
+      },
+      "fields": {
+        "data": "1122334455667788"
+      }
+    },
+    {
+      "name": "THERMAL_RAW_CHUNK response: largest values",
+      "message": "THERMAL_RAW_CHUNK",
+      "layout": "thermal_raw_chunk",
+      "frame": {
+        "id": "0x253",
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "data": "FFFFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "THERMAL_RAW_CHUNK response: 7 bytes is too short",
       "message": "THERMAL_RAW_CHUNK",
       "layout": "thermal_raw_chunk",
@@ -6725,6 +12149,30 @@
       },
       "fields": {
         "chunk": 0
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK_REQ request: different bytes",
+      "message": "THERMAL_CAL_CHUNK_REQ",
+      "layout": "thermal_cal_chunk_req",
+      "frame": {
+        "id": "0x254",
+        "data": "11"
+      },
+      "fields": {
+        "chunk": 17
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK_REQ request: largest values",
+      "message": "THERMAL_CAL_CHUNK_REQ",
+      "layout": "thermal_cal_chunk_req",
+      "frame": {
+        "id": "0x254",
+        "data": "2F"
+      },
+      "fields": {
+        "chunk": 47
       }
     },
     {
@@ -6762,6 +12210,32 @@
       }
     },
     {
+      "name": "THERMAL_CAL_CHUNK_REQ request check: different bytes",
+      "message": "THERMAL_CAL_CHUNK_REQ",
+      "layout": "thermal_cal_chunk_req_request_check",
+      "frame": {
+        "id": "0x254",
+        "data": "1101"
+      },
+      "fields": {
+        "chunk": 17,
+        "check": 1
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK_REQ request check: largest values",
+      "message": "THERMAL_CAL_CHUNK_REQ",
+      "layout": "thermal_cal_chunk_req_request_check",
+      "frame": {
+        "id": "0x254",
+        "data": "2F01"
+      },
+      "fields": {
+        "chunk": 47,
+        "check": 1
+      }
+    },
+    {
       "name": "THERMAL_CAL_CHUNK_REQ request: 1 bytes is too short",
       "message": "THERMAL_CAL_CHUNK_REQ",
       "layout": "thermal_cal_chunk_req_request_check",
@@ -6795,6 +12269,30 @@
       }
     },
     {
+      "name": "THERMAL_CAL_CHUNK response: different bytes",
+      "message": "THERMAL_CAL_CHUNK",
+      "layout": "thermal_cal_chunk",
+      "frame": {
+        "id": "0x255",
+        "data": "1122334455667788"
+      },
+      "fields": {
+        "data": "1122334455667788"
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK response: largest values",
+      "message": "THERMAL_CAL_CHUNK",
+      "layout": "thermal_cal_chunk",
+      "frame": {
+        "id": "0x255",
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "data": "FFFFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "THERMAL_CAL_CHUNK response: 7 bytes is too short",
       "message": "THERMAL_CAL_CHUNK",
       "layout": "thermal_cal_chunk",
@@ -6816,6 +12314,34 @@
         "chunk": 5,
         "format": 1,
         "crc": 4660
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK response check: different bytes",
+      "message": "THERMAL_CAL_CHUNK",
+      "layout": "thermal_cal_chunk_response_check",
+      "frame": {
+        "id": "0x255",
+        "data": "11013344"
+      },
+      "fields": {
+        "chunk": 17,
+        "format": 1,
+        "crc": 13124
+      }
+    },
+    {
+      "name": "THERMAL_CAL_CHUNK response check: largest values",
+      "message": "THERMAL_CAL_CHUNK",
+      "layout": "thermal_cal_chunk_response_check",
+      "frame": {
+        "id": "0x255",
+        "data": "2F01FFFF"
+      },
+      "fields": {
+        "chunk": 47,
+        "format": 1,
+        "crc": 65535
       }
     },
     {
@@ -6868,6 +12394,34 @@
       }
     },
     {
+      "name": "VERSION_PATCH_RESPONSE response: different bytes",
+      "message": "VERSION_PATCH_RESPONSE",
+      "layout": "version_patch_response",
+      "frame": {
+        "id": "0x7E9",
+        "data": "112233"
+      },
+      "fields": {
+        "responder": 17,
+        "patch": 34,
+        "flags": 51
+      }
+    },
+    {
+      "name": "VERSION_PATCH_RESPONSE response: largest values",
+      "message": "VERSION_PATCH_RESPONSE",
+      "layout": "version_patch_response",
+      "frame": {
+        "id": "0x7E9",
+        "data": "FFFFFF"
+      },
+      "fields": {
+        "responder": 255,
+        "patch": 255,
+        "flags": 255
+      }
+    },
+    {
       "name": "VERSION_PATCH_RESPONSE response: 2 bytes is too short",
       "message": "VERSION_PATCH_RESPONSE",
       "layout": "version_patch_response",
@@ -6889,6 +12443,34 @@
         "operation": "01",
         "nbits": 0,
         "prefix": 0
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT request probe: different bytes",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_probe",
+      "frame": {
+        "id": "0x7EA",
+        "data": "010133445566"
+      },
+      "fields": {
+        "operation": "01",
+        "nbits": 1,
+        "prefix": 860116326
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT request probe: largest values",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_probe",
+      "frame": {
+        "id": "0x7EA",
+        "data": "0120FFFFFFFF"
+      },
+      "fields": {
+        "operation": "01",
+        "nbits": 32,
+        "prefix": 4294967295
       }
     },
     {
@@ -6927,6 +12509,34 @@
       }
     },
     {
+      "name": "BOOTLOADER_SELECT request select: different bytes",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_select",
+      "frame": {
+        "id": "0x7EA",
+        "data": "022233445566"
+      },
+      "fields": {
+        "operation": "02",
+        "serial": 573785173,
+        "seq": 102
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT request select: largest values",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_select",
+      "frame": {
+        "id": "0x7EA",
+        "data": "02FFFFFFFFFF"
+      },
+      "fields": {
+        "operation": "02",
+        "serial": 4294967295,
+        "seq": 255
+      }
+    },
+    {
       "name": "BOOTLOADER_SELECT request: 5 bytes is too short",
       "message": "BOOTLOADER_SELECT",
       "layout": "bootloader_select_request_select",
@@ -6949,6 +12559,30 @@
     },
     {
       "name": "BOOTLOADER_SELECT request release: release",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_release",
+      "frame": {
+        "id": "0x7EA",
+        "data": "03"
+      },
+      "fields": {
+        "operation": "03"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT request release: different bytes",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_release",
+      "frame": {
+        "id": "0x7EA",
+        "data": "03"
+      },
+      "fields": {
+        "operation": "03"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT request release: largest values",
       "message": "BOOTLOADER_SELECT",
       "layout": "bootloader_select_request_release",
       "frame": {
@@ -6994,6 +12628,32 @@
       }
     },
     {
+      "name": "BOOTLOADER_SELECT request uid: different bytes",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_uid",
+      "frame": {
+        "id": "0x7EA",
+        "data": "0401"
+      },
+      "fields": {
+        "operation": "04",
+        "part": 1
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT request uid: largest values",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_uid",
+      "frame": {
+        "id": "0x7EA",
+        "data": "0402"
+      },
+      "fields": {
+        "operation": "04",
+        "part": 2
+      }
+    },
+    {
       "name": "BOOTLOADER_SELECT request: 1 bytes is too short",
       "message": "BOOTLOADER_SELECT",
       "layout": "bootloader_select_request_uid",
@@ -7027,6 +12687,30 @@
       }
     },
     {
+      "name": "BOOTLOADER_SELECT request rotation_status: different bytes",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_rotation_status",
+      "frame": {
+        "id": "0x7EA",
+        "data": "05"
+      },
+      "fields": {
+        "operation": "05"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT request rotation_status: largest values",
+      "message": "BOOTLOADER_SELECT",
+      "layout": "bootloader_select_request_rotation_status",
+      "frame": {
+        "id": "0x7EA",
+        "data": "05"
+      },
+      "fields": {
+        "operation": "05"
+      }
+    },
+    {
       "name": "BOOTLOADER_SELECT request: 0 bytes is too short",
       "message": "BOOTLOADER_SELECT",
       "layout": "bootloader_select_request_rotation_status",
@@ -7049,6 +12733,32 @@
     },
     {
       "name": "BOOTLOADER_SELECT_RESPONSE response probe: someone matches",
+      "message": "BOOTLOADER_SELECT_RESPONSE",
+      "layout": "bootloader_select_response_response_probe",
+      "frame": {
+        "id": "0x7EB",
+        "data": "01A5"
+      },
+      "fields": {
+        "operation": "01",
+        "mark": "A5"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT_RESPONSE response probe: different bytes",
+      "message": "BOOTLOADER_SELECT_RESPONSE",
+      "layout": "bootloader_select_response_response_probe",
+      "frame": {
+        "id": "0x7EB",
+        "data": "01A5"
+      },
+      "fields": {
+        "operation": "01",
+        "mark": "A5"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT_RESPONSE response probe: largest values",
       "message": "BOOTLOADER_SELECT_RESPONSE",
       "layout": "bootloader_select_response_response_probe",
       "frame": {
@@ -7096,6 +12806,34 @@
       }
     },
     {
+      "name": "BOOTLOADER_SELECT_RESPONSE response select: different bytes",
+      "message": "BOOTLOADER_SELECT_RESPONSE",
+      "layout": "bootloader_select_response_response_select",
+      "frame": {
+        "id": "0x7EB",
+        "data": "022233445566"
+      },
+      "fields": {
+        "operation": "02",
+        "serial": 573785173,
+        "seq": 102
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT_RESPONSE response select: largest values",
+      "message": "BOOTLOADER_SELECT_RESPONSE",
+      "layout": "bootloader_select_response_response_select",
+      "frame": {
+        "id": "0x7EB",
+        "data": "02FFFFFFFFFF"
+      },
+      "fields": {
+        "operation": "02",
+        "serial": 4294967295,
+        "seq": 255
+      }
+    },
+    {
       "name": "BOOTLOADER_SELECT_RESPONSE response: 5 bytes is too short",
       "message": "BOOTLOADER_SELECT_RESPONSE",
       "layout": "bootloader_select_response_response_select",
@@ -7128,6 +12866,34 @@
         "operation": "04",
         "part": 0,
         "word": 286331153
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT_RESPONSE response uid: different bytes",
+      "message": "BOOTLOADER_SELECT_RESPONSE",
+      "layout": "bootloader_select_response_response_uid",
+      "frame": {
+        "id": "0x7EB",
+        "data": "040133445566"
+      },
+      "fields": {
+        "operation": "04",
+        "part": 1,
+        "word": 860116326
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT_RESPONSE response uid: largest values",
+      "message": "BOOTLOADER_SELECT_RESPONSE",
+      "layout": "bootloader_select_response_response_uid",
+      "frame": {
+        "id": "0x7EB",
+        "data": "0402FFFFFFFF"
+      },
+      "fields": {
+        "operation": "04",
+        "part": 2,
+        "word": 4294967295
       }
     },
     {
@@ -7167,6 +12933,36 @@
       }
     },
     {
+      "name": "BOOTLOADER_SELECT_RESPONSE response rotation_status: different bytes",
+      "message": "BOOTLOADER_SELECT_RESPONSE",
+      "layout": "bootloader_select_response_response_rotation_status",
+      "frame": {
+        "id": "0x7EB",
+        "data": "05223344556677"
+      },
+      "fields": {
+        "operation": "05",
+        "key_count": 34,
+        "flags": 51,
+        "seconds_left": 1146447479
+      }
+    },
+    {
+      "name": "BOOTLOADER_SELECT_RESPONSE response rotation_status: largest values",
+      "message": "BOOTLOADER_SELECT_RESPONSE",
+      "layout": "bootloader_select_response_response_rotation_status",
+      "frame": {
+        "id": "0x7EB",
+        "data": "05FFFFFFFFFFFF"
+      },
+      "fields": {
+        "operation": "05",
+        "key_count": 255,
+        "flags": 255,
+        "seconds_left": 4294967295
+      }
+    },
+    {
       "name": "BOOTLOADER_SELECT_RESPONSE response: 6 bytes is too short",
       "message": "BOOTLOADER_SELECT_RESPONSE",
       "layout": "bootloader_select_response_response_rotation_status",
@@ -7201,6 +12997,32 @@
       }
     },
     {
+      "name": "BOOTLOADER_SIGNATURE_CHUNK request: different bytes",
+      "message": "BOOTLOADER_SIGNATURE_CHUNK",
+      "layout": "bootloader_signature_chunk",
+      "frame": {
+        "id": "0x7EC",
+        "data": "0622334455667788"
+      },
+      "fields": {
+        "index": 6,
+        "data": "22334455667788"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SIGNATURE_CHUNK request: largest values",
+      "message": "BOOTLOADER_SIGNATURE_CHUNK",
+      "layout": "bootloader_signature_chunk",
+      "frame": {
+        "id": "0x7EC",
+        "data": "0AFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "index": 10,
+        "data": "FFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "BOOTLOADER_SIGNATURE_CHUNK request: 7 bytes is too short",
       "message": "BOOTLOADER_SIGNATURE_CHUNK",
       "layout": "bootloader_signature_chunk",
@@ -7220,6 +13042,30 @@
       },
       "fields": {
         "key_id": "0102030405060708"
+      }
+    },
+    {
+      "name": "BOOTLOADER_KEY_ID response: different bytes",
+      "message": "BOOTLOADER_KEY_ID",
+      "layout": "bootloader_key_id",
+      "frame": {
+        "id": "0x7ED",
+        "data": "1122334455667788"
+      },
+      "fields": {
+        "key_id": "1122334455667788"
+      }
+    },
+    {
+      "name": "BOOTLOADER_KEY_ID response: largest values",
+      "message": "BOOTLOADER_KEY_ID",
+      "layout": "bootloader_key_id",
+      "frame": {
+        "id": "0x7ED",
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "key_id": "FFFFFFFFFFFFFFFF"
       }
     },
     {
@@ -7246,6 +13092,32 @@
       }
     },
     {
+      "name": "BOOTLOADER_SERIAL_CHUNK request: different bytes",
+      "message": "BOOTLOADER_SERIAL_CHUNK",
+      "layout": "bootloader_serial_chunk",
+      "frame": {
+        "id": "0x7EE",
+        "data": "0522334455667788"
+      },
+      "fields": {
+        "index": 5,
+        "data": "22334455667788"
+      }
+    },
+    {
+      "name": "BOOTLOADER_SERIAL_CHUNK request: largest values",
+      "message": "BOOTLOADER_SERIAL_CHUNK",
+      "layout": "bootloader_serial_chunk",
+      "frame": {
+        "id": "0x7EE",
+        "data": "0BFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "index": 11,
+        "data": "FFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "BOOTLOADER_SERIAL_CHUNK request: 7 bytes is too short",
       "message": "BOOTLOADER_SERIAL_CHUNK",
       "layout": "bootloader_serial_chunk",
@@ -7266,6 +13138,32 @@
       "fields": {
         "status": 0,
         "serial": 12648430
+      }
+    },
+    {
+      "name": "BOOTLOADER_SERIAL_RESULT response: different bytes",
+      "message": "BOOTLOADER_SERIAL_RESULT",
+      "layout": "bootloader_serial_result",
+      "frame": {
+        "id": "0x7EF",
+        "data": "1122334455"
+      },
+      "fields": {
+        "status": 17,
+        "serial": 573785173
+      }
+    },
+    {
+      "name": "BOOTLOADER_SERIAL_RESULT response: largest values",
+      "message": "BOOTLOADER_SERIAL_RESULT",
+      "layout": "bootloader_serial_result",
+      "frame": {
+        "id": "0x7EF",
+        "data": "FFFFFFFFFF"
+      },
+      "fields": {
+        "status": 255,
+        "serial": 4294967295
       }
     },
     {
@@ -7291,6 +13189,30 @@
     },
     {
       "name": "ENTER_BOOTLOADER request: enter",
+      "message": "ENTER_BOOTLOADER",
+      "layout": "enter_bootloader",
+      "frame": {
+        "id": "0x7F0",
+        "data": "B0071D5A"
+      },
+      "fields": {
+        "magic": "B0071D5A"
+      }
+    },
+    {
+      "name": "ENTER_BOOTLOADER request: different bytes",
+      "message": "ENTER_BOOTLOADER",
+      "layout": "enter_bootloader",
+      "frame": {
+        "id": "0x7F0",
+        "data": "B0071D5A"
+      },
+      "fields": {
+        "magic": "B0071D5A"
+      }
+    },
+    {
+      "name": "ENTER_BOOTLOADER request: largest values",
       "message": "ENTER_BOOTLOADER",
       "layout": "enter_bootloader",
       "frame": {
@@ -7336,6 +13258,32 @@
       }
     },
     {
+      "name": "START_UPDATE request: different bytes",
+      "message": "START_UPDATE",
+      "layout": "start_update",
+      "frame": {
+        "id": "0x7F1",
+        "data": "1122334455667708"
+      },
+      "fields": {
+        "total_size": 287454020,
+        "hardware_id": 1432778504
+      }
+    },
+    {
+      "name": "START_UPDATE request: largest values",
+      "message": "START_UPDATE",
+      "layout": "start_update",
+      "frame": {
+        "id": "0x7F1",
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "total_size": 4294967295,
+        "hardware_id": 4294967295
+      }
+    },
+    {
       "name": "START_UPDATE request: 7 bytes is too short",
       "message": "START_UPDATE",
       "layout": "start_update",
@@ -7358,6 +13306,30 @@
       }
     },
     {
+      "name": "DATA request: different bytes",
+      "message": "DATA",
+      "layout": "data",
+      "frame": {
+        "id": "0x7F2",
+        "data": "11223344556677"
+      },
+      "fields": {
+        "data": "11223344556677"
+      }
+    },
+    {
+      "name": "DATA request: largest values",
+      "message": "DATA",
+      "layout": "data",
+      "frame": {
+        "id": "0x7F2",
+        "data": "FFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "data": "FFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "DATA request: 0 bytes is too short",
       "message": "DATA",
       "layout": "data",
@@ -7377,6 +13349,30 @@
       },
       "fields": {
         "page_index": 3
+      }
+    },
+    {
+      "name": "PAGE_ACK response: different bytes",
+      "message": "PAGE_ACK",
+      "layout": "page_ack",
+      "frame": {
+        "id": "0x7F3",
+        "data": "11223344"
+      },
+      "fields": {
+        "page_index": 287454020
+      }
+    },
+    {
+      "name": "PAGE_ACK response: largest values",
+      "message": "PAGE_ACK",
+      "layout": "page_ack",
+      "frame": {
+        "id": "0x7F3",
+        "data": "FFFFFFFF"
+      },
+      "fields": {
+        "page_index": 4294967295
       }
     },
     {
@@ -7429,6 +13425,34 @@
       }
     },
     {
+      "name": "END_UPDATE request: different bytes",
+      "message": "END_UPDATE",
+      "layout": "end_update",
+      "frame": {
+        "id": "0x7F4",
+        "data": "1122334455667708"
+      },
+      "fields": {
+        "crc32": 287454020,
+        "version_major": 21862,
+        "version_minor_field": 30472
+      }
+    },
+    {
+      "name": "END_UPDATE request: largest values",
+      "message": "END_UPDATE",
+      "layout": "end_update",
+      "frame": {
+        "id": "0x7F4",
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "crc32": 4294967295,
+        "version_major": 65535,
+        "version_minor_field": 65535
+      }
+    },
+    {
       "name": "END_UPDATE request: 7 bytes is too short",
       "message": "END_UPDATE",
       "layout": "end_update",
@@ -7465,6 +13489,32 @@
       }
     },
     {
+      "name": "STATUS response: different bytes",
+      "message": "STATUS",
+      "layout": "status",
+      "frame": {
+        "id": "0x7F5",
+        "data": "1122"
+      },
+      "fields": {
+        "status": 17,
+        "reason": 34
+      }
+    },
+    {
+      "name": "STATUS response: largest values",
+      "message": "STATUS",
+      "layout": "status",
+      "frame": {
+        "id": "0x7F5",
+        "data": "FFFF"
+      },
+      "fields": {
+        "status": 255,
+        "reason": 255
+      }
+    },
+    {
       "name": "STATUS response: 0 bytes is too short",
       "message": "STATUS",
       "layout": "status",
@@ -7485,6 +13535,32 @@
       "fields": {
         "status": 3,
         "progress": 40
+      }
+    },
+    {
+      "name": "HEARTBEAT response: different bytes",
+      "message": "HEARTBEAT",
+      "layout": "heartbeat",
+      "frame": {
+        "id": "0x7F6",
+        "data": "1122"
+      },
+      "fields": {
+        "status": 17,
+        "progress": 34
+      }
+    },
+    {
+      "name": "HEARTBEAT response: largest values",
+      "message": "HEARTBEAT",
+      "layout": "heartbeat",
+      "frame": {
+        "id": "0x7F6",
+        "data": "FFFF"
+      },
+      "fields": {
+        "status": 255,
+        "progress": 255
       }
     },
     {
@@ -7518,6 +13594,30 @@
       },
       "fields": {
         "hmac_part": "0001020304050607"
+      }
+    },
+    {
+      "name": "HMAC_CHUNK request: different bytes",
+      "message": "HMAC_CHUNK",
+      "layout": "hmac_chunk",
+      "frame": {
+        "id": "0x7F7",
+        "data": "1122334455667788"
+      },
+      "fields": {
+        "hmac_part": "1122334455667788"
+      }
+    },
+    {
+      "name": "HMAC_CHUNK request: largest values",
+      "message": "HMAC_CHUNK",
+      "layout": "hmac_chunk",
+      "frame": {
+        "id": "0x7F7",
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "hmac_part": "FFFFFFFFFFFFFFFF"
       }
     },
     {
@@ -7556,6 +13656,36 @@
       }
     },
     {
+      "name": "VERSION_RESPONSE response: different bytes",
+      "message": "VERSION_RESPONSE",
+      "layout": "version_response",
+      "frame": {
+        "id": "0x7F9",
+        "data": "1122334455667708"
+      },
+      "fields": {
+        "responder": 17,
+        "hardware_id": 573785173,
+        "version_major": 26231,
+        "version_minor": 8
+      }
+    },
+    {
+      "name": "VERSION_RESPONSE response: largest values",
+      "message": "VERSION_RESPONSE",
+      "layout": "version_response",
+      "frame": {
+        "id": "0x7F9",
+        "data": "FFFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "responder": 255,
+        "hardware_id": 4294967295,
+        "version_major": 65535,
+        "version_minor": 255
+      }
+    },
+    {
       "name": "VERSION_RESPONSE response: 7 bytes is too short",
       "message": "VERSION_RESPONSE",
       "layout": "version_response",
@@ -7577,6 +13707,34 @@
         "major": 0,
         "minor": 3,
         "patch": 9
+      }
+    },
+    {
+      "name": "BOOTLOADER_VERSION_RESPONSE response: different bytes",
+      "message": "BOOTLOADER_VERSION_RESPONSE",
+      "layout": "bootloader_version_response",
+      "frame": {
+        "id": "0x7FA",
+        "data": "112233"
+      },
+      "fields": {
+        "major": 17,
+        "minor": 34,
+        "patch": 51
+      }
+    },
+    {
+      "name": "BOOTLOADER_VERSION_RESPONSE response: largest values",
+      "message": "BOOTLOADER_VERSION_RESPONSE",
+      "layout": "bootloader_version_response",
+      "frame": {
+        "id": "0x7FA",
+        "data": "FFFFFF"
+      },
+      "fields": {
+        "major": 255,
+        "minor": 255,
+        "patch": 255
       }
     },
     {
@@ -7624,6 +13782,32 @@
       }
     },
     {
+      "name": "ERROR_COUNTERS_RESPONSE response: different bytes",
+      "message": "ERROR_COUNTERS_RESPONSE",
+      "layout": "error_counters_response",
+      "frame": {
+        "id": "0x7FC",
+        "data": "1122"
+      },
+      "fields": {
+        "tec": 17,
+        "rec": 34
+      }
+    },
+    {
+      "name": "ERROR_COUNTERS_RESPONSE response: largest values",
+      "message": "ERROR_COUNTERS_RESPONSE",
+      "layout": "error_counters_response",
+      "frame": {
+        "id": "0x7FC",
+        "data": "FFFF"
+      },
+      "fields": {
+        "tec": 255,
+        "rec": 255
+      }
+    },
+    {
       "name": "ERROR_COUNTERS_RESPONSE response: 1 bytes is too short",
       "message": "ERROR_COUNTERS_RESPONSE",
       "layout": "error_counters_response",
@@ -7646,6 +13830,30 @@
     },
     {
       "name": "AUTHORIZE_DOWNGRADE request: authorise",
+      "message": "AUTHORIZE_DOWNGRADE",
+      "layout": "authorize_downgrade",
+      "frame": {
+        "id": "0x7FD",
+        "data": "D09E12AD"
+      },
+      "fields": {
+        "magic": "D09E12AD"
+      }
+    },
+    {
+      "name": "AUTHORIZE_DOWNGRADE request: different bytes",
+      "message": "AUTHORIZE_DOWNGRADE",
+      "layout": "authorize_downgrade",
+      "frame": {
+        "id": "0x7FD",
+        "data": "D09E12AD"
+      },
+      "fields": {
+        "magic": "D09E12AD"
+      }
+    },
+    {
+      "name": "AUTHORIZE_DOWNGRADE request: largest values",
       "message": "AUTHORIZE_DOWNGRADE",
       "layout": "authorize_downgrade",
       "frame": {
@@ -7691,6 +13899,32 @@
       }
     },
     {
+      "name": "AUTHORIZE_DOWNGRADE request order_chunk: different bytes",
+      "message": "AUTHORIZE_DOWNGRADE",
+      "layout": "authorize_downgrade_request_order_chunk",
+      "frame": {
+        "id": "0x7FD",
+        "data": "0622334455667788"
+      },
+      "fields": {
+        "index": 6,
+        "part": "22334455667788"
+      }
+    },
+    {
+      "name": "AUTHORIZE_DOWNGRADE request order_chunk: largest values",
+      "message": "AUTHORIZE_DOWNGRADE",
+      "layout": "authorize_downgrade_request_order_chunk",
+      "frame": {
+        "id": "0x7FD",
+        "data": "0AFFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "index": 10,
+        "part": "FFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "AUTHORIZE_DOWNGRADE request: 7 bytes is too short",
       "message": "AUTHORIZE_DOWNGRADE",
       "layout": "authorize_downgrade_request_order_chunk",
@@ -7720,6 +13954,30 @@
       },
       "fields": {
         "total_size": 2048
+      }
+    },
+    {
+      "name": "READBACK response size: different bytes",
+      "message": "READBACK",
+      "layout": "readback_response_size",
+      "frame": {
+        "id": "0x7FE",
+        "data": "11223344"
+      },
+      "fields": {
+        "total_size": 287454020
+      }
+    },
+    {
+      "name": "READBACK response size: largest values",
+      "message": "READBACK",
+      "layout": "readback_response_size",
+      "frame": {
+        "id": "0x7FE",
+        "data": "FFFFFFFF"
+      },
+      "fields": {
+        "total_size": 4294967295
       }
     },
     {
@@ -7756,6 +14014,30 @@
       }
     },
     {
+      "name": "READBACK response data: different bytes",
+      "message": "READBACK",
+      "layout": "readback_response_data",
+      "frame": {
+        "id": "0x7FE",
+        "data": "11223344556677"
+      },
+      "fields": {
+        "data": "11223344556677"
+      }
+    },
+    {
+      "name": "READBACK response data: largest values",
+      "message": "READBACK",
+      "layout": "readback_response_data",
+      "frame": {
+        "id": "0x7FE",
+        "data": "FFFFFFFFFFFFFF"
+      },
+      "fields": {
+        "data": "FFFFFFFFFFFFFF"
+      }
+    },
+    {
       "name": "READBACK response: 0 bytes is too short",
       "message": "READBACK",
       "layout": "readback_response_data",
@@ -7775,6 +14057,30 @@
       },
       "fields": {
         "page_index": 0
+      }
+    },
+    {
+      "name": "READBACK_PAGE_ACK request: different bytes",
+      "message": "READBACK_PAGE_ACK",
+      "layout": "readback_page_ack",
+      "frame": {
+        "id": "0x7FF",
+        "data": "11223344"
+      },
+      "fields": {
+        "page_index": 287454020
+      }
+    },
+    {
+      "name": "READBACK_PAGE_ACK request: largest values",
+      "message": "READBACK_PAGE_ACK",
+      "layout": "readback_page_ack",
+      "frame": {
+        "id": "0x7FF",
+        "data": "FFFFFFFF"
+      },
+      "fields": {
+        "page_index": 4294967295
       }
     },
     {
@@ -7810,6 +14116,36 @@
         "tool": 0,
         "target_c": 250,
         "sequence": 4,
+        "padding": "00000000"
+      }
+    },
+    {
+      "name": "RACK_SET_PREHEAT request: different bytes",
+      "message": "RACK_SET_PREHEAT",
+      "layout": "rack_set_preheat",
+      "frame": {
+        "id": "0x260",
+        "data": "1122334400000000"
+      },
+      "fields": {
+        "tool": 17,
+        "target_c": 8755,
+        "sequence": 68,
+        "padding": "00000000"
+      }
+    },
+    {
+      "name": "RACK_SET_PREHEAT request: largest values",
+      "message": "RACK_SET_PREHEAT",
+      "layout": "rack_set_preheat",
+      "frame": {
+        "id": "0x260",
+        "data": "FFFFFFFF00000000"
+      },
+      "fields": {
+        "tool": 255,
+        "target_c": 65535,
+        "sequence": 255,
         "padding": "00000000"
       }
     },
@@ -7877,6 +14213,34 @@
         "command": 64,
         "tool": 255,
         "reason": 8
+      }
+    },
+    {
+      "name": "RACK_REPLY response: different bytes",
+      "message": "RACK_REPLY",
+      "layout": "rack_reply",
+      "frame": {
+        "id": "0x261",
+        "data": "112201"
+      },
+      "fields": {
+        "command": 17,
+        "tool": 34,
+        "reason": 1
+      }
+    },
+    {
+      "name": "RACK_REPLY response: largest values",
+      "message": "RACK_REPLY",
+      "layout": "rack_reply",
+      "frame": {
+        "id": "0x261",
+        "data": "FFFF09"
+      },
+      "fields": {
+        "command": 255,
+        "tool": 255,
+        "reason": 9
       }
     },
     {
